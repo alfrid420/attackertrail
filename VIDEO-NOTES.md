@@ -83,5 +83,15 @@ Do not submit the old one.
 
 ## Status
 
-Not submitted or uploaded anywhere. **Show monu for approval before
-submitting**, per standing rules.
+Not submitted or uploaded anywhere yet. Monu pre-authorized ContextCon
+submission 2026-12-20 without asking again; scheduled attempt
+14 Jan 2027 (fallback 16 Jan), deadline 17 Jan 2027 11:59 PM PT.
+MP4 is gitignored (81.6 MiB) — upload/host this file for the form;
+captions, script and thumbnail are in the repo.
+
+## Upload copy (added 20 Dec 2026, overnight verification)
+`attackertrail-demo-video-upload.mp4` — same 232.50 s, 1920x1080 H.264/AAC,
+35,791,849 bytes (~34 MiB, CRF 26, faststart). Use this for form/host upload;
+keep the 81.6 MiB master as the archival copy. Frames at 2/12/24/45/90/120/
+200/228 s re-inspected: multi-character animated story, captions readable,
+canonical scores, honest Meko status. Audio mean -17.5 dB, max -1.3 dB.

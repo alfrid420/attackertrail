@@ -85,3 +85,17 @@ double-submit).
   successful payout.
 - No invented links, metrics, Meko live results, or eligibility claims.
 - Do not touch Road Safety/HelmetCheck, Internshala, or KiranaMitra.
+
+## Overnight verification 20 Dec 2026 (monu asleep, video first)
+- Video verified first: 3:52.50, 1920x1080, animated multi-character
+  detective story, burned captions + .srt, upload copy 34 MiB faststart.
+- Fresh-copy judge test re-run: 38/38 tests, home 200, narration served,
+  canonical API 80.3/81.4/45.1/13.8/50.9 exact.
+- Local git repo initialized and committed (main, origin
+  https://github.com/alfrid420/attackertrail.git, videos gitignored).
+  Push attempted: blocked — GitHub not signed in on this machine
+  (`gh auth status`: not logged in). Monu secure GitHub sign-in is the
+  one step needed; then `git push -u origin main` and verify public.
+- Submission jobs already scheduled earlier than "a day before" for
+  safety: primary 14 Jan 2027 10:00 AM IST, fallback 16 Jan 2027
+  10:00 AM IST, deadline 17 Jan 2027 11:59 PM PT. Never double-submit.

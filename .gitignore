@@ -8,3 +8,5 @@ audio-samples/*.mp3
 
 # Large media: keep in submission package, not git history
 *.mp4
+attackertrail-demo-video.mp4
+attackertrail-demo-video-old-ui.mp4
