@@ -1,0 +1,219 @@
+1
+00:00:00,150 --> 00:00:01,248
+AttackerTrail.
+
+2
+00:00:01,248 --> 00:00:02,973
+Remember the attacker.
+
+3
+00:00:03,873 --> 00:00:06,144
+Account takeover leaves a trail.
+
+4
+00:00:06,144 --> 00:00:11,255
+Attackers rotate IP addresses and victims, but they reuse
+their tooling.
+
+5
+00:00:11,255 --> 00:00:18,709
+AttackerTrail is five fraud agents — Signal Scout,
+Identity Analyst, Transaction Analyst, Case Historian,
+
+6
+00:00:18,709 --> 00:00:24,175
+and Risk Arbiter — sharing one governed memory, designed
+for a Meko datapack.
+
+7
+00:00:24,175 --> 00:00:28,222
+All data here is synthetic, and scoring is deterministic.
+
+8
+00:00:28,222 --> 00:00:32,907
+This recording uses demo mode, which mirrors the datapack
+locally.
+
+9
+00:00:32,907 --> 00:00:38,657
+Live Meko testing is pending the owner's key, so we do not
+claim a live Meko run.
+
+10
+00:00:39,557 --> 00:00:40,010
+Day 0.
+
+11
+00:00:40,010 --> 00:00:46,278
+A SIM swap, password reset, recovery email change, and a
+drain to a new mule payee.
+
+12
+00:00:46,278 --> 00:00:53,527
+The session agents score this highly, and the Arbiter
+recommends Block, at risk 80.3 out of 100.
+
+13
+00:00:53,527 --> 00:00:59,492
+The attacker fingerprint — device, typing cadence, mouse
+pattern, mule network,
+
+14
+00:00:59,492 --> 00:01:06,741
+session time and recovery path — is promoted from private
+to shared memory as a suspected trail,
+
+15
+00:01:06,741 --> 00:01:07,949
+confidence 0.70.
+
+16
+00:01:07,949 --> 00:01:09,837
+Suspected, not confirmed.
+
+17
+00:01:09,837 --> 00:01:13,008
+Only a human Block verdict can confirm it.
+
+18
+00:01:13,908 --> 00:01:14,443
+Day 23.
+
+19
+00:01:14,443 --> 00:01:19,409
+A different victim, a different IP, and a smaller probe
+transfer.
+
+20
+00:01:19,409 --> 00:01:23,916
+On session signals alone, this looks only moderately
+risky.
+
+21
+00:01:23,916 --> 00:01:33,160
+But the Case Historian searches shared memory and
+recognises the trail: the fingerprint matches 6 of 6
+fields from Day 0.
+
+22
+00:01:33,160 --> 00:01:38,279
+Risk rises to 81.4, and the recommendation is Block,
+before payout.
+
+23
+00:01:38,279 --> 00:01:43,474
+The trace shows exactly which memory was recalled, and who
+wrote it.
+
+24
+00:01:44,374 --> 00:01:49,380
+Now the same Case B, with siloed agents and no shared-
+memory reads.
+
+25
+00:01:49,380 --> 00:01:54,834
+The Historian has nothing to recall, the link is missed —
+0 of 6 fields —
+
+26
+00:01:54,834 --> 00:01:59,615
+and risk falls to 45.1: Escalate only, with money still at
+risk.
+
+27
+00:01:59,615 --> 00:02:03,799
+That gap, 81.4 against 45.1, is what shared memory buys.
+
+28
+00:02:03,799 --> 00:02:10,598
+Token figures on screen are estimates from the actual
+payloads, characters divided by four,
+
+29
+00:02:10,598 --> 00:02:13,063
+and they are run-order dependent.
+
+30
+00:02:13,963 --> 00:02:16,863
+Memory must also know when not to block.
+
+31
+00:02:16,863 --> 00:02:21,504
+Day 24: a travelling customer, a new city, and a large
+transfer.
+
+32
+00:02:21,504 --> 00:02:23,752
+The surface signals look scary.
+
+33
+00:02:23,752 --> 00:02:30,930
+But it is their own four-year-old device, biometrics pass,
+and the money goes to their own account.
+
+34
+00:02:30,930 --> 00:02:36,078
+The agents flag the contradiction, resolve it, and Allow,
+at risk 13.8.
+
+35
+00:02:36,078 --> 00:02:40,138
+The clearance is remembered, so they are not re-flagged.
+
+36
+00:02:41,038 --> 00:02:46,756
+Day 31: a new device and a new mule cluster, but typing
+cadence, mouse pattern,
+
+37
+00:02:46,756 --> 00:02:49,579
+and the 02:14 session repeat the trail.
+
+38
+00:02:49,579 --> 00:02:55,008
+Only 3 of 6 fields match, so the system escalates to a
+human, at risk 50.9,
+
+39
+00:02:55,008 --> 00:02:58,048
+instead of convicting on partial evidence.
+
+40
+00:02:58,048 --> 00:03:01,232
+Proportionality is part of remembering well.
+
+41
+00:03:02,132 --> 00:03:09,003
+Every step is a replayable decision trace — who knew what,
+and when — exportable as a case artifact.
+
+42
+00:03:09,003 --> 00:03:12,163
+The human analyst always makes the final call.
+
+43
+00:03:12,163 --> 00:03:16,423
+One verdict per case run, and that verdict teaches the
+memory.
+
+44
+00:03:16,423 --> 00:03:23,019
+Memory, knowledge, conversations, artifacts, decision
+tracing, and learning: one shared context,
+
+45
+00:03:23,019 --> 00:03:24,737
+five agents, and a human.
+
+46
+00:03:24,737 --> 00:03:27,279
+AttackerTrail: remember the attacker.
+
+47
+00:03:28,179 --> 00:03:30,824
+Try the live demo at the link on screen.
+
+48
+00:03:30,824 --> 00:03:34,925
+The GitHub repository link will be added when it is
+published.

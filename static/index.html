@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AttackerTrail — Remember the Attacker</title>
+<meta name="description" content="Five fraud agents share one memory. When the attacker returns 23 days later, they remember — and block before payout.">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">◎</div>
+    <div><h1>AttackerTrail</h1><p>Remember the attacker</p></div>
+  </div>
+  <div class="badges">
+    <span id="mode-badge" class="badge badge-demo">checking…</span>
+    <span class="badge badge-synth">synthetic data</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="ghost" aria-hidden="true">MEMORY</div>
+  <div class="hero-copy">
+    <p class="eyebrow">ContextCon · Theme 03 — Remember the Attacker</p>
+    <h2>He returned.<br><span class="grad">They remembered.</span></h2>
+    <p class="hero-sub">Day 0: he attacks. Day 23: he returns. Five agents remember.</p>
+    <div class="hero-actions">
+      <button id="play-voice" class="btn btn-primary btn-big">🔊&ensp;Play with voice</button>
+      <button id="run-story" class="btn btn-ghost btn-big">▶&ensp;Replay story</button>
+      <button id="reset" class="btn btn-ghost">Reset</button>
+    </div>
+    <p id="status-line" class="status-line" role="status"></p>
+  </div>
+
+  <div class="stage panel" aria-label="Animated story: five agents catch the hacker">
+    <div id="scene" class="scene" data-step="0">
+      <div class="paper-hills" aria-hidden="true"><i class="hill h1"></i><i class="hill h2"></i><i class="hill h3"></i><i class="sun"></i></div>
+      <div class="bank-building" aria-hidden="true"><span class="bank-roof"></span><span class="bank-badge">B</span><span class="bank-cols"><i></i><i></i><i></i><i></i></span><span class="bank-steps"></span></div>
+      <div class="day-marker dm0" aria-hidden="true">Day 0</div>
+      <div class="day-marker dm23" aria-hidden="true">Day 23 · Blocked before payout</div>
+      <div class="day-marker dm24" aria-hidden="true">Day 24 · Genuine customer allowed</div>
+      <div class="arch" aria-hidden="true"></div>
+      <canvas id="particles" aria-hidden="true"></canvas>
+      <svg class="scene-lines" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+        <path class="thread" d="M90 470 C 300 300, 420 430, 500 280 C 580 130, 760 190, 905 120"/>
+        <g class="links">
+          <line x1="500" y1="280" x2="500" y2="86"/><line x1="500" y1="280" x2="742" y2="170"/>
+          <line x1="500" y1="280" x2="742" y2="410"/><line x1="500" y1="280" x2="258" y2="410"/>
+          <line x1="500" y1="280" x2="258" y2="170"/>
+        </g>
+      </svg>
+      <div class="orbit" aria-hidden="true"></div>
+      <div class="node-core" id="memory-core"><span class="core-orb"></span><strong>Shared<br>memory</strong><small>one memory · five agents</small></div>
+
+      <div class="agent-node a1" data-agent="signal-scout"><span class="agent-face">◉</span><strong>Signal Scout</strong><small>device · IP</small></div>
+      <div class="agent-node a2" data-agent="identity-analyst"><span class="agent-face">⬢</span><strong>Identity Analyst</strong><small>SIM · password</small></div>
+      <div class="agent-node a3" data-agent="transaction-analyst"><span class="agent-face">⬣</span><strong>Transaction Analyst</strong><small>money · payee</small></div>
+      <div class="agent-node a4" data-agent="case-historian"><span class="agent-face">◎</span><strong>Case Historian</strong><small>remembers Day 0</small></div>
+      <div class="agent-node a5" data-agent="risk-arbiter"><span class="agent-face">⬟</span><strong>Risk Arbiter</strong><small>decides · human confirms</small></div>
+
+      <div class="actor hacker" id="hacker"><span class="actor-face"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 10 16 10 30l4 26h36l4-26C54 16 46 4 32 4Z" fill="#1a0d10"/><ellipse cx="32" cy="30" rx="13" ry="15" fill="#f3d9c8"/><circle cx="27" cy="29" r="2.4" fill="#1a0d10"/><circle cx="37" cy="29" r="2.4" fill="#1a0d10"/><path d="M18 56h28l-3-10H21Z" fill="#334155"/></svg></span><strong id="hacker-label">The hacker</strong><small id="hacker-sub">Day 0</small></div>
+      <div class="actor victim" id="victim"><span class="actor-face"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="14" r="8" fill="#f3d9c8"/><path d="M16 58c2-16 8-24 16-24s14 8 16 24Z" fill="#0f766e"/><rect x="42" y="38" width="14" height="16" rx="2" fill="#92400e"/></svg></span><strong id="victim-label">Victim’s bank</strong><small id="victim-sub">account stolen</small></div>
+
+      <div class="actor analyst" id="analyst"><span class="actor-face"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="14" r="8" fill="#8d5524"/><path d="M16 58c2-16 8-24 16-24s14 8 16 24Z" fill="#7c2d12"/><rect x="40" y="34" width="16" height="20" rx="2" fill="#fff7ed" stroke="#7c2d12"/></svg></span><strong>Human analyst</strong><small id="analyst-sub">watching</small></div>
+      <div class="actor customer" id="customer"><span class="actor-face"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="14" r="8" fill="#c68642"/><path d="M16 58c2-16 8-24 16-24s14 8 16 24Z" fill="#b45309"/></svg></span><strong id="customer-label">Customer</strong><small id="customer-sub">Day 24</small></div>
+      <div class="money" aria-hidden="true">₹</div>
+      <div class="risk-meter" aria-label="Risk">
+        <span>Risk</span><div class="risk-bar"><div id="risk-fill"></div></div><strong id="risk-num">—</strong>
+      </div>
+      <div id="scene-signs" class="scene-signs" aria-label="The six trail signs"></div>
+      <div id="scene-stamp" class="scene-stamp" aria-hidden="true"></div>
+    </div>
+
+    <div class="caption-bar">
+      <p id="story-caption" class="story-caption" aria-live="polite">Five agents watch. One hacker is coming.</p>
+      <div class="story-controls">
+        <button id="story-back" class="btn btn-small" aria-label="Previous step">← Back</button>
+        <button id="story-pause" class="btn btn-small" aria-label="Pause or resume">⏸ Pause</button>
+        <button id="story-next" class="btn btn-small" aria-label="Next step">Next →</button>
+        <button id="story-mute" class="btn btn-small" aria-label="Mute or unmute voice">🔇 Voice off</button>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="story-progress"></div></div>
+      <p class="step-count"><span id="step-count">Step 1 of 7</span> · captions always on · storytelling narration on tap</p>
+    </div>
+
+    <div class="result-head">
+      <h3 id="case-title">The story plays by itself</h3>
+      <span id="risk-pill" class="risk-pill hidden"></span>
+    </div>
+    <p id="case-summary" class="muted">Day 0 teaches the memory. Day 23 is the test.</p>
+    <div id="big-verdict" class="big-verdict hidden">
+      <div class="big-word" id="big-word">BLOCK</div>
+      <div class="big-risk">Risk <strong id="big-risk">—</strong>/100</div>
+      <p class="big-why" id="big-why"></p>
+      <div class="fp-row" aria-label="Attacker trail match">
+        <span class="fp-label">Trail match</span>
+        <span id="fp-dots" class="fp-dots"></span>
+        <span id="fp-text" class="fp-text"></span>
+      </div>
+      <div id="trail-signs" class="trail-signs" aria-label="The six trail signs"></div>
+    </div>
+    <section class="verdict hidden" id="verdict-panel" aria-label="Your decision">
+      <h4 class="section-title">Your decision</h4>
+      <p class="muted">Agents suggest. You decide. One decision per case.</p>
+      <div class="verdict-row">
+        <button class="btn btn-block" data-decision="block">⛔ Block</button>
+        <button class="btn btn-escalate" data-decision="escalate">⚠ Escalate</button>
+        <button class="btn btn-allow" data-decision="allow">✓ Allow</button>
+        <input id="verdict-note" type="text" placeholder="Note (optional)">
+      </div>
+      <p id="verdict-result" class="status-line" role="status"></p>
+    </section>
+  </div>
+</section>
+
+<main class="layout-simple">
+  <section class="panel result" aria-label="Judge details">
+    <details class="judges" id="judges-details">
+      <summary>Details for judges — agents, provenance, trace, tokens</summary>
+      <div class="judges-body">
+        <div class="compare" aria-label="Day 23 with and without memory">
+          <div class="compare-row"><span>Day 23 <strong>with</strong> memory</span>
+            <div class="cbar"><div class="cfill cfill-block" style="width:81.4%"></div></div>
+            <strong class="c-block">BLOCK · 81.4 · 6/6</strong></div>
+          <div class="compare-row"><span>Day 23 <strong>without</strong> memory</span>
+            <div class="cbar"><div class="cfill cfill-esc" style="width:45.1%"></div></div>
+            <strong class="c-esc">ESCALATE · 45.1 · 0/6</strong></div>
+          <p class="compare-note">Same case. Memory is the difference. (Canonical run, no human verdict in between.)</p>
+        </div>
+        <div id="metrics" class="metrics hidden">
+          <div class="metric"><span class="metric-label">Risk score</span><span class="metric-value" id="m-risk">—</span></div>
+          <div class="metric"><span class="metric-label">Fingerprint match</span><span class="metric-value" id="m-fingerprint">—</span></div>
+          <div class="metric"><span class="metric-label">Tokens · baseline → shared*</span><span class="metric-value" id="m-tokens">—</span></div>
+          <div class="metric"><span class="metric-label">Context saved*</span><span class="metric-value accent" id="m-savings">—</span></div>
+        </div>
+        <p class="footnote hidden" id="metrics-note">*Estimate from actual payload strings (chars ÷ 4), run-order dependent. Full-file baseline re-sends the whole case file every agent step (upper-bound siloed design); shared memory sends each agent its slice + top-3 retrieved memories. A leaner siloed-slice figure is in the export — shared memory's win is recall quality, not always fewer tokens.</p>
+        <div id="token-bars" class="token-bars hidden" aria-label="Token comparison">
+          <div class="bar-row"><span>Baseline</span><div class="bar"><div id="bar-baseline" class="fill fill-base"></div></div><span id="bar-baseline-n"></span></div>
+          <div class="bar-row"><span>Shared</span><div class="bar"><div id="bar-shared" class="fill fill-shared"></div></div><span id="bar-shared-n"></span></div>
+        </div>
+        <h4 class="section-title">The five agents</h4>
+        <div id="agents" class="agents"><p class="muted">Run the story — the agents appear here.</p></div>
+        <div id="contradictions" class="contradictions"></div>
+        <div class="split">
+          <div><h4 class="section-title">What happened, step by step</h4><ol id="feed" class="feed"></ol></div>
+          <div><h4 class="section-title">Who read / wrote what</h4>
+            <div id="graph" class="graph"><p class="muted">Run a case to see this.</p></div>
+            <div class="legend">
+              <span><i class="dot dot-agent"></i>agent</span>
+              <span><i class="dot dot-memory"></i>private memory</span>
+              <span><i class="dot dot-shared"></i>shared memory</span>
+              <span><i class="dot dot-knowledge"></i>knowledge</span>
+            </div></div>
+        </div>
+        <div class="export-row"><span class="muted">Case file:</span>
+          <a id="export-md" class="btn btn-ghost btn-small" href="#" download>Export .md</a>
+          <a id="export-json" class="btn btn-ghost btn-small" href="#" download>Export .json</a></div>
+        <p class="footnote">How memory is used (Meko): agents write private findings, share the attacker trail (sharing), read playbook knowledge, save the conversation and your decision (decision tracing / provenance), and learn from it (learning). Demo mode mirrors this locally; a real Meko datapack connects with two settings. Live Meko test is still pending. All cases are synthetic.</p>
+      </div>
+    </details>
+  </section>
+
+  <details class="panel try" id="try-details">
+    <summary>Try a single case — including Day 31, the partial match</summary>
+    <div class="try-body">
+      <h3>Pick a case</h3><div id="scenarios" class="scenario-grid"></div>
+      <h3>Memory</h3>
+      <div class="mode-toggle" role="radiogroup" aria-label="Memory mode">
+        <button class="mode-btn active" data-mode="shared">With memory</button>
+        <button class="mode-btn" data-mode="baseline">Without memory</button>
+      </div>
+      <p class="hint" id="mode-hint">Agents share one memory (Meko).</p>
+      <button id="run" class="btn btn-primary btn-wide">Run this case</button>
+      <p class="hint">Tip: run Day 23 <em>without</em> memory to see the miss. Day 31 matches only 3 of 6 — a human decides.</p>
+    </div>
+  </details>
+
+<section class="panel full-details" aria-label="Full details for judges">
+  <p class="eyebrow">After the movie · Full details for judges</p>
+  <h3 class="details-title">Everything, in one place.</h3>
+  <p>AttackerTrail is a multi-agent fraud system for ContextCon Theme 03, “Remember the Attacker.” Five agents share one memory. A human makes the final call. All cases are synthetic; scoring is deterministic.</p>
+
+  <h4 class="section-title">How the five agents work</h4>
+  <div class="detail-grid">
+    <article><strong>Signal Scout</strong><p>Device and IP signals. Is this session coming from somewhere new?</p></article>
+    <article><strong>Identity Analyst</strong><p>SIM, password and recovery changes. Was the account taken over?</p></article>
+    <article><strong>Transaction Analyst</strong><p>Money movement and payee. Is this payout normal for this customer?</p></article>
+    <article><strong>Case Historian</strong><p>Recalls past attacks from shared memory and matches the attacker trail.</p></article>
+    <article><strong>Risk Arbiter</strong><p>Weighs all evidence, flags contradictions, recommends Block, Escalate or Allow. A human confirms.</p></article>
+  </div>
+
+  <h4 class="section-title">Shared memory / Meko design</h4>
+  <p>Each agent writes private findings. The attacker fingerprint — device, typing, mouse, mule network, 02:14 session, recovery path — is promoted from private to shared memory as a <em>suspected</em> trail. A human Block verdict confirms it; an Allow verdict disputes it. Later cases retrieve shared memories and playbook knowledge with relevance scores, cite what they read, and record the decision trace for provenance. Demo mode mirrors the Meko datapack locally with no key; the live Meko test is still pending and needs monu’s free key through secure entry.</p>
+
+  <h4 class="section-title">Cases A–D · canonical scores</h4>
+  <div class="table-wrap"><table class="detail-table">
+    <tr><th>Case</th><th>Story</th><th>Risk</th><th>Decision</th><th>Trail match</th></tr>
+    <tr><td>A · Day 0</td><td>First attack. Trail saved as suspected.</td><td>80.3</td><td><strong>Block</strong></td><td>trail saved</td></tr>
+    <tr><td>B · Day 23</td><td>Same attacker, new victim, new IP.</td><td>81.4</td><td><strong>Block before payout</strong></td><td>6/6</td></tr>
+    <tr><td>B · baseline</td><td>Same case, no shared memory.</td><td>45.1</td><td>Escalate — link missed</td><td>0/6</td></tr>
+    <tr><td>C · Day 24</td><td>Real travelling customer.</td><td>13.8</td><td><strong>Allow</strong></td><td>0/6, cleared</td></tr>
+    <tr><td>D · Day 31</td><td>Partial trail only.</td><td>50.9</td><td>Escalate to human</td><td>3/6</td></tr>
+  </table></div>
+  <p class="footnote">Canonical order: reset → A shared → B shared → B baseline → C shared → D shared, no human verdict in between. If a human confirms Day 0 first, Day 23 scores 94.4.</p>
+
+  <h4 class="section-title">Baseline comparison</h4>
+  <p>Same Day 23 case, two ways. With shared memory: <strong>BLOCK · 81.4 · 6/6</strong>. Without memory: <strong>ESCALATE · 45.1 · 0/6</strong> — the link is missed. Memory is the difference.</p>
+
+  <h4 class="section-title">Provenance, trace and human verdict</h4>
+  <p>Every run records who read and wrote what, which memories were cited with relevance, contradictions flagged and resolved, and the full step-by-step trace — see “Details for judges” above after a run, plus .md/.json case export. The analyst clicks Block, Escalate or Allow with an optional note, once per case. That verdict confirms or disputes the trail, lands in the trace, and reweights signals for future cases. Agents suggest; a human decides.</p>
+
+  <h4 class="section-title">Token costs (honest estimate)</h4>
+  <div class="table-wrap"><table class="detail-table">
+    <tr><th>Case</th><th>Full-file baseline*</th><th>Siloed-slice*</th><th>Shared memory*</th><th>Saved vs full-file*</th></tr>
+    <tr><td>A · Day 0</td><td>3,116</td><td>788</td><td>640</td><td>79.5%</td></tr>
+    <tr><td>B · Day 23 shared</td><td>3,360</td><td>1,105</td><td>1,495</td><td>55.5%</td></tr>
+    <tr><td>B · Day 23 baseline</td><td>2,963</td><td>708</td><td>1,373</td><td>53.7%</td></tr>
+    <tr><td>C · Day 24</td><td>2,742</td><td>605</td><td>1,364</td><td>50.3%</td></tr>
+    <tr><td>D · Day 31</td><td>3,177</td><td>1,023</td><td>1,744</td><td>45.1%</td></tr>
+  </table></div>
+  <p class="footnote">*Estimate from actual payload strings (chars ÷ 4), run-order dependent. Full-file baseline re-sends the whole case file at every agent step (upper-bound siloed design). Against a lean siloed-slice pipeline, shared memory can cost more tokens; its win is recall quality — catching the Day 23 link — not always fewer tokens.</p>
+
+  <h4 class="section-title">Architecture</h4>
+  <p>Python 3.10+ standard library only, zero installs. <code>app.py</code> serves the site and API; <code>attackertrail/agents.py</code> holds the five agents, <code>engine.py</code> scoring and orchestration, <code>context_store.py</code> private/shared memory and provenance, <code>fingerprint.py</code> trail matching, <code>scenarios.py</code> synthetic cases A–D; <code>static/</code> is this paper-poster movie UI. Demo mode needs no key; Meko mode connects a real datapack with two settings.</p>
+
+  <h4 class="section-title">How to run and test</h4>
+  <p><code>python3 app.py</code> then open <code>http://127.0.0.1:8765</code> — the 30-second movie plays by itself, tap “Play with voice” for the suspicious storytelling narration. Tests: <code>python3 -m unittest discover -s tests -v</code> — 38 tests, no network.</p>
+
+  <h4 class="section-title">Limitations</h4>
+  <p>Synthetic data only; no real bank integration and no real customers. Deterministic scoring, no LLM call in demo mode. Live Meko test still pending. Token figures are estimates. A partial match escalates to a human rather than convicting, and a genuine customer must not be falsely blocked — both are tested cases, not claims.</p>
+
+  <h4 class="section-title">Links</h4>
+  <p>GitHub: <a href="https://github.com/alfrid420/attackertrail">github.com/alfrid420/attackertrail</a><br>
+  Demo video: animated detective story in the submission package (attackertrail-demo-video.mp4 in the repo)</p>
+</section>
+</main>
+
+<footer><p>AttackerTrail · synthetic data · demo needs no key · a human makes the final call.</p></footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
