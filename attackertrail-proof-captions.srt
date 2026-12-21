@@ -1,0 +1,19 @@
+1
+00:02:39,000 --> 00:02:44,000
+Real project proof — the actual website. Same five agents. Same thief. Synthetic data.
+
+2
+00:02:44,000 --> 00:02:50,000
+Day 0: attack stopped — trail saved. Risk 80.3, BLOCK.
+
+3
+00:02:50,000 --> 00:02:57,000
+Day 23: 6/6 signs matched — BLOCKED. Risk 81.4, blocked before payout.
+
+4
+00:02:57,000 --> 00:03:03,000
+Day 24: genuine customer — ALLOW. Risk 13.8, real customers pass.
+
+5
+00:03:03,000 --> 00:03:05,000
+That is the real project, running. python3 app.py

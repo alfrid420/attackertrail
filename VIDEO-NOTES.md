@@ -1,5 +1,31 @@
 # Demo video notes — AttackerTrail
 
+**FINAL hybrid version (21 Dec 2026, night)** —
+`attackertrail-demo-video-final-upload.mp4` (master:
+`attackertrail-demo-video-final.mp4`), **191 s (3:11), 1920x1080,
+24 fps, H.264 + AAC 48 kHz, faststart**. Well under the 5:00 limit.
+Not submitted or uploaded/hosted yet.
+
+Structure: monu's fixed cute-agent animated story (2:39 of it, five
+distinct fuzzy agents + hooded thief, normal bank on Earth, one softer
+detective voice, labels/icons corrected) → **26 s real screen-recording
+proof** (2:39–3:05) captured by clicking through the actual website
+(`python3 app.py`): home with the same five agents/thief and the
+"synthetic data" badge, Day 0 BLOCK risk 80.3 trail saved, Day 23
+BLOCKED risk 81.4 with 6/6 signs matched, Day 24 ALLOW risk 13.8 —
+real UI screens with simple-English captions and gentle zooms, music
+bed from the source video, no added voice → original final card
+(AttackerTrail, tagline, `github.com/alfrid420/attackertrail`,
+`python3 app.py`). Proof captions: `attackertrail-proof-captions.srt`.
+Thumbnail: `thumbnail.png` (final cute-agent frame).
+
+Website characters were changed the same night to match the video cast
+(teal DEVICE / purple IDENTITY / orange MONEY / mint MEMORY / pink
+DECISION + hooded black thief); engine and scores unchanged, tests
+106/106.
+
+## Previous version (superseded, do not submit)
+
 **Current version: v2 (21 Dec 2026, evening)** —
 `attackertrail-demo-video-v2.mp4` (also copied to
 `attackertrail-demo-video.mp4`), **165.04 s (2:45), 1920x1080, 24 fps,
@@ -53,8 +79,11 @@ voice changed after the opening, end card unnecessary):
   no fake payout. Canonical demo scores 80.3 / 81.4 6/6 / 45.1 / 13.8 /
   50.9; Meko Cloud live run Day 23 was 78.2 Block recall 6/6
   (`docs/meko-cloud-evidence.json`), narrated as live-tested and blocked.
-- Animation is an illustration of the canonical run, not a screen
-  recording of the web UI.
+- The animated story is an illustration of the canonical run; the
+  2:39–3:05 segment is a real screen recording of the actual website
+  running the canonical cases (Day 0 80.3 / Day 23 81.4 6/6 /
+  Day 24 13.8), captured 21 Dec 2026 after the website characters
+  were matched to the video cast.
 
 ## Verification performed (v2)
 - ffprobe: 165.041667 s, 1920x1080, 24 fps, H.264 + AAC 48 kHz.

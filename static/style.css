@@ -529,3 +529,35 @@ details.full-details>summary:hover{text-decoration:underline}
  .money{width:34px;height:34px;font-size:18px}
  .layout-simple{padding:14px}
 }
+
+/* Video-matching fuzzy agents + hooded thief (21 Dec 2026) */
+.agent-face{background:none!important;clip-path:none!important;width:92px;height:104px;display:grid;place-items:center}
+.agent-face svg{width:92px;height:104px;overflow:visible}
+.agent-node{width:138px}
+.agent-node strong{margin-top:2px}
+.hacker .actor-face svg{width:74px;height:83px}
+.hacker{background:#17171c}
+@media(max-width:760px){
+ .agent-face{width:52px;height:59px}.agent-face svg{width:52px;height:59px}
+ .agent-node{width:92px}.hacker .actor-face svg{width:44px;height:50px}
+}
+.agent-face{box-shadow:none!important;filter:drop-shadow(4px 8px 8px rgba(110,64,18,.28))}
+.agent-node.recall .agent-face,.agent-node.watch .agent-face{filter:drop-shadow(0 0 14px rgba(224,123,36,.8))}
+.node-core{width:150px;height:150px}
+.a1{top:19%}.a2{left:70%;top:35%}.a5{left:30%;top:35%}
+.a3{left:69%;top:71%}.a4{left:31%;top:71%}
+.hacker{left:6%;bottom:10%}
+.scene[data-step="2"] .hacker,.scene[data-step="3"] .hacker{left:12%;bottom:28%}
+.scene[data-step="4"] .hacker,.scene[data-step="5"] .hacker{left:15%;bottom:30%}
+.scene[data-step="6"] .hacker{left:82%;bottom:14%}
+@media(max-width:760px){
+ .node-core{width:96px;height:96px}
+ .a2{left:74%}.a5{left:26%}.a3{left:73%}.a4{left:27%}
+ .hacker{left:2%;bottom:16%}
+}
+@media(max-width:760px){
+ .agent-face{width:42px;height:48px}.agent-face svg{width:42px;height:48px}
+ .agent-node{width:78px}.agent-node strong{font-size:10px}.agent-node small{font-size:8.5px}
+ .actor{min-width:78px}.hacker .actor-face svg{width:36px;height:40px}
+ .victim{transform:scale(.82);transform-origin:bottom right}
+}

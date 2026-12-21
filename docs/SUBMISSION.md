@@ -112,8 +112,10 @@ demo-mode statement below.
 ## Links
 - GitHub repo: https://github.com/alfrid420/attackertrail
   (verify public + current before submitting)
-- Demo video (<5 min): animated multi-character detective story
-  (genre-4, detective voice A opening, burned captions) + judge proof.
+- Demo video (<5 min): FINAL hybrid 3:11 — cute-agent animated
+  detective story (five distinct fuzzy agents + hooded thief, burned
+  captions) + 26 s real screen-recording proof of the actual website
+  (Day 0 BLOCK 80.3, Day 23 BLOCKED 81.4 6/6, Day 24 ALLOW 13.8).
   The MP4 is **not in the GitHub repo** (gitignored for size); it must be
   hosted/uploaded and the verified working link pasted here at
   submission time. [insert verified hosted video link at submission]
