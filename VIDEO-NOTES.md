@@ -30,7 +30,7 @@ Thumbnail: `thumbnail.png` (final cute-agent frame).
 Website characters were changed the same night to match the video cast
 (teal DEVICE / purple IDENTITY / orange MONEY / mint MEMORY / pink
 DECISION + hooded black thief); engine and scores unchanged, tests
-106/106.
+111/111.
 
 ## Previous version (superseded, do not submit)
 

@@ -42,7 +42,7 @@ the one exception to no-asking.
   (timing spot-checked), no placeholder voice.
 - [x] Engine unchanged: canonical scores A 80.3 Block · B 81.4 Block
   6/6 · baseline 45.1 Escalate · C 13.8 Allow · D 50.9 Escalate 3/6.
-- [x] Tests: **106/106** — `python3 -m unittest discover -s tests -v` (no network, no key).
+- [x] Tests: **111/111** — `python3 -m unittest discover -s tests -v` (no network, no key).
 - [x] Live Meko Cloud verified 21 Dec 2026: all checks PASS (Day 0 80.3 block → Day 23 78.2 block 6/6 from case-a, baseline 45.1, benign 13.8 allow, playbook search + artifact round-trip), evidence `docs/meko-cloud-evidence.json`. Local OSS also PASS, `docs/meko-live-evidence.json`.
 - [x] README: detailed, simple install/run/test/Meko guide.
 - [x] Submission text: `docs/SUBMISSION.md` (copy into HackerEarth form,
@@ -128,7 +128,7 @@ the one exception to no-asking.
 ## Improvement pass — 21 Dec 2026
 - [x] Server hardening + `/api/health` + input validation (400s, body cap, lock, security headers).
 - [x] `meko_live_check.py` ready: `MEKO_API_KEY=... python3 meko_live_check.py` → paste PASS lines here + JUDGE-REVIEW after live run.
-- [x] Tests 44/44 at that pass, fresh-copy verified, canonical scores exact. (Suite has since grown to 106/106; see above.)
+- [x] Tests 44/44 at that pass, fresh-copy verified, canonical scores exact. (Suite has since grown to 111/111; see above.)
 - [x] GitHub public/pushed and Meko Cloud live-verified, both 21 Dec 2026. Remaining only: hosted video link.
 
 ## Win-maximization round — 21 Dec 2026 (night, monu: "keep improving, I really want to win")

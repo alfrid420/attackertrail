@@ -1,5 +1,7 @@
 # Verification — AttackerTrail
 
+> Note: 19 Dec sections below are a dated log; claims there about no live Meko run are superseded by the 21 Dec live-verified results later in this file and `docs/meko-cloud-evidence.json`.
+
 ## Pass 1 (builder, 2026-12-19)
 - `python3 -m unittest discover -s tests -v` → **20 tests, all pass**
   (local store add/search/promote/knowledge/conversation/artifact/learning;

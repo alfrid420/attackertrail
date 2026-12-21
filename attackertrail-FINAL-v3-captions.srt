@@ -143,7 +143,7 @@ Without memory, it caught none. The data is synthetic, and we say so honestly.
 AttackerTrail. Five agents. One memory. He returned.
 
 37
-00:02:34,981 --> 00:02:41,172
+00:02:34,981 --> 00:02:39,000
 They remembered. Run it yourself with python three app dot py.
 
 38
