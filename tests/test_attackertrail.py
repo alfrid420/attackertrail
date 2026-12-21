@@ -24,7 +24,7 @@ class LocalStoreTests(unittest.TestCase):
                               author="signal-scout", scope="private",
                               tags=["fingerprint"])
         self.store.add_memory("customer likes paper statements",
-                              author="signal-scout", scope="shared")
+                              author="risk-arbiter", scope="shared")
         hits = self.store.search_memories("canvas-9f3ac41e mule",
                                           scope="private", reader="case-historian")
         self.assertEqual(len(hits), 1)

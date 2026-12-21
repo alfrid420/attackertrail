@@ -40,9 +40,12 @@ exactly this:
 3. **Day 23 · With memory** → run it: **81.4, 6/6 signs, BLOCKED**
    before payout.
 
-Same case, same data — memory is the only difference. Optional extras:
-`python3 -m unittest discover -s tests -v` (full test suite, no network,
-no key) and `curl http://127.0.0.1:8765/api/health` → `{"ok": true, ...}`.
+Same case, same data — memory is the only difference. Even faster:
+`python3 judge_check.py` verifies every headline number, the governance
+boundary and the live-Meko evidence files in one command (no network,
+no key). Optional extras: `python3 -m unittest discover -s tests -v`
+(111 tests, no network, no key) and
+`curl http://127.0.0.1:8765/api/health` → `{"ok": true, ...}`.
 
 ---
 
@@ -182,12 +185,17 @@ shared context layer for all five agents plus the human:
 - **Decision tracing** — an ordered, replayable trace of every read,
   write, promotion, contradiction and verdict: who knew what, and when.
 - **Learning** — analyst verdicts reweight signals for future cases.
-- **Sharing / collaboration** — five agents + human on one datapack;
-  private → shared promotion is the sharing step, with a memory
-  provenance graph showing exactly which memory was recalled and who
-  wrote it. Honest limit: all agents run under a single owner API key
-  (`agent_id` attribution only), so "private" is an app-level
-  convention, not enforced access control between agents.
+- **Sharing / collaboration + enforced governance** — five agents +
+  human on one datapack; private → shared promotion is the sharing
+  step, with a memory provenance graph showing exactly which memory was
+  recalled and who wrote it. Roles are **enforced in code**
+  (`attackertrail/governance.py`, tested in `tests/test_governance.py`):
+  contributor agents cannot write shared memory or promote, only the
+  Risk Arbiter (maintainer) promotes suspected trails/clearances, only
+  the human analyst (owner) verdicts/confirms/disputes, viewers cannot
+  write. Honest limit: enforcement is application-level mirroring Meko
+  datapack roles; Meko calls still run under a single owner API key, so
+  it is not yet Meko multi-member access control.
 - **Postgres mapping** — a Meko Cloud datapack's context (memory,
   knowledge, conversations, artifacts) sits on YugabyteDB, a
   distributed PostgreSQL-compatible database; AttackerTrail uses that

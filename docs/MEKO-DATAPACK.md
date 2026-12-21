@@ -1,13 +1,11 @@
 # AttackerTrail on Meko — datapack design, governance, and live-run guide
 
-Honest status first: **no live Meko run has happened yet** (no API key
-exists at the time of writing). Everything below describes the implemented
-client (`attackertrail/context_store.py`), verified against mock transport
-in `tests/test_meko.py`, plus the official Meko behaviour recorded in
-`RESEARCH-meko.md` (docs.mekodata.ai, verified 2026-12-19/21). Contract
-details that only a live key can confirm are listed under
-[Uncertainties](#uncertainties-to-confirm-on-the-first-live-run) — nothing
-here claims a live integration that has not run. Demo mode
+Honest status first: **live-verified 21 Dec 2026** on Meko Cloud
+(YugabyteDB-backed, all checks PASS, `docs/meko-cloud-evidence.json`)
+and on local open-source Meko (SQLite, `docs/meko-live-evidence.json`).
+Everything below describes the implemented client
+(`attackertrail/context_store.py`), also mock-tested in
+`tests/test_meko.py`, plus official Meko behaviour in `RESEARCH-meko.md`. Demo mode
 (`LocalContextStore`) mirrors the same model in memory and needs no key;
 canonical demo scores are unchanged by the Meko-path work
 (A 80.3, B 81.4 with 6/6 trail match, B baseline 45.1, C 13.8, D 50.9).
@@ -50,12 +48,17 @@ than the limitation.
   goes through `context_search` without scope filtering (filtering would
   discard the promoted trail). Promotion — not the tag — is the real
   sharing boundary, and it is one-way (the private copy is removed).
-- **Promotion is the governed act.** Only the Risk Arbiter promotes
-  trails/clearances (on its recommendation, as `suspected`), and only a
-  human verdict promotes feedback and trail status changes
-  (`confirmed`/`disputed`). On Meko, `memory_promote` is owner/maintainer
-  only — with today's single owner key that check always passes, so the
-  governance is enforced by our code path, not yet by Meko roles.
+- **Promotion is the governed act, enforced in code (21 Dec win round).**
+  `attackertrail/governance.py` enforces the role matrix below in both
+  stores before any write/promotion: contributor agents cannot write
+  shared memory or promote (GovernanceError), only the Risk Arbiter
+  (maintainer) promotes suspected trails/clearances, only the human
+  analyst (owner) records verdicts/feedback and confirm/dispute status,
+  viewers cannot write. Tests: `tests/test_governance.py`; demo:
+  `python3 judge_check.py`. Honest limit remains: this is
+  application-level enforcement mirroring Meko roles — Meko calls still
+  run under one owner API key, so it is not yet Meko multi-member
+  access control.
 - **Fail-closed identity.** If `memory_add` / `conversation_create` /
   datapack creation returns no parseable id, the client raises
   `MekoError` instead of inventing one — a guessed id would make

@@ -1,10 +1,15 @@
 # Demo video notes — AttackerTrail
 
-**FINAL hybrid version (21 Dec 2026, night)** —
-`attackertrail-demo-video-final-upload.mp4` (master:
-`attackertrail-demo-video-final.mp4`), **191 s (3:11), 1920x1080,
-24 fps, H.264 + AAC 48 kHz, faststart**. Well under the 5:00 limit.
-Not submitted or uploaded/hosted yet.
+**FINAL v3 hybrid version (21 Dec 2026, night)** —
+`attackertrail-demo-video-FINAL-v3.mp4`, **191 s (3:11), 1920x1080,
+24 fps, H.264 + AAC 48 kHz, faststart, 25,911,733 bytes,
+sha256 977044ff3425fc01a318270917b7958145eb3da0e063ca61e0aef7f212d02af3**.
+Well under the 5:00 limit. Not submitted or uploaded/hosted yet.
+Use this newly named file only; earlier same-named attachments may be
+cached by players. In v3 there is **no narration at all after 2:39**
+through the proof and final card — clean instrumental pad only, final
+GitHub line is visual text only, so it cannot repeat. Last-35-seconds
+audio sample: `attackertrail-FINAL-v3-last35s-audio-sample.mp3`.
 
 Structure: monu's fixed cute-agent animated story (2:39 of it, five
 distinct fuzzy agents + hooded thief, normal bank on Earth, one softer
@@ -17,8 +22,7 @@ real UI screens with simple-English captions and gentle zooms, clean
 instrumental music bed with no narration (audio rebuilt 21 Dec night:
 the first merge looped a source-tail fragment, repeating "on GitHub"
 through the proof; narration now plays exactly once from monu's fixed
-video, gently mastered, mean −16.0 dB, peak −1.5 dB; upload copy
-25,916,241 bytes) → original final card
+video, gently mastered, mean −16.1 dB, peak −1.5 dB) → original final card
 (AttackerTrail, tagline, `github.com/alfrid420/attackertrail`,
 `python3 app.py`). Proof captions: `attackertrail-proof-captions.srt`.
 Thumbnail: `thumbnail.png` (final cute-agent frame).

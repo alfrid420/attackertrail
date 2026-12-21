@@ -1,0 +1,167 @@
+1
+00:00:00,000 --> 00:00:03,174
+A thief can break into your bank account today.
+
+2
+00:00:03,174 --> 00:00:07,235
+Then he can return weeks later, looking like a stranger.
+
+3
+00:00:07,235 --> 00:00:09,998
+The bank sees two small attacks.
+
+4
+00:00:09,998 --> 00:00:13,602
+It misses the truth. It is the same man.
+
+5
+00:00:13,602 --> 00:00:18,660
+On day zero, he slipped into a customer's account, and reached for the money.
+
+6
+00:00:18,660 --> 00:00:22,453
+He thought no one noticed. But five agents were watching.
+
+7
+00:00:23,053 --> 00:00:25,171
+Each agent watches one thing. One watches the device.
+
+8
+00:00:25,171 --> 00:00:28,171
+One watches identity. One watches the money.
+
+9
+00:00:28,171 --> 00:00:33,823
+One searches memory. And one weighs all the clues.
+
+10
+00:00:33,823 --> 00:00:40,361
+Together, they saved six signs of this attacker in one shared memory, powered by Meko.
+
+11
+00:00:40,361 --> 00:00:42,969
+The risk score was eighty point three.
+
+12
+00:00:42,969 --> 00:00:45,337
+Blocked. The money never moved.
+
+13
+00:00:45,937 --> 00:00:50,858
+Twenty-three days later, he returned. A new victim.
+
+14
+00:00:50,858 --> 00:00:54,783
+A new address. A smaller amount.
+
+15
+00:00:54,783 --> 00:00:59,349
+Alone, it looked harmless. But the memory agent remembered.
+
+16
+00:00:59,349 --> 00:01:02,870
+Device. Typing. Mouse. Money route. Session time.
+
+17
+00:01:02,870 --> 00:01:06,172
+Recovery path. Six of six signs matched.
+
+18
+00:01:06,172 --> 00:01:09,023
+Same attacker. Blocked again, before any payout.
+
+19
+00:01:09,023 --> 00:01:12,686
+We tested this live on Meko Cloud.
+
+20
+00:01:12,686 --> 00:01:13,737
+It remembered, and it blocked him.
+
+21
+00:01:14,337 --> 00:01:18,581
+Now take the memory away. Same attacker.
+
+22
+00:01:18,581 --> 00:01:23,159
+Same day. But each agent works alone, and nobody connects the clues.
+
+23
+00:01:23,159 --> 00:01:28,343
+Zero of six signs matched. The score fell to forty-five point one.
+
+24
+00:01:28,343 --> 00:01:31,978
+Only escalate. He almost slipped through.
+
+25
+00:01:31,978 --> 00:01:34,475
+That is the difference shared memory makes.
+
+26
+00:01:35,075 --> 00:01:38,911
+But memory must also protect real customers.
+
+27
+00:01:38,911 --> 00:01:44,975
+On day twenty-four, a real customer travelled to a new city and moved a large amount.
+
+28
+00:01:44,975 --> 00:01:49,934
+It looked risky. But it was their own device, and their checks passed.
+
+29
+00:01:49,934 --> 00:01:57,836
+Allowed, at thirteen point eight. And when only three of six signs match, the system does not punish.
+
+30
+00:01:57,836 --> 00:01:59,801
+It asks a human to decide.
+
+31
+00:02:00,401 --> 00:02:09,430
+Inside Meko, the agents share memory, knowledge, conversations, case files, decision traces, learning, and context.
+
+32
+00:02:09,430 --> 00:02:13,801
+Every decision can be replayed. Who knew what, and when.
+
+33
+00:02:13,801 --> 00:02:16,634
+A human always makes the final call.
+
+34
+00:02:16,634 --> 00:02:24,717
+In our synthetic test of two thousand seven hundred trials, memory caught ninety-five percent of returning attackers.
+
+35
+00:02:24,717 --> 00:02:30,559
+Without memory, it caught none. The data is synthetic, and we say so honestly.
+
+36
+00:02:31,159 --> 00:02:34,981
+AttackerTrail. Five agents. One memory. He returned.
+
+37
+00:02:34,981 --> 00:02:41,172
+They remembered. Run it yourself with python three app dot py.
+
+38
+00:02:39,000 --> 00:02:44,000
+Real project proof — the actual website. Same five agents. Same thief. Synthetic data.
+
+39
+00:02:44,000 --> 00:02:50,000
+Day 0: attack stopped — trail saved. Risk 80.3, BLOCK.
+
+40
+00:02:50,000 --> 00:02:57,000
+Day 23: 6/6 signs matched — BLOCKED. Risk 81.4, blocked before payout.
+
+41
+00:02:57,000 --> 00:03:03,000
+Day 24: genuine customer — ALLOW. Risk 13.8, real customers pass.
+
+42
+00:03:03,000 --> 00:03:05,000
+That is the real project, running. python3 app.py

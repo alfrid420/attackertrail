@@ -561,3 +561,16 @@ details.full-details>summary:hover{text-decoration:underline}
  .actor{min-width:78px}.hacker .actor-face svg{width:36px;height:40px}
  .victim{transform:scale(.82);transform-origin:bottom right}
 }
+
+/* Mobile de-crowd (21 Dec win round): first glance = hacker, five
+   agents, orb. Small labels and day markers step back on phones. */
+@media(max-width:760px){
+ .agent-node small{display:none}
+ .agent-node{width:70px}
+ .node-core{width:88px;height:88px}
+ .node-core small{display:none}
+ .day-marker{display:none}
+ .scene-signs .sign{font-size:9.5px;padding:3px 6px}
+ .actor small{display:none}
+ .scene{height:min(52vh,470px)}
+}

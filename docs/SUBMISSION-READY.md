@@ -130,3 +130,43 @@ the one exception to no-asking.
 - [x] `meko_live_check.py` ready: `MEKO_API_KEY=... python3 meko_live_check.py` → paste PASS lines here + JUDGE-REVIEW after live run.
 - [x] Tests 44/44 at that pass, fresh-copy verified, canonical scores exact. (Suite has since grown to 106/106; see above.)
 - [x] GitHub public/pushed and Meko Cloud live-verified, both 21 Dec 2026. Remaining only: hosted video link.
+
+## Win-maximization round — 21 Dec 2026 (night, monu: "keep improving, I really want to win")
+
+Implemented (safe, no engine-score change; canonical scores re-verified
+80.3 / 81.4 6-6 / baseline 45.1 / 13.8 / 50.9 3-6):
+- **Enforced role governance** (`attackertrail/governance.py`): contributor
+  agents cannot write shared memory or promote; only Risk Arbiter
+  (maintainer) promotes; only human analyst (owner) verdicts/feedback;
+  viewer cannot write. Enforced in local + Meko stores before any network
+  call. Honest limit: application-level, mirroring Meko roles; still one
+  owner API key, not Meko multi-member access control.
+- **`python3 judge_check.py`** one-command verification (scores, governance
+  denial, live-Meko evidence files; no network/key).
+- Tests **111/111** (5 new governance tests).
+- Mobile de-crowd CSS (small labels/day markers hidden on phones).
+- FINAL v3 captions file `attackertrail-FINAL-v3-captions.srt` (42 cues;
+  narration ends 2:39, proof captions descriptive). Video FINAL v3
+  repetition fix confirmed by monu 21 Dec night.
+- Stale docs corrected (REQUIREMENTS, MEKO-DATAPACK live status, README).
+
+### Remaining checklist with dates (nothing submit/upload/share without monu approval except pre-authorized 16 Jan submission)
+- [ ] **By 28 Dec 2026:** monu decisions — video host (YouTube unlisted
+  recommended / Drive), approve AI-assistance disclosure line in
+  `docs/SUBMISSION.md`, approve re-sharing updated public demo link
+  (current public link shows older version; do not share without approval).
+- [ ] **By 4 Jan 2027:** upload FINAL v3 to chosen host, verify link opens/
+  plays/<5:00/captions; push latest commits to GitHub and verify public/
+  current (push may need monu's authorized GitHub key path — never expose
+  secrets); mobile device screenshot pass.
+- [ ] **By 11 Jan 2027:** HackerEarth form fields/declarations verified
+  (login-walled; needs monu sign-in via secure flow if required);
+  improvement checkpoint: judge re-score, fix only high-value safe items,
+  freeze engine scores.
+- [ ] **15 Jan 2027:** final freeze — full tests + `judge_check.py` +
+  canonical flow + video link + GitHub public/current; submission text
+  final with true live-Meko status and approved disclosure.
+- [ ] **16 Jan 2027 10:00 AM IST:** pre-authorized auto-submit (never
+  double-submit; personal declaration = stop and surface exact text).
+- [ ] **17 Jan 2027 10:00 AM IST:** fallback check only if no receipt.
+- Hard deadline **18 Jan 2027 1:29 PM IST** (17 Jan 11:59 PM PT).

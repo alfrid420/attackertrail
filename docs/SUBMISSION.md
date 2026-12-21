@@ -112,7 +112,7 @@ demo-mode statement below.
 ## Links
 - GitHub repo: https://github.com/alfrid420/attackertrail
   (verify public + current before submitting)
-- Demo video (<5 min): FINAL hybrid 3:11 — cute-agent animated
+- Demo video (<5 min): FINAL v3 hybrid 3:11 (`attackertrail-demo-video-FINAL-v3.mp4`, no narration after 2:39) — cute-agent animated
   detective story (five distinct fuzzy agents + hooded thief, burned
   captions) + 26 s real screen-recording proof of the actual website
   (Day 0 BLOCK 80.3, Day 23 BLOCKED 81.4 6/6, Day 24 ALLOW 13.8).

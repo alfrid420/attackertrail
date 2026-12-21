@@ -4,13 +4,13 @@ Source: https://www.hackerearth.com/lp/challenges/contextcon (see RESEARCH-rules
 Full per-theme brief text is behind interactive modals — **still NOT retrieved**; needs live-browser click-through before submission. **HackerEarth submission-form fields are login-walled and still unretrieved** — record every required field at submission time, in case of extra required fields or declarations.
 
 ## Hard requirements
-- [ ] Use Meko as the context layer (verbatim: "Every project must use Meko as its context layer. You can pair it with any model and any MCP client.") — client built and mock-tested; **live datapack verification still pending monu's free key**, so this stays unchecked until a real live run is evidenced.
+- [x] Use Meko as the context layer (verbatim: "Every project must use Meko as its context layer. You can pair it with any model and any MCP client.") — **live-verified 21 Dec 2026 on Meko Cloud** (all checks PASS, `docs/meko-cloud-evidence.json`) and local OSS Meko (`docs/meko-live-evidence.json`).
 - [x] Pick ONE of 8 themes. Chosen: **03 Agentic fraud detection — "Remember the Attacker"** (share signals · connect the dots · remember past attacks · explain every decision). Rationale: account-takeover trail is inherently multi-agent + memory + audit; lets us also showcase decision tracing (Best shared memory prize) and token metrics without changing theme.
 - [x] Solo OK (teams 1–4), 18+, free, virtual. Monu registered solo.
 - [ ] Submit by **17 Jan 2027 11:59 PM PT** (18 Jan 1:29 PM IST). **Pre-authorized by monu on 20 Dec 2026** (this entry only): auto-submit **16 Jan 2027 10:00 AM IST** without asking again, fallback check **17 Jan 2027 10:00 AM IST**, never double-submit. One exception: if HackerEarth requires a personal declaration only monu can make, stop and surface the exact text to him.
-- [x] Deliverable 1a: recorded demo video **file** made, under 5 minutes (3:52; MP4 is gitignored, not in the repo).
+- [x] Deliverable 1a: recorded demo video **file** made, under 5 minutes — FINAL v3 hybrid 3:11 (`attackertrail-demo-video-FINAL-v3.mp4`, animated story + real proof segment, repetition fixed and confirmed by monu 21 Dec; MP4 gitignored, not in repo). Captions: `attackertrail-FINAL-v3-captions.srt`.
 - [ ] Deliverable 1b: hosted demo video **link** uploaded and verified opening (still to do).
-- [ ] Deliverable 2: GitHub repository **public**/open-source, with setup instructions (setup docs done; public push still pending monu's secure GitHub sign-in).
+- [x] Deliverable 2: GitHub repository **public**/open-source with setup instructions — https://github.com/alfrid420/attackertrail (pushed 21 Dec 2026; re-verify public/current at submission; latest local commits may need push — see docs/SUBMISSION-READY.md).
 - [x] Deliverable 3: documentation (labeled optional; treated as required) — architecture, how Meko is used, token/relevance metrics measured (README + `docs/`).
 
 ## Judging (design targets)

@@ -137,3 +137,16 @@ to verify at submission. Presentation 9.0 → **9.2** (voice-change and
 end-card deductions removed; low-poly style is still stylized, not
 photoreal). Combined honest total: **90.7/100** (27.0 + 22 + 19 +
 13.5 + 9.2).
+
+## Win-maximization round — 21 Dec 2026 (night)
+
+Facts for re-score: enforced role governance in code (contributors cannot
+share/promote, arbiter-only promotion, human-only verdict/feedback, viewer
+read-only; application-level mirroring Meko roles, still one owner key —
+not multi-member Meko access control); `judge_check.py` one-command
+verification; tests 111/111; mobile de-crowd; FINAL v3 video (3:11,
+animated story + real proof, repetition fixed, confirmed by monu) with
+42-cue SRT; stale requirement/docs claims corrected. Canonical scores
+unchanged. Remaining: hosted video link, GitHub push of latest commits,
+public demo link refresh (monu approval), HackerEarth form/declarations,
+AI-disclosure approval, synthetic-data cap.

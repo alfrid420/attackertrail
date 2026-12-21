@@ -52,6 +52,7 @@ import uuid
 from .agents import (AGENTS, AGENT_SIGNALS, clearance, detect_contradictions,
                      score_signals, verdict_for)
 from .context_store import LocalContextStore
+from .governance import require as _gov_require
 from .fingerprint import (STATUS_CONFIDENCE, clearance_block,
                           clearance_from_hit, dedupe_hits, fingerprint_block,
                           fingerprint_hash, fingerprint_match,
@@ -941,7 +942,8 @@ class Engine:
                 "shared_tokens": _tokens(shared_payload)}
 
     # ------------------------------------------------------------------ #
-    def verdict(self, case_id, decision, note=""):
+    def verdict(self, case_id, decision, note="", actor="human-analyst"):
+        _gov_require(actor, "verdict")
         case = self.cases.get(case_id)
         if case is None:
             raise KeyError(f"unknown case: {case_id}")

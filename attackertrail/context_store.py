@@ -37,6 +37,8 @@ import urllib.request
 import uuid
 from collections import Counter
 
+from .governance import GovernanceError, require as _gov_require
+
 MEKO_MCP_URL = "https://mcp.mekodata.ai/mcp"
 MEKO_REST_BASE = "https://api.mekodata.ai/api/v1"
 USER_AGENT = "attackertrail/1.0 (ContextCon hackathon)"
@@ -108,7 +110,7 @@ class ContextStore:
     def add_trace(self, case_id, event):
         raise NotImplementedError
 
-    def record_feedback(self, case_id, decision, signal_keys, note="", conversation_id=None):
+    def record_feedback(self, case_id, decision, signal_keys, note="", conversation_id=None, actor="human-analyst"):
         raise NotImplementedError
 
     def learning_weights(self):
@@ -160,6 +162,7 @@ class LocalContextStore(ContextStore):
 
     # -- memory ---------------------------------------------------------- #
     def add_memory(self, text, author, scope="private", tags=None, metadata=None, conversation_id=None):
+        _gov_require(author, "write_shared" if scope == "shared" else "write_private")
         mem = {
             "id": _short_id("mem"),
             "text": text,
@@ -204,6 +207,7 @@ class LocalContextStore(ContextStore):
                                            reader=reader)
 
     def promote_memory(self, memory_id, actor="risk-arbiter"):
+        _gov_require(actor, "promote")
         mem = self.memories.get(memory_id)
         if mem is None:
             raise KeyError(f"unknown memory id: {memory_id}")
@@ -263,13 +267,14 @@ class LocalContextStore(ContextStore):
         self.traces.setdefault(case_id, []).append(entry)
         return entry
 
-    def record_feedback(self, case_id, decision, signal_keys, note="", conversation_id=None):
+    def record_feedback(self, case_id, decision, signal_keys, note="", conversation_id=None, actor="human-analyst"):
         """Learning: analyst verdicts reweight the signals that fired.
 
         Block/Escalate confirm the signals (weight up, capped); Allow on a
         flagged case teaches the system those signals were benign here
         (weight down, floored). Weights multiply future agent scoring.
         """
+        _gov_require(actor, "feedback")
         delta = {"block": 0.06, "escalate": 0.03, "allow": -0.08}.get(decision, 0.0)
         changed = {}
         for key in signal_keys or []:
@@ -750,6 +755,7 @@ class MekoContextStore(ContextStore):
         Fail-closed: no parseable memory id -> MekoError, never a locally
         invented id that promotion/recall could never resolve.
         """
+        _gov_require(author, "write_shared" if scope == "shared" else "write_private")
         args = {
             "text": text,
             "agent_id": author,
@@ -960,6 +966,7 @@ class MekoContextStore(ContextStore):
         return selected[:limit]
 
     def promote_memory(self, memory_id, actor="risk-arbiter"):
+        _gov_require(actor, "promote")
         if not memory_id:
             raise MekoError("promote_memory called with no memory id.")
         args = {"memory_ids": [memory_id], "agent_id": actor}
@@ -1216,7 +1223,7 @@ class MekoContextStore(ContextStore):
         self._local_traces.setdefault(case_id, []).append(entry)
         return entry
 
-    def record_feedback(self, case_id, decision, signal_keys, note="", conversation_id=None):
+    def record_feedback(self, case_id, decision, signal_keys, note="", conversation_id=None, actor="human-analyst"):
         """Analyst verdict: shared (promoted) feedback memory + weights.
 
         The verdict memory is written with scope="shared", which promotes
@@ -1225,6 +1232,7 @@ class MekoContextStore(ContextStore):
         agents. Weights are applied only after the shared write succeeds,
         so a failed write can be retried without double-learning.
         """
+        _gov_require(actor, "feedback")
         delta = {"block": 0.06, "escalate": 0.03, "allow": -0.08}.get(decision, 0.0)
         changed = {}
         for key in signal_keys or []:
