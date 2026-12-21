@@ -679,5 +679,75 @@ class HttpApiTests(unittest.TestCase):
         self.assertIn(b"AttackerTrail", raw)
 
 
+class ServerHardeningTests(unittest.TestCase):
+    """Judge-proofing: health check, input validation, security headers."""
+
+    @classmethod
+    def setUpClass(cls):
+        import app as app_module
+        cls.server = app_module.make_server(port=0)
+        cls.port = cls.server.server_address[1]
+        cls.thread = threading.Thread(target=cls.server.serve_forever,
+                                      daemon=True)
+        cls.thread.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def raw(self, path, data=None, method=None):
+        url = f"http://127.0.0.1:{self.port}{path}"
+        req = urllib.request.Request(
+            url, data=data,
+            headers={"Content-Type": "application/json"},
+            method=method or ("POST" if data is not None else "GET"))
+        try:
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                return resp.status, resp.headers, resp.read()
+        except urllib.error.HTTPError as exc:
+            return exc.code, exc.headers, exc.read()
+
+    def test_health_endpoint(self):
+        status, headers, raw = self.raw("/api/health")
+        self.assertEqual(status, 200)
+        body = json.loads(raw)
+        self.assertTrue(body["ok"])
+        self.assertTrue(body["synthetic_data"])
+        self.assertEqual(headers["X-Content-Type-Options"], "nosniff")
+
+    def test_non_object_json_body_is_400_not_500(self):
+        status, _, raw = self.raw("/api/run", data=b'["case-a"]')
+        self.assertEqual(status, 400)
+        self.assertIn("JSON object", json.loads(raw)["error"])
+
+    def test_invalid_json_is_400(self):
+        status, _, _ = self.raw("/api/run", data=b"{not json")
+        self.assertEqual(status, 400)
+
+    def test_oversized_body_is_400(self):
+        status, _, raw = self.raw("/api/run", data=b"x" * (70 * 1024))
+        self.assertEqual(status, 400)
+        self.assertIn("too large", json.loads(raw)["error"])
+
+    def test_head_health(self):
+        status, _, raw = self.raw("/api/health", method="HEAD")
+        self.assertEqual(status, 200)
+
+
+class MekoLiveCheckTests(unittest.TestCase):
+    def test_no_key_exits_2_with_instructions(self):
+        import os
+        import subprocess
+        import sys
+        env = {k: v for k, v in os.environ.items()
+               if k not in ("MEKO_API_KEY", "MEKO_DATAPACK_ID")}
+        proc = subprocess.run([sys.executable, "meko_live_check.py"],
+                              capture_output=True, text=True, env=env,
+                              timeout=30)
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("MEKO_API_KEY is not set", proc.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

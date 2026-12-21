@@ -442,3 +442,6 @@ body{background:linear-gradient(180deg,#fbf3e4,#f4e6cf)}
  .actor{min-width:92px;padding:7px}.actor strong{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.scene,.actor,.money,.thread,.links line{animation:none!important}}
+
+/* Keyboard accessibility: visible focus for every interactive element */
+:focus-visible{outline:3px solid #b45309;outline-offset:2px;border-radius:6px}

@@ -62,11 +62,21 @@ Stop the server with `Ctrl+C`. To use a different port:
 python3 -m unittest discover -s tests -v
 ```
 
-**38 tests, no network, no key.** They cover the canonical scores,
+**44 tests, no network, no key.** They cover the canonical scores,
 fingerprint recall, suspected/confirmed/disputed trail lifecycle, hash
 dedup, contradiction detection, token measurement, the HTTP API
 (including the one-verdict lock, HTTP 409 on a second verdict), and the
-Meko client payloads via mock transport.
+Meko client payloads via mock transport, plus server hardening
+(health endpoint, input validation, security headers).
+
+### Judge verification in 60 seconds
+
+1. `python3 -m unittest discover -s tests` → **44 tests OK**.
+2. `python3 app.py` → open http://127.0.0.1:8765 — five agents, hacker
+   and shared memory visible in the first two seconds; story auto-plays.
+3. `curl http://127.0.0.1:8765/api/health` → `{"ok": true, ...}`.
+4. In "Try a single case": run Day 23 **without** memory (45.1, missed),
+   reset, run Day 0 then Day 23 **with** memory (81.4, 6/6, blocked).
 
 ### Troubleshooting
 
@@ -185,6 +195,20 @@ only to ensure a datapack on startup when no ID is configured.
 > datapack** — that needs the project owner's free key. Demo mode never
 > touches the network and cannot crash from a missing key.
 
+**One-command live verification** (once a key exists — this is the exact
+evidence to paste into the submission docs):
+
+```bash
+MEKO_API_KEY="your-key" python3 meko_live_check.py
+# mode: meko  datapack: <id> (...)
+# Case A Day 0 : risk=80.3 decision=block
+# Case B Day 23: risk=... decision=... trail_match=6/6
+# PASS: shared memory round-tripped through live Meko
+```
+
+Without a key it exits with code 2 and setup instructions; it never
+prints the key.
+
 ---
 
 ## Measured results (real run, synthetic cases)
@@ -228,7 +252,7 @@ Full line-by-line table: [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
   the cross-case memory gap is exactly what siloed scoring misses,
   demonstrated by the baseline run on identical data.
 - **Technical execution (20%)** — zero-dependency working app, layered
-  architecture, 38 tests including mock-transport Meko payload
+  architecture, 44 tests including mock-transport Meko payload
   verification and metadata-stripped recall.
 - **Innovation (15%)** — cross-case attacker fingerprint recall
   (remember the trail, not the IP), memory provenance graph,
@@ -271,6 +295,7 @@ attackertrail/context_store.py
 
 | Endpoint | Purpose |
 |---|---|
+| `GET /api/health` | liveness + mode (demo/meko), no key exposed |
 | `GET /api/status` | mode (demo/meko), datapack, counts, learning weights |
 | `GET /api/scenarios` | seeded synthetic cases |
 | `POST /api/run {scenario_id, mode: shared\|baseline}` | run an investigation |

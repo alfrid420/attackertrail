@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -29,6 +30,10 @@ CONTENT_TYPES = {".html": "text/html; charset=utf-8",
                  ".mp3": "audio/mpeg"}
 
 engine = Engine(store_from_env())
+# ThreadingHTTPServer + one shared Engine: serialize engine access so
+# concurrent judge clicks / resets cannot interleave case state.
+ENGINE_LOCK = threading.RLock()
+MAX_BODY_BYTES = 64 * 1024
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -47,6 +52,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("X-Frame-Options", "SAMEORIGIN")
         for key, value in (headers or {}).items():
             self.send_header(key, value)
         self.end_headers()
@@ -56,15 +64,27 @@ class Handler(BaseHTTPRequestHandler):
         self._send(status, {"error": message})
 
     def _json_body(self):
-        length = int(self.headers.get("Content-Length") or 0)
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            raise ValueError("invalid Content-Length")
+        if length < 0 or length > MAX_BODY_BYTES:
+            raise ValueError("request body too large")
         raw = self.rfile.read(length) if length else b"{}"
         try:
-            return json.loads(raw.decode("utf-8") or "{}")
-        except json.JSONDecodeError:
+            body = json.loads(raw.decode("utf-8") or "{}")
+        except (json.JSONDecodeError, UnicodeDecodeError):
             raise ValueError("request body must be valid JSON")
+        if not isinstance(body, dict):
+            raise ValueError("request body must be a JSON object")
+        return body
 
     # -- routes ---------------------------------------------------------- #
     def do_GET(self):
+        with ENGINE_LOCK:
+            return self._do_GET()
+
+    def _do_GET(self):
         parsed = urlparse(self.path)
         path = parsed.path.rstrip("/") or "/"
         try:
@@ -72,6 +92,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self._static("index.html")
             if path.startswith("/static/"):
                 return self._static(path[len("/static/"):])
+            if path == "/api/health":
+                return self._send(200, {"ok": True, "app": "AttackerTrail",
+                                        "mode": engine.store.mode,
+                                        "synthetic_data": True})
             if path == "/api/status":
                 status = engine.store.status()
                 status.update({
@@ -111,6 +135,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._error(500, f"internal error: {exc}")
 
     def do_POST(self):
+        with ENGINE_LOCK:
+            return self._do_POST()
+
+    def _do_POST(self):
         global engine
         path = urlparse(self.path).path.rstrip("/") or "/"
         try:
@@ -153,6 +181,20 @@ class Handler(BaseHTTPRequestHandler):
             return self._error(502, str(exc))
         except Exception as exc:
             return self._error(500, f"internal error: {exc}")
+
+    def do_HEAD(self):
+        path = urlparse(self.path).path.rstrip("/") or "/"
+        if path in ("/", "/api/health"):
+            body = b"ok" if path == "/api/health" else b""
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            return
+        self.send_response(404)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
 
     def _static(self, name):
         # Serve only files inside static/ (no path traversal).

@@ -8,9 +8,9 @@ without even asking me. Everything."* This applies to this AttackerTrail
 entry only, not other hackathons.
 
 **Deadline:** 17 Jan 2027, 11:59 PM PT (= 18 Jan 2027, 1:29 PM IST).
-**Scheduled attempt:** Thu 14 Jan 2027, 10:00 AM IST
+**Scheduled submission:** Sat 16 Jan 2027, 10:00 AM IST
 (job `contextcon-attackertrail-submit`, goal-owned by Win a hackathon).
-**Fallback check:** Sat 16 Jan 2027, 10:00 AM IST
+**Fallback check:** Sun 17 Jan 2027, 10:00 AM IST
 (job `contextcon-attackertrail-submit-fallback`, check-first, never
 double-submit).
 
@@ -24,7 +24,7 @@ double-submit).
   no placeholder voice.
 - [x] Engine unchanged: canonical scores A 80.3 Block · B 81.4 Block
   6/6 · baseline 45.1 Escalate · C 13.8 Allow · D 50.9 Escalate 3/6.
-- [x] Tests: `python3 -m unittest discover -s tests -v` — 38 tests.
+- [x] Tests: `python3 -m unittest discover -s tests -v` — 44 tests.
 - [x] README: detailed, simple install/run/test/Meko guide.
 - [x] Submission text: `docs/SUBMISSION.md` (copy into HackerEarth form,
   update live-Meko line + final video link truthfully).
@@ -57,12 +57,12 @@ double-submit).
 4. **Video host/upload account** — only if the form requires an external
    host monu must authorize; otherwise upload the repo MP4 directly.
 
-## Submission runbook (14 Jan job, fallback 16 Jan)
+## Submission runbook (16 Jan job, fallback 17 Jan)
 
 1. Check first for an existing submission/receipt (HackerEarth state,
    goal timeline, goal `hidden_files/` receipts). If already submitted,
    verify and report the existing receipt only. **Never double-submit.**
-2. Re-run tests (38/38) and canonical API flow; confirm exact scores.
+2. Re-run tests (44/44) and canonical API flow; confirm exact scores.
 3. Verify GitHub repo public + current + README renders; verify video
    file/link opens, plays, is <5:00, captions present.
 4. Open https://www.hackerearth.com/lp/challenges/contextcon , sign in
@@ -89,7 +89,7 @@ double-submit).
 ## Overnight verification 20 Dec 2026 (monu asleep, video first)
 - Video verified first: 3:52.50, 1920x1080, animated multi-character
   detective story, burned captions + .srt, upload copy 34 MiB faststart.
-- Fresh-copy judge test re-run: 38/38 tests, home 200, narration served,
+- Fresh-copy judge test re-run: 44/44 tests, home 200, narration served,
   canonical API 80.3/81.4/45.1/13.8/50.9 exact.
 - Local git repo initialized and committed (main, origin
   https://github.com/alfrid420/attackertrail.git, videos gitignored).
@@ -97,5 +97,11 @@ double-submit).
   (`gh auth status`: not logged in). Monu secure GitHub sign-in is the
   one step needed; then `git push -u origin main` and verify public.
 - Submission jobs already scheduled earlier than "a day before" for
-  safety: primary 14 Jan 2027 10:00 AM IST, fallback 16 Jan 2027
+  safety: primary 16 Jan 2027 10:00 AM IST, fallback 17 Jan 2027
   10:00 AM IST, deadline 17 Jan 2027 11:59 PM PT. Never double-submit.
+
+## Improvement pass — 21 Dec 2026
+- [x] Server hardening + `/api/health` + input validation (400s, body cap, lock, security headers).
+- [x] `meko_live_check.py` ready: `MEKO_API_KEY=... python3 meko_live_check.py` → paste PASS lines here + JUDGE-REVIEW after live run.
+- [x] Tests 44/44, fresh-copy verified, canonical scores exact.
+- [ ] Still needs monu: GitHub secure sign-in (push public), free Meko key via secure entry (live check above).

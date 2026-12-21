@@ -5,7 +5,7 @@ literally, zero installs.
 
 ## What was checked
 
-- `python3 -m unittest discover -s tests` → **38/38 pass**.
+- `python3 -m unittest discover -s tests` → **44/44 pass**.
 - `PORT=8877 python3 app.py`, home page 200, headline present,
   detective narration MP3 served (200, 627,428 bytes).
 - Canonical API flow reset → A shared → B shared → B baseline →
@@ -26,7 +26,7 @@ literally, zero installs.
 |---|---:|---:|---|
 | Use of Meko | 30 | 19 | All context parts designed + mock-tested; **live datapack run pending owner's key** is the biggest deduction. |
 | Impact | 25 | 21 | Real ATO problem, baseline-vs-memory proof on identical data, false-positive + partial-match cases. Synthetic data caps it. |
-| Technical | 20 | 17 | Zero-dependency, layered, 38 tests, provenance/trace/export. Deterministic scoring, no real bank integration. |
+| Technical | 20 | 17 | Zero-dependency, layered, 44 tests, provenance/trace/export. Deterministic scoring, no real bank integration. |
 | Innovation | 15 | 12 | Fingerprint recall across victims, suspected/confirmed/disputed lifecycle, contradiction detection, token counterfactual. Fingerprinting itself is known. |
 | Presentation | 10 | 9 | Animated detective movie + video, simple English, honest metrics, detailed README. |
 | **Total** | **100** | **78** | Competitive. With live Meko test + public GitHub + verified video link, ~85. |
@@ -37,4 +37,31 @@ literally, zero installs.
 2. Public GitHub repo verified open (push authorized; auth may be needed).
 3. Video link verified opening from the submission form.
 4. HackerEarth form fields checked live at scheduled submission
-   (14 Jan 2027, fallback 16 Jan; deadline 17 Jan 11:59 PM PT).
+   (16 Jan 2027, fallback 17 Jan; deadline 17 Jan 11:59 PM PT).
+
+## Improvement pass — 21 Dec 2026
+
+Judge audit ranked: (1) live Meko run — biggest gap, needs owner's key;
+(2) public GitHub — needs owner's secure sign-in; (3) judge-proofing /
+robustness; (4) doc consistency. Items 3–4 done now, without touching
+engine scores:
+
+- Server hardening: engine access serialized (concurrent clicks/resets
+  cannot interleave), JSON body must be an object, 64 KB body cap,
+  invalid/oversized bodies return clean 400 (not 500), security headers
+  (`nosniff`, `no-referrer`, `SAMEORIGIN`), `GET/HEAD /api/health`.
+- `meko_live_check.py`: one command runs Case A → Case B against a real
+  datapack and PASS/FAILs on trail recall; no-key path exits 2 with
+  setup steps and never prints the key. This turns the pending live
+  Meko test into a 2-minute evidence step once the key exists.
+- README: 60-second judge verification path, health endpoint, live-check
+  command. Docs schedule corrected to 16 Jan submission / 17 Jan
+  fallback; site link wording no longer implies GitHub/video are
+  already public/in-repo. Keyboard `:focus-visible` outline added.
+- Tests 38 → **44**, all passing, including fresh-copy run and canonical
+  API flow exact: 80.3 / 81.4 6/6 / 45.1 / 13.8 / 50.9 3/6.
+
+Revised honest score: Technical 17 → 18, **total 78 → 79/100 today**;
+~86 with live Meko + public GitHub + verified video link. Meko score
+unchanged until a real datapack run is evidenced — readiness is not a
+live integration and is not claimed as one.

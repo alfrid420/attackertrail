@@ -247,7 +247,7 @@ B shared **94.4 block, 6/6 confirmed**, 3,335→1,344 (59.7%); B baseline
   SUBMISSION-READY, DEMO-SCRIPT updated; docs/JUDGE-REVIEW.md added
   (78/100 today, ~85 with live Meko + public GitHub + verified video).
 - Monu pre-authorized ContextCon submission 2026-12-20 without asking
-  again (this entry only). Scheduled 14 Jan 2027 10:00 AM IST, fallback
-  16 Jan 2027, deadline 17 Jan 2027 11:59 PM PT.
+  again (this entry only). Scheduled 16 Jan 2027 10:00 AM IST, fallback
+  17 Jan 2027, deadline 17 Jan 2027 11:59 PM PT.
 - Still pending at this note: animated detective video final verify,
   GitHub push/auth, live Meko key test, HackerEarth form fields.

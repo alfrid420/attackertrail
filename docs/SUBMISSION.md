@@ -2,7 +2,7 @@
 
 > Submission-ready text. Monu pre-authorized ContextCon submission on
 > 2026-12-20 (submit on time without asking again, this entry only).
-> Scheduled attempt 14 Jan 2027 10:00 AM IST, fallback 16 Jan 2027,
+> Scheduled submission 16 Jan 2027 10:00 AM IST (day before submission date), fallback check 17 Jan 2027 10:00 AM IST,
 > deadline 17 Jan 2027 11:59 PM PT. Verify GitHub/video links live
 > before submitting; never invent a link or live-Meko claim.
 > Deadline: 17 Jan 2027, 11:59 PM PT. Theme: 03 Agentic fraud detection.

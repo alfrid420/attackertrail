@@ -225,14 +225,14 @@
   <p>Python 3.10+ standard library only, zero installs. <code>app.py</code> serves the site and API; <code>attackertrail/agents.py</code> holds the five agents, <code>engine.py</code> scoring and orchestration, <code>context_store.py</code> private/shared memory and provenance, <code>fingerprint.py</code> trail matching, <code>scenarios.py</code> synthetic cases A–D; <code>static/</code> is this paper-poster movie UI. Demo mode needs no key; Meko mode connects a real datapack with two settings.</p>
 
   <h4 class="section-title">How to run and test</h4>
-  <p><code>python3 app.py</code> then open <code>http://127.0.0.1:8765</code> — the 30-second movie plays by itself, tap “Play with voice” for the suspicious storytelling narration. Tests: <code>python3 -m unittest discover -s tests -v</code> — 38 tests, no network.</p>
+  <p><code>python3 app.py</code> then open <code>http://127.0.0.1:8765</code> — the 30-second movie plays by itself, tap “Play with voice” for the suspicious storytelling narration. Tests: <code>python3 -m unittest discover -s tests -v</code> — 44 tests, no network.</p>
 
   <h4 class="section-title">Limitations</h4>
   <p>Synthetic data only; no real bank integration and no real customers. Deterministic scoring, no LLM call in demo mode. Live Meko test still pending. Token figures are estimates. A partial match escalates to a human rather than convicting, and a genuine customer must not be falsely blocked — both are tested cases, not claims.</p>
 
   <h4 class="section-title">Links</h4>
-  <p>GitHub: <a href="https://github.com/alfrid420/attackertrail">github.com/alfrid420/attackertrail</a><br>
-  Demo video: animated detective story in the submission package (attackertrail-demo-video.mp4 in the repo)</p>
+  <p>GitHub (public at submission): <a href="https://github.com/alfrid420/attackertrail">github.com/alfrid420/attackertrail</a><br>
+  Demo video: animated detective story, linked in the submission (large file, not stored in git)</p>
 </section>
 </main>
 
