@@ -321,9 +321,23 @@ loadScenarios().catch((e) => setStatus(e.message, true));
 
 /* --- Presentation v3: genre-4 paper movie + recorded storytelling narration (engine untouched) --- */
 const NARRATION_SRC = "/static/storytelling-a-detective.mp3"; // Final voice A: detective true-story (chosen by monu)
-const narration = new Audio(NARRATION_SRC); narration.preload = "metadata";
+const narration = new Audio(NARRATION_SRC); narration.preload = "auto";
 let narrationOk = true;
 narration.addEventListener("error", ()=>{ narrationOk=false; });
+// Single-owner voice playback: every start/stop bumps voiceGen, so a stale
+// async start (double tap, Next, mute toggle) can never seek/replay over
+// the current one — that restart race repeated narration fragments.
+let voiceGen = 0, utteranceId = 0, lastVoiceTap = 0;
+function voiceTapGuard(){
+  const now = Date.now();
+  if(now - lastVoiceTap < 450) return false; // ignore duplicate taps
+  lastVoiceTap = now; return true;
+}
+function stopAllVoice(){
+  voiceGen++; utteranceId++;
+  narration.pause();
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+}
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Muted dwell per step (ms): sums to ~30s. Voice cues end at 37.9s (~38s).
 const MUTED_DWELLS = [3600,3600,3400,4000,5400,4400,5000];
@@ -462,6 +476,7 @@ function speak(text){
       setStatus("Voice is not available in this browser — captions tell the story.");
       voiceOn = false; updateMuteBtn(); return resolve(false);
     }
+    const myId = ++utteranceId;
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     const v = pickVoice(); if(v) u.voice = v;
@@ -469,7 +484,10 @@ function speak(text){
     let done=false; const finish=()=>{ if(!done){done=true; resolve(true);} };
     u.onend = finish; u.onerror = finish;
     setTimeout(finish, 14000);
-    speechSynthesis.speak(u);
+    // Brief gap after cancel: speaking immediately can stutter/repeat the
+    // previous utterance in some browsers. Stale utterances never speak.
+    setTimeout(()=>{ if(myId === utteranceId && voiceOn) speechSynthesis.speak(u);
+                      else finish(); }, 150);
   });
 }
 const sleep = (ms)=>new Promise(r=>setTimeout(r,ms));
@@ -511,16 +529,34 @@ async function enterStep(i, token){
   if(!step.deferRender) renderCase(stepCache[key], false);
   return token === storyToken;
 }
-async function startVoiceAt(i){
+async function startVoiceAt(i, resume){
+  const gen = ++voiceGen;
+  utteranceId++; // any pending TTS utterance is now stale
+  if("speechSynthesis" in window) speechSynthesis.cancel();
   recordedMode = false; ttsMode = false;
   try{
     narration.pause();
-    narration.currentTime = STEPS[i].cue;
+    if(narration.readyState < 2){ // wait until seekable, else seeks reset to 0
+      await Promise.race([
+        new Promise(r=>narration.addEventListener("canplay", r, {once:true})),
+        sleep(3000)]);
+      if(gen !== voiceGen) return false;
+    }
+    const cue = STEPS[i].cue;
+    const nextCue = (i + 1 < STEPS.length) ? STEPS[i+1].cue : 37.9;
+    const pos = narration.currentTime;
+    // Resume keeps the current position inside this step; only seek when
+    // starting a step or when the position is outside it. Re-seeking on
+    // every tap was replaying fragments like "On day zero… on day…".
+    if(!resume || pos < cue - 0.3 || pos >= nextCue){
+      if(Math.abs(pos - cue) > 0.35) narration.currentTime = cue;
+    }
     await narration.play();
-    if(!voiceOn){ narration.pause(); return false; }
+    if(gen !== voiceGen || !voiceOn){ narration.pause(); return false; }
     recordedMode = true;
     return true;
   }catch(e){
+    if(gen !== voiceGen) return false;
     narrationOk = false;
     if("speechSynthesis" in window){
       ttsMode = true;
@@ -594,8 +630,7 @@ async function playStory(withVoice){
 function stopStory(){
   storyToken++; storyPlaying = false; storyPaused = false;
   recordedMode = false; ttsMode = false;
-  narration.pause();
-  if("speechSynthesis" in window) speechSynthesis.cancel();
+  stopAllVoice();
   updatePauseBtn();
 }
 function jumpStep(delta){
@@ -621,8 +656,8 @@ function jumpStep(delta){
 function updatePauseBtn(){ $("#story-pause").textContent = storyPaused ? "▶ Resume" : "⏸ Pause"; }
 function updateMuteBtn(){ $("#story-mute").textContent = voiceOn ? "🔊 Voice on" : "🔇 Voice off"; }
 
-$("#play-voice").addEventListener("click", ()=>playStory(true));
-$("#run-story").addEventListener("click", ()=>playStory(false));
+$("#play-voice").addEventListener("click", ()=>{ if(voiceTapGuard()) playStory(true); });
+$("#run-story").addEventListener("click", ()=>{ if(voiceTapGuard()) playStory(false); });
 $("#story-pause").addEventListener("click", ()=>{
   storyPaused = !storyPaused; updatePauseBtn();
   if(storyPaused){
@@ -630,16 +665,17 @@ $("#story-pause").addEventListener("click", ()=>{
     if("speechSynthesis" in window) speechSynthesis.pause();
   } else if(storyPlaying && pendingVoiceRestart){
     pendingVoiceRestart = false; stepTimingRestart = true;
-    startVoiceAt(storyStep);
+    startVoiceAt(storyStep, true);
   } else {
     if(voiceOn && recordedMode && storyPlaying && !narration.ended)
       narration.play().catch(()=>{});
     if("speechSynthesis" in window) speechSynthesis.resume();
   }
 });
-$("#story-next").addEventListener("click", ()=>jumpStep(1));
-$("#story-back").addEventListener("click", ()=>jumpStep(-1));
+$("#story-next").addEventListener("click", ()=>{ if(voiceTapGuard()) jumpStep(1); });
+$("#story-back").addEventListener("click", ()=>{ if(voiceTapGuard()) jumpStep(-1); });
 $("#story-mute").addEventListener("click", async ()=>{
+  if(!voiceTapGuard()) return;
   voiceOn = !voiceOn; updateMuteBtn();
   if(!voiceOn){
     // waitStep() sees voiceOn=false and falls through to the muted dwell.
@@ -648,7 +684,7 @@ $("#story-mute").addEventListener("click", async ()=>{
     if("speechSynthesis" in window) speechSynthesis.cancel();
   } else if(storyPlaying && !storyPaused){
     stepTimingRestart = true; // restart current step timing from its cue
-    await startVoiceAt(storyStep);
+    await startVoiceAt(storyStep, true);
   } else if(storyPlaying){
     pendingVoiceRestart = true;
   }

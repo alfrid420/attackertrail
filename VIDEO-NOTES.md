@@ -13,8 +13,12 @@ proof** (2:39–3:05) captured by clicking through the actual website
 (`python3 app.py`): home with the same five agents/thief and the
 "synthetic data" badge, Day 0 BLOCK risk 80.3 trail saved, Day 23
 BLOCKED risk 81.4 with 6/6 signs matched, Day 24 ALLOW risk 13.8 —
-real UI screens with simple-English captions and gentle zooms, music
-bed from the source video, no added voice → original final card
+real UI screens with simple-English captions and gentle zooms, clean
+instrumental music bed with no narration (audio rebuilt 21 Dec night:
+the first merge looped a source-tail fragment, repeating "on GitHub"
+through the proof; narration now plays exactly once from monu's fixed
+video, gently mastered, mean −16.0 dB, peak −1.5 dB; upload copy
+25,916,241 bytes) → original final card
 (AttackerTrail, tagline, `github.com/alfrid420/attackertrail`,
 `python3 app.py`). Proof captions: `attackertrail-proof-captions.srt`.
 Thumbnail: `thumbnail.png` (final cute-agent frame).
