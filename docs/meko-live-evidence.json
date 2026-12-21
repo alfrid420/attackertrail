@@ -1,0 +1,137 @@
+{
+  "tool": "meko_live_check.py v2",
+  "started_at_utc": "2026-12-21T11:24:46.249252+00:00",
+  "synthetic_data_only": true,
+  "checks": [
+    {
+      "name": "case A stopped",
+      "status": "pass",
+      "detail": "decision=block risk=100.0"
+    },
+    {
+      "name": "case B matched 6/6",
+      "status": "pass",
+      "detail": "matched_fields=6"
+    },
+    {
+      "name": "case B source is case-a",
+      "status": "pass",
+      "detail": "source_case=case-a"
+    },
+    {
+      "name": "case B parse_source is text",
+      "status": "pass",
+      "detail": "parse_source=text (fingerprint token block survived the Meko round-trip in memory text)"
+    },
+    {
+      "name": "case B decision block",
+      "status": "pass",
+      "detail": "decision=block"
+    },
+    {
+      "name": "baseline matches nothing",
+      "status": "pass",
+      "detail": "matched_fields=0"
+    },
+    {
+      "name": "shared beats baseline",
+      "status": "pass",
+      "detail": "shared 81.4 > baseline 45.1"
+    },
+    {
+      "name": "negative control allowed",
+      "status": "pass",
+      "detail": "decision=allow matched_fields=0"
+    },
+    {
+      "name": "knowledge search returns playbook",
+      "status": "pass",
+      "detail": "1 hit(s), titles=['Document: ato-playbook-sim-swap-then-credential-reset\\nSection: ATO Playbook \u2014 SI']"
+    },
+    {
+      "name": "artifact round-trip",
+      "status": "pass",
+      "detail": "artifact_get returned the exact marker content"
+    }
+  ],
+  "mode": "meko",
+  "deployment": "local-oss (SQLite-backed, not YugabyteDB)",
+  "mcp_url": "http://127.0.0.1:7777/mcp",
+  "datapack_id": "e8611f65-a319-4636-8f85-2b43ad56bf69",
+  "datapack_source": "existing datapack",
+  "case_a_subprocess": {
+    "scenario_id": "case-a",
+    "mode": "shared",
+    "risk_score": 100.0,
+    "recommendation": "block",
+    "matched_fields": 6,
+    "total_fields": 6,
+    "source_case": "case-a",
+    "parse_source": "text",
+    "trail_status": "suspected",
+    "memory_id": "c9a70042-4442-46a6-b9c7-0c18f81b6bfb",
+    "promoted_memory_ids": [],
+    "conversation_id": "1c806050a8008813cfe76d90dbf858ec"
+  },
+  "case_b_shared": {
+    "scenario_id": "case-b",
+    "mode": "shared",
+    "risk_score": 81.4,
+    "recommendation": "block",
+    "matched_fields": 6,
+    "total_fields": 6,
+    "source_case": "case-a",
+    "parse_source": "text",
+    "trail_status": "suspected",
+    "memory_id": "c9a70042-4442-46a6-b9c7-0c18f81b6bfb",
+    "promoted_memory_ids": [],
+    "conversation_id": "69ddbd7b1a327f71bae5286a20d1f8d9"
+  },
+  "case_b_baseline": {
+    "scenario_id": "case-b",
+    "mode": "baseline",
+    "risk_score": 45.1,
+    "recommendation": "escalate",
+    "matched_fields": 0,
+    "total_fields": 6,
+    "source_case": null,
+    "parse_source": null,
+    "trail_status": null,
+    "memory_id": null,
+    "promoted_memory_ids": [],
+    "conversation_id": "07604489f795db718886745a601f3bf6"
+  },
+  "case_c_negative_control": {
+    "scenario_id": "case-c",
+    "mode": "shared",
+    "risk_score": 13.8,
+    "recommendation": "allow",
+    "matched_fields": 0,
+    "total_fields": 6,
+    "source_case": null,
+    "parse_source": null,
+    "trail_status": null,
+    "memory_id": null,
+    "promoted_memory_ids": [
+      "45cd7c4c-06b2-4a98-b51d-644971dfc405"
+    ],
+    "conversation_id": "c32286bd362ced4baad417cb5141533d"
+  },
+  "knowledge_search": [
+    {
+      "id": "f31f069a-c791-488f-b08e-e4ccf57eee88",
+      "title": "Document: ato-playbook-sim-swap-then-credential-reset\nSection: ATO Playbook \u2014 SI",
+      "relevance": 0.0,
+      "text_head": "Document: ato-playbook-sim-swap-then-credential-reset\nSection: ATO Playbook \u2014 SIM swap then credential reset\n\nAccount takeover pattern: attacker obtains a SIM s"
+    }
+  ],
+  "artifact": {
+    "put_id": "ebbc575d-d5b0-4cf0-a39f-b2aae64df6e4",
+    "sha256": "4ef55d0c269880a35899f55a29e08ec3b1d1fcbc460dd12fd06a55992638b331",
+    "id_source": "server",
+    "supported": true,
+    "note": "artifact_get returned the exact marker content"
+  },
+  "result": "pass",
+  "finished_at_utc": "2026-12-21T11:24:53.545318+00:00"
+}

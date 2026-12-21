@@ -66,6 +66,18 @@ the reserved bottom band; opening cues follow the recorded cue times
 identical text in the .srt. Audio loudnorm-normalized (mean about -17.5 dB,
 max about -1.3 dB, no clipping).
 
+**Voice honesty:** the opening (~38 s) is monu's chosen detective voice A,
+used exactly as recorded. The continuation is a **different synthesized
+voice** (closest catalog match found) — it is not voice A and identity
+with voice A is not claimed. A listener may hear the change.
+
+**Decision pending — monu to choose:**
+1. **Keep as is** — voice A opening exact, different synthesized voice after.
+2. **Re-record in a single voice** — one consistent voice for the whole video
+   (loses the exact voice A opening unless voice A can be re-obtained).
+3. **Shorten** — cut the video down so most/all of it is the voice A opening
+   plus a brief proof section.
+
 ## Old version
 
 Previous video (old UI, Indian English voice) kept as
@@ -77,15 +89,23 @@ Do not submit the old one.
 - ffprobe on the final file (duration/resolution/codecs above).
 - Frames extracted across all scenes (opening beats, agents, each case,
   baseline, benign/partial, memory, end card) and visually inspected:
-  characters distinct and mid-motion, no text overflow, captions readable in
-  the bottom band, end-card links correct.
+  characters distinct and mid-motion, captions in the bottom band.
+  **Correction (frame audit, 21 Dec 2026):** the earlier "no text
+  overflow" claim was wrong. The audit found real collisions — opening
+  cast crowding with agent labels partly occluded, the Day 24 heading
+  clipped, the end-card honesty line unreadable behind characters, and
+  the end-card URL tiny. **A visual patch is recommended** before
+  submission (spread the opening cast / move labels, un-clip the Day 24
+  heading, clear characters off the end-card honesty line, enlarge the
+  URL), then re-inspect those frames.
 - Caption sync spot-checked against scene starts and opening cue times.
 
 ## Status
 
 Not submitted or uploaded anywhere yet. Monu pre-authorized ContextCon
-submission 2026-12-20 without asking again; scheduled attempt
-14 Jan 2027 (fallback 16 Jan), deadline 17 Jan 2027 11:59 PM PT.
+submission 2026-12-20 without asking again; scheduled submission
+**16 Jan 2027 10:00 AM IST** (fallback check **17 Jan 2027 10:00 AM
+IST**, never double-submit), deadline 17 Jan 2027 11:59 PM PT.
 MP4 is gitignored (81.6 MiB) — upload/host this file for the form;
 captions, script and thumbnail are in the repo.
 
@@ -93,5 +113,7 @@ captions, script and thumbnail are in the repo.
 `attackertrail-demo-video-upload.mp4` — same 232.50 s, 1920x1080 H.264/AAC,
 35,791,849 bytes (~34 MiB, CRF 26, faststart). Use this for form/host upload;
 keep the 81.6 MiB master as the archival copy. Frames at 2/12/24/45/90/120/
-200/228 s re-inspected: multi-character animated story, captions readable,
-canonical scores, honest Meko status. Audio mean -17.5 dB, max -1.3 dB.
+200/228 s re-inspected: multi-character animated story, canonical scores,
+honest Meko status. Audio mean -17.5 dB, max -1.3 dB. (The 21 Dec frame
+audit above still applies to this copy — same visuals, same collisions;
+visual patch recommended.)

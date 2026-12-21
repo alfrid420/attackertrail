@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AttackerTrail — Remember the Attacker</title>
 <meta name="description" content="Five fraud agents share one memory. When the attacker returns 23 days later, they remember — and block before payout.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%23f2c184'/%3E%3Cpath d='M10 46 C 24 30, 34 40, 54 18' fill='none' stroke='%23b91c1c' stroke-width='6' stroke-linecap='round' stroke-dasharray='9 7'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="brand">
     <div class="logo" aria-hidden="true">◎</div>
@@ -24,22 +26,23 @@
   <div class="hero-copy">
     <p class="eyebrow">ContextCon · Theme 03 — Remember the Attacker</p>
     <h2>He returned.<br><span class="grad">They remembered.</span></h2>
-    <p class="hero-sub">Day 0: he attacks. Day 23: he returns. Five agents remember.</p>
+    <p class="hero-sub">Day 0: he attacks. Day 23: he returns. Five agents remember — and block him.</p>
     <div class="hero-actions">
-      <button id="play-voice" class="btn btn-primary btn-big">🔊&ensp;Play with voice</button>
-      <button id="run-story" class="btn btn-ghost btn-big">▶&ensp;Replay story</button>
-      <button id="reset" class="btn btn-ghost">Reset</button>
+      <button id="play-voice" class="btn btn-primary btn-big">Hear the story · 38s</button>
+      <button id="run-story" class="btn btn-ghost btn-big">Replay muted</button>
     </div>
     <p id="status-line" class="status-line" role="status"></p>
   </div>
 
-  <div class="stage panel" aria-label="Animated story: five agents catch the hacker">
-    <div id="scene" class="scene" data-step="0">
+  <div class="stage panel">
+    <p class="visually-hidden">Animated story: five agents share one memory. On Day 0 a hacker attacks and his trail is saved. On Day 23 he returns and is blocked before payout. On Day 24 a real customer is allowed. Captions below tell each step.</p>
+    <noscript><p class="noscript-note">This story needs JavaScript to play. The full details for judges below explain the scores, memory design and limits.</p></noscript>
+    <div id="scene" class="scene" data-step="1" aria-hidden="true">
       <div class="paper-hills" aria-hidden="true"><i class="hill h1"></i><i class="hill h2"></i><i class="hill h3"></i><i class="sun"></i></div>
       <div class="bank-building" aria-hidden="true"><span class="bank-roof"></span><span class="bank-badge">B</span><span class="bank-cols"><i></i><i></i><i></i><i></i></span><span class="bank-steps"></span></div>
       <div class="day-marker dm0" aria-hidden="true">Day 0</div>
-      <div class="day-marker dm23" aria-hidden="true">Day 23 · Blocked before payout</div>
-      <div class="day-marker dm24" aria-hidden="true">Day 24 · Genuine customer allowed</div>
+      <div class="day-marker dm23" aria-hidden="true">Day 23</div>
+      <div class="day-marker dm24" aria-hidden="true">Day 24</div>
       <div class="arch" aria-hidden="true"></div>
       <canvas id="particles" aria-hidden="true"></canvas>
       <svg class="scene-lines" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
@@ -60,15 +63,15 @@
       <div class="agent-node a5" data-agent="risk-arbiter"><span class="agent-face">⬟</span><strong>Risk Arbiter</strong><small>decides · human confirms</small></div>
 
       <div class="actor hacker" id="hacker"><span class="actor-face"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 10 16 10 30l4 26h36l4-26C54 16 46 4 32 4Z" fill="#1a0d10"/><ellipse cx="32" cy="30" rx="13" ry="15" fill="#f3d9c8"/><circle cx="27" cy="29" r="2.4" fill="#1a0d10"/><circle cx="37" cy="29" r="2.4" fill="#1a0d10"/><path d="M18 56h28l-3-10H21Z" fill="#334155"/></svg></span><strong id="hacker-label">The hacker</strong><small id="hacker-sub">Day 0</small></div>
-      <div class="actor victim" id="victim"><span class="actor-face"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="14" r="8" fill="#f3d9c8"/><path d="M16 58c2-16 8-24 16-24s14 8 16 24Z" fill="#0f766e"/><rect x="42" y="38" width="14" height="16" rx="2" fill="#92400e"/></svg></span><strong id="victim-label">Victim’s bank</strong><small id="victim-sub">account stolen</small></div>
+      <div class="actor victim" id="victim"><span class="actor-face"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="14" r="8" fill="#f3d9c8"/><path d="M16 58c2-16 8-24 16-24s14 8 16 24Z" fill="#0f766e"/><rect x="42" y="38" width="14" height="16" rx="2" fill="#92400e"/></svg></span><strong id="victim-label">Victim</strong><small id="victim-sub">account stolen</small></div>
 
       <div class="actor analyst" id="analyst"><span class="actor-face"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="14" r="8" fill="#8d5524"/><path d="M16 58c2-16 8-24 16-24s14 8 16 24Z" fill="#7c2d12"/><rect x="40" y="34" width="16" height="20" rx="2" fill="#fff7ed" stroke="#7c2d12"/></svg></span><strong>Human analyst</strong><small id="analyst-sub">watching</small></div>
       <div class="actor customer" id="customer"><span class="actor-face"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="14" r="8" fill="#c68642"/><path d="M16 58c2-16 8-24 16-24s14 8 16 24Z" fill="#b45309"/></svg></span><strong id="customer-label">Customer</strong><small id="customer-sub">Day 24</small></div>
       <div class="money" aria-hidden="true">₹</div>
-      <div class="risk-meter" aria-label="Risk">
+      <div class="risk-meter">
         <span>Risk</span><div class="risk-bar"><div id="risk-fill"></div></div><strong id="risk-num">—</strong>
       </div>
-      <div id="scene-signs" class="scene-signs" aria-label="The six trail signs"></div>
+      <div id="scene-signs" class="scene-signs"></div>
       <div id="scene-stamp" class="scene-stamp" aria-hidden="true"></div>
     </div>
 
@@ -85,11 +88,11 @@
     </div>
 
     <div class="result-head">
-      <h3 id="case-title">The story plays by itself</h3>
+      <h3 id="case-title">The story plays by itself (30s muted · 38s with voice)</h3>
       <span id="risk-pill" class="risk-pill hidden"></span>
     </div>
     <p id="case-summary" class="muted">Day 0 teaches the memory. Day 23 is the test.</p>
-    <div id="big-verdict" class="big-verdict hidden">
+    <div id="big-verdict" class="big-verdict hidden" aria-live="polite">
       <div class="big-word" id="big-word">BLOCK</div>
       <div class="big-risk">Risk <strong id="big-risk">—</strong>/100</div>
       <p class="big-why" id="big-why"></p>
@@ -107,14 +110,15 @@
         <button class="btn btn-block" data-decision="block">⛔ Block</button>
         <button class="btn btn-escalate" data-decision="escalate">⚠ Escalate</button>
         <button class="btn btn-allow" data-decision="allow">✓ Allow</button>
-        <input id="verdict-note" type="text" placeholder="Note (optional)">
+        <label class="visually-hidden" for="verdict-note">Note (optional)</label>
+        <input id="verdict-note" type="text" maxlength="500" placeholder="Note (optional)">
       </div>
       <p id="verdict-result" class="status-line" role="status"></p>
     </section>
   </div>
 </section>
 
-<main class="layout-simple">
+<main class="layout-simple" id="main" tabindex="-1">
   <section class="panel result" aria-label="Judge details">
     <details class="judges" id="judges-details">
       <summary>Details for judges — agents, provenance, trace, tokens</summary>
@@ -167,17 +171,18 @@
       <h3>Pick a case</h3><div id="scenarios" class="scenario-grid"></div>
       <h3>Memory</h3>
       <div class="mode-toggle" role="radiogroup" aria-label="Memory mode">
-        <button class="mode-btn active" data-mode="shared">With memory</button>
-        <button class="mode-btn" data-mode="baseline">Without memory</button>
+        <button class="mode-btn active" data-mode="shared" role="radio" aria-checked="true">With memory</button>
+        <button class="mode-btn" data-mode="baseline" role="radio" aria-checked="false">Without memory</button>
       </div>
       <p class="hint" id="mode-hint">Agents share one memory (Meko).</p>
       <button id="run" class="btn btn-primary btn-wide">Run this case</button>
+      <button id="reset" class="btn btn-ghost btn-wide">Reset memory</button>
       <p class="hint">Tip: run Day 23 <em>without</em> memory to see the miss. Day 31 matches only 3 of 6 — a human decides.</p>
     </div>
   </details>
 
-<section class="panel full-details" aria-label="Full details for judges">
-  <p class="eyebrow">After the movie · Full details for judges</p>
+<details class="panel full-details" id="full-details">
+  <summary>Full details for judges — scores, memory design, limits.</summary>
   <h3 class="details-title">Everything, in one place.</h3>
   <p>AttackerTrail is a multi-agent fraud system for ContextCon Theme 03, “Remember the Attacker.” Five agents share one memory. A human makes the final call. All cases are synthetic; scoring is deterministic.</p>
 
@@ -225,7 +230,7 @@
   <p>Python 3.10+ standard library only, zero installs. <code>app.py</code> serves the site and API; <code>attackertrail/agents.py</code> holds the five agents, <code>engine.py</code> scoring and orchestration, <code>context_store.py</code> private/shared memory and provenance, <code>fingerprint.py</code> trail matching, <code>scenarios.py</code> synthetic cases A–D; <code>static/</code> is this paper-poster movie UI. Demo mode needs no key; Meko mode connects a real datapack with two settings.</p>
 
   <h4 class="section-title">How to run and test</h4>
-  <p><code>python3 app.py</code> then open <code>http://127.0.0.1:8765</code> — the 30-second movie plays by itself, tap “Play with voice” for the suspicious storytelling narration. Tests: <code>python3 -m unittest discover -s tests -v</code> — 44 tests, no network.</p>
+  <p><code>python3 app.py</code> then open <code>http://127.0.0.1:8765</code> — The story plays by itself (30s muted · 38s with voice) — tap “Hear the story · 38s” for the storytelling narration. Tests: <code>python3 -m unittest discover -s tests -v</code> — no network.</p>
 
   <h4 class="section-title">Limitations</h4>
   <p>Synthetic data only; no real bank integration and no real customers. Deterministic scoring, no LLM call in demo mode. Live Meko test still pending. Token figures are estimates. A partial match escalates to a human rather than convicting, and a genuine customer must not be falsely blocked — both are tested cases, not claims.</p>
@@ -233,7 +238,7 @@
   <h4 class="section-title">Links</h4>
   <p>GitHub (public at submission): <a href="https://github.com/alfrid420/attackertrail">github.com/alfrid420/attackertrail</a><br>
   Demo video: animated detective story, linked in the submission (large file, not stored in git)</p>
-</section>
+</details>
 </main>
 
 <footer><p>AttackerTrail · synthetic data · demo needs no key · a human makes the final call.</p></footer>

@@ -20,13 +20,16 @@ takeover before money moves.
 (share signals · connect the dots · remember past attacks · explain every decision)
 
 ## Description
+**He attacked on Day 0. He returned on Day 23. Five agents remembered
+his trail — 6 of 6 signs — and blocked him before payout.**
+
 Account takeover leaves a trail — but siloed fraud tools score each session
 in isolation, so when an attacker returns 23 days later with a new IP
 against a new victim, nobody connects the dots.
 
 AttackerTrail is a team of five fraud-investigation agents (Signal Scout,
 Identity Analyst, Transaction Analyst, Case Historian, Risk Arbiter) sharing
-one governed Meko datapack. On Day 0 they investigate a SIM-swap takeover,
+one shared Meko datapack. On Day 0 they investigate a SIM-swap takeover,
 block the drain, and promote the attacker fingerprint — device canvas,
 typing cadence, mouse pattern, session timing, mule network, recovery path —
 from private to shared memory as a *suspected* trail — only a human Block
@@ -64,7 +67,10 @@ MEKO_DATAPACK_ID are set.
   memory text).
 - **Knowledge**: fraud playbook docs (SIM-swap ATO, mule drain pattern,
   benign lookalikes, fingerprinting) retrieved and cited with relevance
-  (`knowledgebase_search`).
+  (`knowledgebase_search`). Honest status: playbook docs stored as
+  datapack artifacts are not by themselves searchable in Meko; the
+  knowledge-upload path is live-verified on local Meko (21 Dec 2026);
+  Cloud verification pending.
 - **Conversations**: each investigation and analyst verdict is a saved
   conversation turn with reasoning (`conversation_create`,
   `conversation_add_message`).
@@ -75,7 +81,10 @@ MEKO_DATAPACK_ID are set.
   contradiction/verdict, replayable in the UI and export.
 - **Learning**: analyst verdicts reweight signals for future cases.
 - **Sharing/collaboration**: 5 agents + human on one datapack, private→
-  shared promotion as the governed sharing step, full provenance.
+  shared promotion as the sharing step, full provenance. Honest limit:
+  all agents run under a single owner API key with `agent_id`
+  attribution, so "private" is an app-level convention, not enforced
+  access control between agents.
 
 ## Measured metrics (seeded synthetic story, real run 2026-12-19, fix pass)
 Canonical order: reset → A shared → B shared → B baseline → C shared →
@@ -103,10 +112,11 @@ demo-mode statement below.
 ## Links
 - GitHub repo: https://github.com/alfrid420/attackertrail
   (verify public + current before submitting)
-- Demo video (<5 min): attackertrail-demo-video.mp4 in repo — animated
-  multi-character detective story (genre-4, detective voice A, burned
-  captions) + judge proof. Upload/host per HackerEarth form and paste
-  the verified working link here at submission time.
+- Demo video (<5 min): animated multi-character detective story
+  (genre-4, detective voice A opening, burned captions) + judge proof.
+  The MP4 is **not in the GitHub repo** (gitignored for size); it must be
+  hosted/uploaded and the verified working link pasted here at
+  submission time. [insert verified hosted video link at submission]
 - Live demo (optional extra, not an official deliverable): browser demo
   port shared with monu's approval —
   https://muse.ai/s/attackertrail-demo-lq6xgnxfh9pxtxz/7YMKuyrtNl8GwLBby0eqFXsDqqnD3IfUU_2AwLdW098
@@ -131,6 +141,72 @@ cited memory matches the case fingerprint/clearance. Demo mode mirrors the
 Meko context model locally; Meko mode uses the real MCP client (REST only
 for datapack ensure-on-startup). Baseline mode in Meko mode skips store
 searches entirely (no quota burn).
-Live Meko status at package time: client mock-tested to documented
-API, live datapack test pending owner's free key. Confirm/update this
-line truthfully at submission time.
+Live Meko status: live-verified 21 Dec 2026 on local open-source Meko (SQLite; evidence `docs/meko-live-evidence.json`); Meko Cloud verification pending owner's free key. Confirm/update this line truthfully at
+submission time.
+
+## Impact framing (no invented numbers)
+
+- **Who it helps:** the *second* victim — the person attacked when a
+  known attacker returns against a new account — and the fraud analyst
+  who must decide before payout. The first attack is where the trail is
+  learned; the repeat attack is where memory pays off.
+- **The moment:** at login/transfer time on the return visit, before
+  money moves — when the session alone looks only moderately risky.
+- **Mechanism:** five agents share one memory, so a fingerprint learned
+  in one case (device, typing, mouse, timing, mule network, recovery
+  path) can be recalled in a later case against a different victim.
+- **Burden:** someone must run the memory well — review suspected
+  trails, confirm or dispute them, handle customer disputes, and pay
+  the step-up verification cost when a match is only partial. Memory
+  that nobody governs becomes a blocklist nobody trusts.
+- **Harm if wrong:** a false match can delay or block a real customer
+  (the travelling-customer case exists to test exactly this), and a
+  stored behavioural fingerprint is personal data about a person, with
+  real privacy weight (see Limitations).
+- **Base rate, honestly:** these are seeded synthetic cases. They prove
+  the mechanism on identical data (with memory 81.4 blocked, without
+  memory 45.1 missed); they cannot estimate how often attackers repeat,
+  or a real false-positive rate. Real impact depends on that repeat
+  rate, which only a bank's own data could measure. No external
+  statistics are claimed here.
+- **Safeguards in the design:** trails start *suspected*, only a human
+  verdict confirms or disputes them, partial matches escalate instead
+  of convicting, benign clearances are remembered too, and every
+  decision has a replayable trace.
+- **Deployment shape (production, beyond this demo):** suspected or
+  partial matches should trigger **step-up verification** (extra
+  identity checks, analyst review), not an automatic block.
+  Auto-blocking should be reserved for **confirmed** trails with a
+  human decision behind them. The demo's Block recommendation on a
+  suspected trail is a recommendation to a human, who makes the final
+  call.
+
+## Limitations
+
+- **Synthetic data only.** Invented victims, devices and amounts; no
+  real bank integration and no measured real-world accuracy.
+- **Exact-match brittleness.** Fingerprint fields match exactly or not
+  at all. An attacker who changes device, typing rhythm or timing
+  breaks fields one by one; there is no fuzzy/similarity matching yet.
+- **Equal weighting, no decay.** The six signs count equally, and a
+  trail does not fade with age. A real system would weight stronger
+  signs more and expire or re-review old trails.
+- **The score is not a probability.** Risk 81.4 is a deterministic
+  weighted-evidence score for ranking and explanation — not an 81.4%
+  chance of fraud, and not calibrated on real outcomes.
+- **Single-bank datapack.** Memory lives in one institution's datapack.
+  An attacker who moves to a different bank starts with a clean trail
+  there; cross-bank sharing would need consent, governance and law
+  that this project does not attempt.
+- **Privacy.** A behavioural fingerprint (typing cadence, mouse
+  pattern, device, timing) is personal data. Production use needs a
+  lawful basis, short retention, deletion on dispute/expiry, access
+  control, and a way for a wrongly flagged customer to see and
+  challenge what is stored. The demo stores only synthetic trails.
+- **Live Meko verification pending** the owner's free key (see Honesty
+  notes); demo mode mirrors the datapack model locally.
+
+## AI-assistance disclosure
+
+[monu to approve] Built with AI assistance; all data is synthetic and
+scoring is deterministic and reproducible.

@@ -1,6 +1,6 @@
 # AttackerTrail — Submission-Ready Checklist (ContextCon)
 
-Updated: 20 Dec 2026 (IST).
+Updated: 21 Dec 2026 (IST).
 
 **Authorization:** Monu pre-authorized this ContextCon submission on
 2026-12-20 — *"when the submission date comes, you submit it on time
@@ -14,17 +14,34 @@ entry only, not other hackathons.
 (job `contextcon-attackertrail-submit-fallback`, check-first, never
 double-submit).
 
+**Runbook summary:** check for an existing submission first
+(**never double-submit**) → re-run the full test suite + canonical flow
+→ verify GitHub public/current and the hosted video link opens (<5:00)
+→ record every HackerEarth form field → fill from
+`docs/SUBMISSION.md` with the true live-Meko status → submit
+(pre-authorized) → capture receipt/ID/timestamp and report to monu.
+Full steps below.
+
+**Blockers (only monu can clear these):** (1) GitHub secure sign-in to
+push the repo public; (2) free Meko API key via secure entry for the
+live datapack check; (3) video hosting/upload + verified link (MP4 is
+gitignored, not in the repo); (4) any HackerEarth personal declaration
+only monu can make — the one exception to no-asking.
+
 ## Package (all in this repo)
 
 - [x] Website movie: genre-4 paper poster, "He returned. They
-  remembered.", five agents + attacker + bank + shared memory visible
-  first second, ~30s auto story, full judge details below.
+  remembered.", five agents + attacker + bank + shared memory,
+  ~30s muted auto story (~38s with voice), full judge details below.
+  Mobile layout reordered scene-first (code-verified; device
+  screenshot check pending).
 - [x] Final narration: detective storytelling voice A
-  (`static/storytelling-a-detective.mp3`, 37.9s), captions synced,
-  no placeholder voice.
+  (`static/storytelling-a-detective.mp3`, 37.9s), captions shown
+  (timing spot-checked), no placeholder voice.
 - [x] Engine unchanged: canonical scores A 80.3 Block · B 81.4 Block
   6/6 · baseline 45.1 Escalate · C 13.8 Allow · D 50.9 Escalate 3/6.
-- [x] Tests: `python3 -m unittest discover -s tests -v` — 44 tests.
+- [x] Tests: **104/104** — `python3 -m unittest discover -s tests -v` (no network, no key).
+- [x] Live Meko (local OSS) verified 21 Dec 2026: `meko_live_check.py` PASS, evidence `docs/meko-live-evidence.json`. Cloud verification pending owner's key.
 - [x] README: detailed, simple install/run/test/Meko guide.
 - [x] Submission text: `docs/SUBMISSION.md` (copy into HackerEarth form,
   update live-Meko line + final video link truthfully).
@@ -32,9 +49,12 @@ double-submit).
 - [x] Demo script: `docs/DEMO-SCRIPT.md`.
 - [x] Animated submission video: `attackertrail-demo-video.mp4`
   (multi-character, continuous motion, detective storytelling, burned
-  captions, <5 min) + `attackertrail-demo-captions.srt` +
+  captions, <5 min; MP4 gitignored, **not in repo** — host/upload and
+  verify the link) + `attackertrail-demo-captions.srt` +
   `attackertrail-demo-script.md` + `VIDEO-NOTES.md` + thumbnail.
   Verify duration/resolution/audio/captions before submitting.
+  Frame audit 21 Dec found visual collisions (see `VIDEO-NOTES.md`);
+  visual patch recommended, voice decision pending monu.
 - [x] Live demo (optional extra):
   https://muse.ai/s/attackertrail-demo-lq6xgnxfh9pxtxz/7YMKuyrtNl8GwLBby0eqFXsDqqnD3IfUU_2AwLdW098
   — verify it opens/runs in a live browser before citing it; the Python
@@ -54,15 +74,17 @@ double-submit).
 3. **HackerEarth personal declarations** — if the form requires a
    declaration only monu can make, stop and surface the exact text
    immediately (this is the one exception to no-asking).
-4. **Video host/upload account** — only if the form requires an external
-   host monu must authorize; otherwise upload the repo MP4 directly.
+4. **Video hosting/link** — the MP4 is gitignored and not in the repo,
+   so it must be hosted/uploaded (external host only if monu authorizes
+   that account) and the final link verified opening, playing, <5:00,
+   captions present, before it goes in the form.
 
 ## Submission runbook (16 Jan job, fallback 17 Jan)
 
 1. Check first for an existing submission/receipt (HackerEarth state,
    goal timeline, goal `hidden_files/` receipts). If already submitted,
    verify and report the existing receipt only. **Never double-submit.**
-2. Re-run tests (44/44) and canonical API flow; confirm exact scores.
+2. Re-run the full test suite (`python3 -m unittest discover -s tests -v`) and canonical API flow; confirm exact scores.
 3. Verify GitHub repo public + current + README renders; verify video
    file/link opens, plays, is <5:00, captions present.
 4. Open https://www.hackerearth.com/lp/challenges/contextcon , sign in
@@ -103,5 +125,5 @@ double-submit).
 ## Improvement pass — 21 Dec 2026
 - [x] Server hardening + `/api/health` + input validation (400s, body cap, lock, security headers).
 - [x] `meko_live_check.py` ready: `MEKO_API_KEY=... python3 meko_live_check.py` → paste PASS lines here + JUDGE-REVIEW after live run.
-- [x] Tests 44/44, fresh-copy verified, canonical scores exact.
+- [x] Tests 44/44 at that pass, fresh-copy verified, canonical scores exact. (Suite has since grown to 104/104; see above.)
 - [ ] Still needs monu: GitHub secure sign-in (push public), free Meko key via secure entry (live check above).

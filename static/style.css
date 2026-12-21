@@ -445,3 +445,87 @@ body{background:linear-gradient(180deg,#fbf3e4,#f4e6cf)}
 
 /* Keyboard accessibility: visible focus for every interactive element */
 :focus-visible{outline:3px solid #b45309;outline-offset:2px;border-radius:6px}
+
+/* --- Hardening + presentation fixes (audit pass) --- */
+:root{--accent:#a84e0e} /* >=4.5:1 on the cream paper background */
+:focus-visible{outline-color:#a84e0e}
+.sign{opacity:.75}
+.sign.on,.sign.saved{opacity:1}
+.btn-small{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;
+ overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:14px;top:-60px;z-index:50;background:#171412;color:#fff7ea;
+ padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:10px}
+.noscript-note{background:#fef3c7;border:1px solid #ecd28a;border-radius:8px;padding:12px 16px;font-weight:600}
+details.full-details>summary{cursor:pointer;font-weight:800;font-size:17px;color:var(--accent);padding:6px 0}
+details.full-details>summary:hover{text-decoration:underline}
+/* Day markers are step-gated (data-step is 1-based: Day 0 steps 1-2,
+   Day 23 steps 3-6, Day 24 step 7). */
+.day-marker{opacity:0;transition:opacity .45s ease}
+.scene[data-step="1"] .dm0,.scene[data-step="2"] .dm0{opacity:1}
+.scene[data-step="3"] .dm23,.scene[data-step="4"] .dm23,
+.scene[data-step="5"] .dm23,.scene[data-step="6"] .dm23{opacity:1}
+.scene[data-step="7"] .dm24{opacity:1}
+/* Customer appears only on the final step; the human analyst joins from
+   step 5 (the block), so the first glance stays uncluttered. */
+.customer{opacity:0;transform:translateY(14px);pointer-events:none}
+.scene[data-step="7"] .customer{opacity:1;transform:none}
+.analyst{opacity:0;transform:translateY(-10px);pointer-events:none}
+.scene[data-step="5"] .analyst,.scene[data-step="6"] .analyst,
+.scene[data-step="7"] .analyst{opacity:1;transform:none}
+/* Desktop: scene ~62vh so caption + controls sit above the fold. */
+.scene{height:min(62vh,640px);min-height:460px}
+
+@media(max-width:980px){
+ /* Order: eyebrow -> headline -> sub -> scene -> caption -> buttons.
+    display:contents lets hero-copy/stage children join the flex order. */
+ .topbar{padding:6px 14px;gap:8px}
+ .logo{font-size:26px}.brand{gap:9px}.brand h1{font-size:18px}.brand p{display:none}
+ .badge{font-size:11px;padding:3px 9px}.badge-synth{display:none}
+ .hero{display:flex;flex-direction:column;gap:8px;padding:8px 14px 0;min-height:auto}
+ .hero-copy,.stage{display:contents}
+ .ghost{font-size:74px;opacity:.55}
+ .hero .eyebrow{order:1;margin:0;font-size:11px}
+ .hero h2{order:2;font-size:clamp(34px,9vw,44px);line-height:1.04;margin:0}
+ .hero-sub{order:3;font-size:15.5px;line-height:1.4;margin:0}
+ .scene{order:4;width:100%;height:min(46vh,440px);min-height:350px;margin-top:2px}
+ .caption-bar{order:5;width:100%;margin-top:0;padding:10px 12px}
+ .hero-actions{order:6;margin:2px 0 0;width:100%}
+ .hero-actions .btn-big{flex:1;padding:13px 14px;font-size:16px}
+ #status-line{order:7;margin:0}
+ .result-head{order:8;margin-top:8px}
+ #case-summary{order:9}
+ #big-verdict{order:10}
+ #verdict-panel{order:11}
+ .story-caption{font-size:19px;margin-bottom:8px}
+ .story-controls{gap:6px}
+ .story-controls .btn-small{padding:6px 7px;font-size:12px}
+ .progress{margin-top:9px}.step-count{margin-top:5px;font-size:11.5px}
+ /* Compact diorama so all five agents + hacker fit the smaller scene. */
+ .agent-node{width:90px}.agent-node strong{font-size:11px;margin-top:4px}
+ .agent-node small{font-size:9.5px}.agent-face{width:46px;height:46px;font-size:17px}
+ .a1{left:50%;top:19%}.a2{left:73%;top:37%}.a5{left:27%;top:37%}
+ .a3{left:73%;top:68%}.a4{left:27%;top:68%}
+ .node-core{width:108px;height:108px}.node-core strong{font-size:14px}
+ .node-core small{font-size:9px;max-width:88px}.core-orb{width:18px;height:18px}
+ .actor{min-width:86px;padding:7px 8px}.actor strong{font-size:12px}
+ .actor small{font-size:10px}.actor-face svg{width:34px;height:34px}
+ .bank-building{width:84px;height:78px;top:12%}
+ .arch{width:58px;height:100px;bottom:24%}
+ .analyst{left:2%;top:4%}.customer{right:2%;top:4%}
+ .victim{right:2%;bottom:40%}
+ .hacker{left:3%;bottom:17%}
+ .scene[data-step="2"] .hacker,.scene[data-step="3"] .hacker{left:8%;bottom:30%}
+ .scene[data-step="4"] .hacker,.scene[data-step="5"] .hacker{left:24%;bottom:30%}
+ .scene[data-step="6"] .hacker{left:56%;bottom:22%}
+ .risk-meter{left:8px;top:8px;padding:5px 10px;font-size:12.5px}
+ .risk-bar{width:58px}
+ .day-marker{display:block;font-size:10.5px;padding:3px 9px}
+ .dm0{left:24%;top:40%}.dm23{right:6%;bottom:31%}.dm24{right:3%;top:34%}
+ .scene-signs{bottom:5px;gap:5px}
+ .scene-signs .sign{font-size:10.5px;padding:4px 8px}
+ .scene-stamp{right:8%;bottom:38%}
+ .money{width:34px;height:34px;font-size:18px}
+ .layout-simple{padding:14px}
+}

@@ -8,8 +8,17 @@ let selectedMode = "shared";
 let currentCase = null;
 let busy = false;
 
-async function api(path, options) {
-  const res = await fetch(path, options);
+async function api(path, options = {}) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 15000);
+  let res;
+  try {
+    res = await fetch(path, {...options, signal: ctrl.signal});
+  } catch (e) {
+    throw new Error(e && e.name === "AbortError"
+      ? "The server took too long to answer. Please try again."
+      : "Could not reach the server. Please try again.");
+  } finally { clearTimeout(timer); }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
   return data;
@@ -42,22 +51,28 @@ async function loadScenarios() {
   const {scenarios} = await api("/api/scenarios");
   $("#scenarios").innerHTML = scenarios.map((s) => `
     <button class="scenario ${s.id === selectedScenario ? "active" : ""}"
-            data-id="${esc(s.id)}">
+            data-id="${esc(s.id)}" aria-pressed="${s.id === selectedScenario}">
       <div class="short">${esc(s.short)}</div>
     </button>`).join("");
   document.querySelectorAll(".scenario").forEach((btn) =>
     btn.addEventListener("click", () => {
       selectedScenario = btn.dataset.id;
-      document.querySelectorAll(".scenario").forEach((b) =>
-        b.classList.toggle("active", b.dataset.id === selectedScenario));
+      document.querySelectorAll(".scenario").forEach((b) => {
+        const on = b.dataset.id === selectedScenario;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
     }));
 }
 
 document.querySelectorAll(".mode-btn").forEach((btn) =>
   btn.addEventListener("click", () => {
     selectedMode = btn.dataset.mode;
-    document.querySelectorAll(".mode-btn").forEach((b) =>
-      b.classList.toggle("active", b.dataset.mode === selectedMode));
+    document.querySelectorAll(".mode-btn").forEach((b) => {
+      const on = b.dataset.mode === selectedMode;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-checked", String(on));
+    });
     $("#mode-hint").textContent = selectedMode === "shared"
       ? "Agents share one memory (Meko)."
       : "No shared memory. Watch Day 23 miss the link.";
@@ -127,18 +142,28 @@ function renderGraph(prov) {
 
 
 const TRAIL_SIGNS = ["Device","Typing","Mouse","Mule network","02:14 session","Recovery path"];
-// Which signs match, per canonical documented case (engine returns the count).
-const SIGN_MATCH = {"case-a":[0,1,2,3,4,5],"case-b":[0,1,2,3,4,5],"case-c":[],"case-d":[1,2,4]};
+// Sign chips come from the engine's per-field result, in fingerprint-field
+// order (device, typing, mouse, mule network, session hour, recovery path).
+// fields is [] when nothing matched (e.g. Day 23 before Day 0, or baseline),
+// so those cases honestly show 0 of 6. A blocked case with no field match
+// just saved its trail: show the signs as saved, not matched.
+function signStates(c){
+  const fields = (c && c.fingerprint && c.fingerprint.fields) || [];
+  if(fields.length) return fields.map((f)=> f.match ? "on" : "off");
+  const saved = !!(c && c.fingerprint_trail && c.recommendation === "block");
+  return TRAIL_SIGNS.map(()=> saved ? "saved" : "off");
+}
+function signsHtml(states, delayStep){
+  return TRAIL_SIGNS.map((label,i)=>{
+    const st = states[i] || "off";
+    const cls = st === "on" ? "sign on" : st === "saved" ? "sign saved" : "sign";
+    const mark = st === "on" ? "✓ " : st === "saved" ? "◆ " : "";
+    return `<span class="${cls}" style="animation-delay:${i*delayStep}ms">${mark}${label}</span>`;
+  }).join("");
+}
 function renderSigns(c){
   const el=$("#trail-signs"); if(!el) return;
-  const matched = c.mode==="baseline" ? [] : (SIGN_MATCH[c.scenario_id]||[]);
-  const saved = c.scenario_id==="case-a" && c.mode!=="baseline";
-  el.innerHTML = TRAIL_SIGNS.map((label,i)=>{
-    const on = matched.includes(i);
-    const cls = saved ? "sign saved" : on ? "sign on" : "sign";
-    const mark = saved ? "◆ " : on ? "✓ " : "";
-    return `<span class="${cls}" style="animation-delay:${i*90}ms">${mark}${label}</span>`;
-  }).join("");
+  el.innerHTML = signsHtml(signStates(c), 90);
 }
 
 function renderCase(c, animate = true) {
@@ -159,8 +184,11 @@ function renderCase(c, animate = true) {
   $("#big-word").textContent = c.recommendation.toUpperCase();
   $("#big-risk").textContent = c.risk_score;
   $("#big-why").textContent = why;
+  const fpFields = c.fingerprint.fields || [];
   $("#fp-dots").innerHTML = Array.from({length: c.fingerprint.total_fields},
-    (_, i) => `<span class="fp-dot ${i < c.fingerprint.matched_fields ? "on" : ""}">${i < c.fingerprint.matched_fields ? "✓" : ""}</span>`).join("");
+    (_, i) => { const on = fpFields.length ? !!fpFields[i].match
+                                             : i < c.fingerprint.matched_fields;
+      return `<span class="fp-dot ${on ? "on" : ""}">${on ? "✓" : ""}</span>`; }).join("");
   $("#fp-text").textContent =
     `${c.fingerprint.matched_fields} of ${c.fingerprint.total_fields} signs match` +
     (c.fingerprint.status ? ` (${c.fingerprint.status})` : "");
@@ -293,80 +321,131 @@ loadScenarios().catch((e) => setStatus(e.message, true));
 
 /* --- Presentation v3: genre-4 paper movie + recorded storytelling narration (engine untouched) --- */
 const NARRATION_SRC = "/static/storytelling-a-detective.mp3"; // Final voice A: detective true-story (chosen by monu)
-const narration = new Audio(NARRATION_SRC); narration.preload = "auto";
+const narration = new Audio(NARRATION_SRC); narration.preload = "metadata";
 let narrationOk = true;
 narration.addEventListener("error", ()=>{ narrationOk=false; });
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Muted dwell per step (ms): sums to ~30s. Voice cues end at 37.9s (~38s).
+const MUTED_DWELLS = [3600,3600,3400,4000,5400,4400,5000];
+// Captions carry no risk numbers: risk, signs and stamps are derived from
+// the actual engine result for each step in deriveView() below.
 const STEPS = [
  {caption:"Day 0. A stranger reaches for the money. He thinks no one noticed.",
   voice:"On day zero, a stranger slipped into someone else's account, and reached for the money. He thought no one noticed.", cue:0,
-  risk:80.3, signs:0, stamp:"", hacker:["The hacker","Day 0 · stealing"], victim:["Victim’s bank","account stolen"],
+  hacker:["The hacker","Day 0 · stealing"], victimSub:"account stolen",
   agents:"watch", run:["case-a","shared"]},
  {caption:"But five agents were watching. They saved his trail.",
   voice:"But five agents were watching. Quietly, they saved his trail, every little sign, in one shared memory.", cue:7.4,
-  risk:80.3, signs:6, saved:true, stamp:"", hacker:["The hacker","trail saved"], victim:["Shared memory","6 signs saved"],
-  agents:"watch"},
+  hacker:["The hacker","trail saved"], victimSub:"trail saved in memory",
+  agents:"watch", run:["case-a","shared"]},
  {caption:"Day 23. A new victim. A new address. Something feels familiar…",
   voice:"Twenty-three days later, a new victim. A new address. And yet, something felt familiar.", cue:15.1,
-  risk:null, signs:0, stamp:"", hacker:["The hacker","Day 23 · returns"], victim:["New victim","looks normal"],
+  hacker:["The hacker","Day 23 · returns"], victimSub:"new victim · looks normal",
   agents:"watch", run:["case-b","shared"], deferRender:true},
- {caption:"One by one, the signs match. Six of six. Same attacker.",
+ {caption:"One by one, the signs are checked…",
   voice:"One by one, the signs matched. Six of six. Same attacker.", cue:21.4,
-  risk:81.4, signs:6, stamp:"", hacker:["The hacker","recognized"], victim:["New victim","protected"],
-  agents:"recall"},
- {caption:"This time, the money never moves. Blocked before payout. 81.4.",
+  hacker:["The hacker","recognized"], victimSub:"protected",
+  agents:"recall", run:["case-b","shared"]},
+ {caption:"The agents decide…",
   voice:"This time, the money never moved. Blocked, before payout.", cue:26.3,
-  risk:81.4, signs:6, stamp:"BLOCKED", stampCls:"block", hacker:["The hacker","caught"], victim:["Payout","blocked ✓"],
-  agents:"recall"},
- {caption:"Without memory, they would have missed him. Risk 45.1.",
+  hacker:["The hacker","caught"], victimSub:"payout blocked ✓",
+  agents:"recall", run:["case-b","shared"]},
+ {caption:"Without memory, what happens?",
   voice:"Without memory, they would have missed him.", cue:30.3,
-  risk:45.1, signs:0, stamp:"MISSED", stampCls:"esc", hacker:["The hacker","slips past"], victim:["Payout","at risk"],
+  hacker:["The hacker","slips past"], victimSub:"payout at risk",
   agents:"dim", run:["case-b","baseline"]},
- {caption:"Day 24. A real customer is allowed. He returned. They remembered.",
+ {caption:"Day 24. A real customer arrives. He returned. They remembered.",
   voice:"The next day, a real customer was allowed through. He returned. They remembered.", cue:32.7,
-  risk:13.8, signs:0, stamp:"ALLOWED", stampCls:"allow", hacker:["The hacker","gone"], victim:["Real customer","allowed ✓"],
+  hacker:["The hacker","gone"], victimSub:"safe ✓",
   agents:"watch", run:["case-c","shared"]},
 ];
 let storyStep = 0, storyPlaying = false, storyPaused = false, voiceOn = false;
 let storyToken = 0, stepCache = {}, storyStarted = false;
+let recordedMode = false, ttsMode = false;
+let stepTimingRestart = false, pendingVoiceRestart = false;
 
-function renderSceneSigns(step){
-  const el = $("#scene-signs"); if(!el) return;
-  el.innerHTML = TRAIL_SIGNS.map((label,i)=>{
-    const on = i < step.signs;
-    const cls = on ? (step.saved ? "sign saved" : "sign on") : "sign";
-    return `<span class="${cls}" style="animation-delay:${i*160}ms">${on?"✓ ":""}${label}</span>`;
-  }).join("");
+function stepResult(i){
+  const step = STEPS[i];
+  return step && step.run ? stepCache[step.run.join(":")] || null : null;
+}
+// Risk / signs / stamp / result caption for a step, from the real result.
+function deriveView(i, result){
+  const step = STEPS[i];
+  const view = {caption: step.caption, risk: null,
+                signs: TRAIL_SIGNS.map(()=> "off"), stamp: "", stampCls: ""};
+  if(i === 2){ view.risk = "checking"; return view; } // hold Day-23 reveal
+  if(!result) return view;
+  view.risk = result.risk_score;
+  if(i > 0) view.signs = signStates(result);
+  const matched = result.fingerprint.matched_fields;
+  const rec = result.recommendation;
+  if(i === 1 && !result.fingerprint_trail)
+    view.caption = "But five agents were watching.";
+  if(i === 3)
+    view.caption = `${matched} of 6 signs match.` +
+      (matched >= 4 ? " Same attacker."
+       : matched >= 2 ? " A human must decide." : " No clear link.");
+  if(i === 4){
+    view.caption = rec === "block"
+      ? `This time, the money never moves. Blocked before payout. Risk ${result.risk_score}.`
+      : `The agents recommend ${rec}. Risk ${result.risk_score}.`;
+    view.stamp = rec === "block" ? "BLOCKED" : rec.toUpperCase();
+    view.stampCls = rec === "block" ? "block" : rec === "allow" ? "allow" : "esc";
+  }
+  if(i === 5){
+    view.caption = matched === 0
+      ? `Without memory, they would have missed him. Risk ${result.risk_score}.`
+      : `Without memory, only ${matched} of 6 signs match. Risk ${result.risk_score}.`;
+    view.stamp = matched === 0 ? "MISSED" : rec.toUpperCase();
+    view.stampCls = "esc";
+  }
+  if(i === 6){
+    view.caption = rec === "allow"
+      ? "Day 24. A real customer is allowed. He returned. They remembered."
+      : `Day 24. The agents recommend ${rec}. Risk ${result.risk_score}.`;
+    view.stamp = rec === "allow" ? "ALLOWED" : rec.toUpperCase();
+    view.stampCls = rec === "allow" ? "allow" : rec === "block" ? "block" : "esc";
+  }
+  return view;
 }
 function renderStep(i){
   storyStep = Math.max(0, Math.min(STEPS.length-1, i));
   const step = STEPS[storyStep];
+  const view = deriveView(storyStep, stepResult(storyStep));
   const scene = $("#scene"); scene.dataset.step = String(storyStep+1);
-  $("#story-caption").textContent = step.caption;
+  $("#story-caption").textContent = view.caption;
   $("#step-count").textContent = `Step ${storyStep+1} of ${STEPS.length}`;
   $("#story-progress").style.width = `${100*(storyStep+1)/STEPS.length}%`;
-  $("#risk-fill").style.width = step.risk==null ? "38%" : `${step.risk}%`;
-  $("#risk-num").textContent = step.risk==null ? "checking…" : step.risk;
-  $("#hacker-label").textContent = step.hacker[0]; $("#hacker-sub").textContent = step.hacker[1];
-  $("#victim-label").textContent = step.victim[0]; $("#victim-sub").textContent = step.victim[1];
+  $("#risk-fill").style.width =
+    view.risk === "checking" ? "38%" : view.risk == null ? "0%" : `${view.risk}%`;
+  $("#risk-num").textContent =
+    view.risk === "checking" ? "checking…" : view.risk == null ? "—" : view.risk;
+  $("#hacker-label").textContent = step.hacker[0];
+  $("#hacker-sub").textContent = step.hacker[1];
+  $("#victim-label").textContent = "Victim";
+  $("#victim-sub").textContent = step.victimSub;
   const analystSub = $("#analyst-sub");
-  if(analystSub) analystSub.textContent = ["watching","trail saved","checking…","same attacker!","blocked ✓","missed without memory","cleared ✓"][storyStep];
+  if(analystSub) analystSub.textContent =
+    ["watching","trail saved","checking…","same attacker!","blocked ✓",
+     "missed without memory","cleared ✓"][storyStep];
   const custSub = $("#customer-sub");
-  if(custSub) custSub.textContent = storyStep===6 ? "allowed ✓" : storyStep>=2 ? "new victim" : "Day 24";
+  if(custSub) custSub.textContent = storyStep === 6 ? "allowed ✓" : "Day 24";
   const stamp = $("#scene-stamp");
-  stamp.textContent = step.stamp || "";
-  stamp.className = "scene-stamp" + (step.stamp ? ` show ${step.stampCls||""}` : "");
-  renderSceneSigns(step);
+  stamp.textContent = view.stamp || "";
+  stamp.className = "scene-stamp" + (view.stamp ? ` show ${view.stampCls}` : "");
+  const signsEl = $("#scene-signs");
+  if(signsEl) signsEl.innerHTML = signsHtml(view.signs, 160);
+  const atStep = storyStep;
   document.querySelectorAll(".agent-node").forEach((node, idx)=>{
     node.classList.remove("watch","recall","dim");
-    if(step.agents==="dim") node.classList.add("dim");
-    else if(step.agents==="recall"){
-      if(REDUCED) node.classList.add("recall");
-      else setTimeout(()=>node.classList.add("recall"), idx*260);
-    } else if(REDUCED) node.classList.add("watch");
-    else setTimeout(()=>node.classList.add("watch"), idx*180);
+    const apply = ()=>{ if(storyStep === atStep)
+      node.classList.add(step.agents === "dim" ? "dim"
+                         : step.agents === "recall" ? "recall" : "watch"); };
+    if(REDUCED || step.agents === "dim") apply();
+    else setTimeout(apply, idx * (step.agents === "recall" ? 260 : 180));
   });
 }
+
 function pickVoice(){
   if(!("speechSynthesis" in window)) return null;
   const voices = speechSynthesis.getVoices();
@@ -398,112 +477,145 @@ async function dwell(ms, token){
   let waited = 0;
   while(waited < ms){
     if(token !== storyToken) return false;
-    if(!storyPaused){ await sleep(100); waited += 100; }
-    else await sleep(150);
+    if(!storyPaused){ await sleep(80); waited += 80; }
+    else await sleep(120);
   }
   return token === storyToken;
+}
+function failStory(e){
+  // A failed run stops the movie with an honest caption — never assert
+  // risk numbers or stamps we did not actually get from the engine.
+  narration.pause();
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  recordedMode = false; ttsMode = false;
+  storyPlaying = false; storyPaused = false; updatePauseBtn();
+  $("#story-caption").textContent =
+    "Something went wrong, so the story stopped. Tap “Hear the story” to try again.";
+  setStatus(e && e.message ? e.message : "The story could not run.", true);
 }
 async function enterStep(i, token){
   renderStep(i);
   const step = STEPS[i];
-  if(step.run){
-    const key = step.run.join(":");
-    if(!stepCache[key]){
-      try{ stepCache[key] = await post("/api/run",{scenario_id:step.run[0],mode:step.run[1]}); }
-      catch(e){ setStatus(e.message,true); }
+  const key = step.run.join(":");
+  if(!stepCache[key]){
+    try{
+      stepCache[key] = await post("/api/run",
+        {scenario_id: step.run[0], mode: step.run[1]});
+    }catch(e){
+      if(token === storyToken) failStory(e);
+      return false;
     }
-    if(token!==storyToken) return;
-    if(stepCache[key] && !step.deferRender) renderCase(stepCache[key], false);
-    else if(stepCache[key] && step.deferRender && i===2){
-      // Hold the Day-23 result until the recall/block steps for story tension.
-    }
+    if(token !== storyToken) return false;
+    renderStep(i); // now with the real risk / signs / stamp
   }
-  if(i===3 && stepCache["case-b:shared"]) renderCase(stepCache["case-b:shared"], false);
-  if(i===4 && stepCache["case-b:shared"]) renderCase(stepCache["case-b:shared"], false);
+  if(!step.deferRender) renderCase(stepCache[key], false);
+  return token === storyToken;
+}
+async function startVoiceAt(i){
+  recordedMode = false; ttsMode = false;
+  try{
+    narration.pause();
+    narration.currentTime = STEPS[i].cue;
+    await narration.play();
+    if(!voiceOn){ narration.pause(); return false; }
+    recordedMode = true;
+    return true;
+  }catch(e){
+    narrationOk = false;
+    if("speechSynthesis" in window){
+      ttsMode = true;
+      setStatus("Recorded narration could not play — using browser voice instead.");
+      return true;
+    }
+    voiceOn = false; updateMuteBtn();
+    setStatus("Voice is not available in this browser — captions tell the story.");
+    return false;
+  }
+}
+// Wait out one step. Voice mode follows the narration cue clock; turning
+// voice off mid-step falls through to the muted dwell (no long hang), and
+// turning it back on restarts this step's timing from its cue.
+async function waitStep(i, token){
+  const nextCue = (i + 1 < STEPS.length) ? STEPS[i+1].cue : 37.9;
+  const voiceBudget = (nextCue - STEPS[i].cue) * 1000 + 6000;
+  let mutedWaited = 0, voiceWaited = 0;
+  let ttsStarted = false, ttsDone = false;
+  while(true){
+    if(token !== storyToken) return false;
+    if(stepTimingRestart){
+      stepTimingRestart = false;
+      mutedWaited = 0; voiceWaited = 0; ttsStarted = false; ttsDone = false;
+    }
+    if(storyPaused){ await sleep(120); continue; }
+    if(voiceOn && recordedMode){
+      if(narration.ended || narration.currentTime >= nextCue) return true;
+      if(voiceWaited > voiceBudget){ // narration stalled: don't hang
+        recordedMode = false; voiceOn = false; updateMuteBtn();
+        setStatus("Narration stopped — continuing muted, captions on.");
+        continue;
+      }
+      await sleep(80); voiceWaited += 80; continue;
+    }
+    if(voiceOn && ttsMode){
+      if(!ttsStarted){
+        ttsStarted = true;
+        speak(STEPS[i].voice).then(()=>{ ttsDone = true; });
+      }
+      if(ttsDone) return dwell(700, token); // trailer beat between steps
+      await sleep(80); continue;
+    }
+    if(mutedWaited >= MUTED_DWELLS[i]) return true;
+    await sleep(80); mutedWaited += 80;
+  }
 }
 async function playStory(withVoice){
   const token = ++storyToken;
-  voiceOn = !!withVoice; updateMuteBtn();
-  let useRecorded = false;
-  if(voiceOn){
-    try{
-      narration.pause(); narration.currentTime = 0;
-      await narration.play(); useRecorded = true;
-    }catch(e){
-      narrationOk = false;
-      if(!("speechSynthesis" in window)){
-        setStatus("Voice is not available in this browser — captions tell the story.");
-        voiceOn = false; updateMuteBtn();
-      } else {
-        setStatus("Recorded narration could not play — using browser voice instead.");
-      }
-    }
-  } else { narration.pause(); }
-  storyPlaying = true; storyPaused = false; updatePauseBtn(); storyStarted = true;
-  stepCache = {};
-  try{ await post("/api/reset",{}); await loadStatus(); }catch(e){ setStatus(e.message,true); }
-  if(token!==storyToken) return;
-  for(let i=0;i<STEPS.length;i++){
-    if(token!==storyToken) return;
-    await enterStep(i, token);
-    if(token!==storyToken) return;
-    if(voiceOn && useRecorded){
-      // Advance on the narration cue clock so captions stay in sync.
-      const nextCue = (i+1 < STEPS.length) ? STEPS[i+1].cue : 37.9;
-      let waited=0;
-      while(narration.currentTime < nextCue && waited < 20000){
-        if(token!==storyToken){ narration.pause(); return; }
-        if(!storyPaused) waited+=100;
-        await sleep(100);
-      }
-    } else if(voiceOn){
-      const spoke = speak(STEPS[i].voice);
-      // Advance when speech ends, but stay responsive to pause/next/back.
-      let speechDone=false; spoke.then(()=>{speechDone=true;});
-      let waited=0;
-      while(!speechDone && waited<15000){
-        if(token!==storyToken){ speechSynthesis.cancel(); return; }
-        if(!storyPaused) waited+=100;
-        await sleep(100);
-      }
-      await dwell(900, token); // trailer beat between steps
-    } else {
-      if(!await dwell(REDUCED?5200:4200, token)) return;
-    }
+  voiceOn = !!withVoice; recordedMode = false; ttsMode = false;
+  pendingVoiceRestart = false; updateMuteBtn();
+  narration.pause();
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  storyPlaying = true; storyPaused = false; updatePauseBtn();
+  storyStarted = true; stepCache = {};
+  try{ await post("/api/reset", {}); await loadStatus(); }
+  catch(e){ if(token === storyToken) failStory(e); return; }
+  if(token !== storyToken) return;
+  for(let i = 0; i < STEPS.length; i++){
+    if(token !== storyToken) return;
+    if(!await enterStep(i, token)) return;
+    // Narration starts only after reset + step 0 are on screen, so the
+    // voice never runs ahead of the picture.
+    if(i === 0 && voiceOn) await startVoiceAt(0);
+    if(token !== storyToken){ narration.pause(); return; }
+    if(!await waitStep(i, token)) return;
   }
-  storyPlaying = false; updatePauseBtn();
+  storyPlaying = false; recordedMode = false; updatePauseBtn();
   setStatus("Done: learned Day 0 → blocked Day 23 → cleared Day 24. Details for judges are below.");
 }
 function stopStory(){
-  storyToken++; storyPlaying=false; storyPaused=false;
+  storyToken++; storyPlaying = false; storyPaused = false;
+  recordedMode = false; ttsMode = false;
   narration.pause();
   if("speechSynthesis" in window) speechSynthesis.cancel();
   updatePauseBtn();
 }
 function jumpStep(delta){
-  const target = Math.max(0, Math.min(STEPS.length-1, storyStep+delta));
+  const target = Math.max(0, Math.min(STEPS.length-1, storyStep + delta));
   if(!storyStarted){ renderStep(target); return; }
-  const wasVoice = voiceOn;
   const token = ++storyToken;
   narration.pause();
   if("speechSynthesis" in window) speechSynthesis.cancel();
+  recordedMode = false; ttsMode = false; pendingVoiceRestart = false;
   storyPlaying = true; storyPaused = false; updatePauseBtn();
   (async()=>{
-    for(let i=target;i<STEPS.length;i++){
-      if(token!==storyToken) return;
-      await enterStep(i, token);
-      if(token!==storyToken) return;
-      if(wasVoice){ voiceOn=true;
-        let recorded=false;
-        try{ narration.currentTime = STEPS[i].cue; await narration.play(); recorded=true; }catch(e){ narrationOk=false; }
-        if(recorded){
-          const nextCue = (i+1 < STEPS.length) ? STEPS[i+1].cue : 37.9;
-          while(narration.currentTime < nextCue){ if(token!==storyToken){ narration.pause(); return; } await sleep(100); }
-        } else { await speak(STEPS[i].voice); if(token!==storyToken) return; await dwell(400,token); }
-      }
-      else if(!await dwell(4200, token)) return;
+    for(let i = target; i < STEPS.length; i++){
+      if(token !== storyToken) return;
+      if(!await enterStep(i, token)) return;
+      if(i === target && voiceOn) await startVoiceAt(i);
+      if(token !== storyToken){ narration.pause(); return; }
+      if(!await waitStep(i, token)) return;
     }
-    storyPlaying=false; updatePauseBtn();
+    storyPlaying = false; recordedMode = false; updatePauseBtn();
+    setStatus("Done: learned Day 0 → blocked Day 23 → cleared Day 24. Details for judges are below.");
   })();
 }
 function updatePauseBtn(){ $("#story-pause").textContent = storyPaused ? "▶ Resume" : "⏸ Pause"; }
@@ -513,17 +625,33 @@ $("#play-voice").addEventListener("click", ()=>playStory(true));
 $("#run-story").addEventListener("click", ()=>playStory(false));
 $("#story-pause").addEventListener("click", ()=>{
   storyPaused = !storyPaused; updatePauseBtn();
-  if(storyPaused) narration.pause(); else if(voiceOn && storyPlaying && narration.currentTime>0 && !narration.ended) narration.play().catch(()=>{});
-  if("speechSynthesis" in window){
-    if(storyPaused) speechSynthesis.pause(); else speechSynthesis.resume();
+  if(storyPaused){
+    narration.pause();
+    if("speechSynthesis" in window) speechSynthesis.pause();
+  } else if(storyPlaying && pendingVoiceRestart){
+    pendingVoiceRestart = false; stepTimingRestart = true;
+    startVoiceAt(storyStep);
+  } else {
+    if(voiceOn && recordedMode && storyPlaying && !narration.ended)
+      narration.play().catch(()=>{});
+    if("speechSynthesis" in window) speechSynthesis.resume();
   }
 });
 $("#story-next").addEventListener("click", ()=>jumpStep(1));
 $("#story-back").addEventListener("click", ()=>jumpStep(-1));
-$("#story-mute").addEventListener("click", ()=>{
+$("#story-mute").addEventListener("click", async ()=>{
   voiceOn = !voiceOn; updateMuteBtn();
-  if(!voiceOn){ narration.pause(); if("speechSynthesis" in window) speechSynthesis.cancel(); }
-  else { narration.currentTime = STEPS[storyStep].cue; narration.play().catch(()=>speak(STEPS[storyStep].voice)); }
+  if(!voiceOn){
+    // waitStep() sees voiceOn=false and falls through to the muted dwell.
+    narration.pause(); recordedMode = false; ttsMode = false;
+    pendingVoiceRestart = false;
+    if("speechSynthesis" in window) speechSynthesis.cancel();
+  } else if(storyPlaying && !storyPaused){
+    stepTimingRestart = true; // restart current step timing from its cue
+    await startVoiceAt(storyStep);
+  } else if(storyPlaying){
+    pendingVoiceRestart = true;
+  }
 });
 if("speechSynthesis" in window) speechSynthesis.onvoiceschanged = ()=>pickVoice();
 
@@ -561,5 +689,5 @@ if(!REDUCED){
   // Visual story auto-plays muted on open; audio waits for a tap (browser rules).
   setTimeout(()=>{ if(!storyStarted) playStory(false); }, 150);
 } else {
-  setStatus("Motion is reduced on this device. Use Next, or tap Play with voice.");
+  setStatus("Motion is reduced on this device. Use Next, or tap Hear the story.");
 }

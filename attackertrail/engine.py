@@ -125,9 +125,18 @@ class Engine:
     def run(self, scenario_id, mode="shared"):
         if scenario_id not in SCENARIOS:
             raise KeyError(f"unknown scenario: {scenario_id}")
+        return self.run_scenario(SCENARIOS[scenario_id], mode=mode)
+
+    def run_scenario(self, scenario, mode="shared"):
+        """Run one scenario dict (canonical or generated, same shape).
+
+        Generated scenarios (e.g. the synthetic cohort evaluation) carry
+        their own unique ``id``/``title``/signals/fingerprint; nothing in
+        the run path may assume the id exists in ``SCENARIOS``.
+        """
         if mode not in ("shared", "baseline"):
             raise ValueError("mode must be 'shared' or 'baseline'")
-        scenario = SCENARIOS[scenario_id]
+        scenario_id = scenario["id"]
         shared = mode == "shared"
         remote = getattr(self.store, "mode", "") == "meko"
         started = time.perf_counter()
@@ -662,6 +671,11 @@ class Engine:
             "risk_score": risk, "recommendation": recommendation,
             "agents": agent_results, "contradictions": contradictions,
             "fingerprint": fingerprint_info,
+            # Additive: this case's own fingerprint values, so a later
+            # human verdict can update the trail without looking the
+            # scenario up in SCENARIOS (generated scenarios are not
+            # registered there). "fingerprint" above stays match info.
+            "_fingerprint": dict(fp),
             "fingerprint_trail": fingerprint_trail,
             "clearance": {"points": clearance_points,
                           "evidence": clearance_evidence},
@@ -886,7 +900,8 @@ class Engine:
                 "case run — learning is not stacked. Run the case again "
                 "for a new verdict.")
         feedback = self.store.record_feedback(
-            case_id, decision, case["fired_signals"], note)
+            case_id, decision, case["fired_signals"], note,
+            conversation_id=case.get("conversation_id"))
         transition = self._apply_trail_verdict(case, decision)
         case["human_verdict"] = {"decision": decision, "note": note,
                                  "learning": feedback,
@@ -936,8 +951,11 @@ class Engine:
                     "summary": (f"Trail {trail['hash']} was already "
                                 f"{desired}; no duplicate status memory "
                                 "written")}
-        scenario = SCENARIOS[case["scenario_id"]]
-        fp = scenario["fingerprint"]
+        # Prefer the fingerprint stored on the case at run time; the
+        # SCENARIOS lookup is only a fallback for cases built before
+        # "_fingerprint" existed. Generated scenarios are not in SCENARIOS.
+        fp = case.get("_fingerprint") or \
+            SCENARIOS[case["scenario_id"]]["fingerprint"]
         known = self._trails.get(trail["hash"]) or {}
         seq = self._next_seq(after=known.get("seq", 0))
         block = fingerprint_block(fp, desired, trail["source_case"],

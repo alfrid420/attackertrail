@@ -2,6 +2,12 @@
 
 ## He returned. They remembered.
 
+![AttackerTrail poster: a hooded attacker, five named fraud agents around a glowing shared-memory orb, and an orange trail thread — "He returned. They remembered."](thumbnail.png)
+
+**Proof in one line:** Day 23 **with** memory — 81.4, 6/6 signs,
+**BLOCKED** before payout; the same case **without** memory — 45.1,
+missed.
+
 **ContextCon · Theme 03 — Agentic fraud detection ("Remember the Attacker")**
 **Team: Monu Solo · Monu Mishra**
 
@@ -19,8 +25,24 @@ and a human who makes the final call.
 
 > All data is **synthetic**. Scoring is deterministic and reproducible.
 > Demo mode mirrors the Meko datapack locally so anyone can run it with no
-> key; live Meko testing is still pending the owner's free key (honest
-> status below — no live Meko run is claimed).
+> key. The same flow is live-verified 21 Dec 2026 on local open-source Meko (SQLite; evidence `docs/meko-live-evidence.json`); Meko Cloud verification pending owner's free key.
+
+---
+
+## Judge check (about 2 minutes)
+
+Start the app (`python3 app.py`, open http://127.0.0.1:8765), then click
+exactly this:
+
+1. **Try a single case** → **Day 23 · Without memory** → run it:
+   **45.1 — missed** (escalate only, 0/6).
+2. **Reset** → **Day 0 · With memory** → run it (trail saved).
+3. **Day 23 · With memory** → run it: **81.4, 6/6 signs, BLOCKED**
+   before payout.
+
+Same case, same data — memory is the only difference. Optional extras:
+`python3 -m unittest discover -s tests -v` (full test suite, no network,
+no key) and `curl http://127.0.0.1:8765/api/health` → `{"ok": true, ...}`.
 
 ---
 
@@ -41,15 +63,18 @@ What you will see:
 
 1. A paper-poster movie scene: the bank, the hooded attacker, **five
    named agents** around a glowing shared-memory orb, and the orange
-   attacker trail. It is obvious at first glance: a multi-agent system
-   catching the hacker.
-2. The story **plays by itself** in about 30 seconds (muted — browsers
-   require a tap for sound): Day 0 attack → trail saved → Day 23 return →
-   **BLOCKED 81.4, 6/6** → without memory missed (45.1) → Day 24 real
-   customer allowed (13.8). Captions are always on.
-3. Tap **🔊 Play with voice** for the final narration: a suspicious
-   detective true-story voice (chosen by monu), simple English, captions
-   in sync.
+   attacker trail — designed to read at first glance as a multi-agent
+   system catching the hacker. On mobile the scene comes right after
+   the headline, before the buttons, so the agents are on the first
+   screen (layout verified in code; device screenshot check pending).
+2. The story **plays by itself** in about **30 seconds muted**
+   (browsers require a tap for sound): Day 0 attack → trail saved →
+   Day 23 return → **BLOCKED 81.4, 6/6** → without memory missed
+   (45.1) → Day 24 real customer allowed (13.8). Captions are shown.
+3. Tap **🔊 Play with voice** for the narration version (about
+   **38 seconds** — longer than the muted cut): a suspicious detective
+   true-story voice (chosen by monu), simple English, captions shown
+   alongside (timing spot-checked; not claimed frame-perfect).
 4. Scroll down for full judge details, or open **"Try a single case"** to
    run Cases A–D yourself and give the human verdict.
 
@@ -62,21 +87,12 @@ Stop the server with `Ctrl+C`. To use a different port:
 python3 -m unittest discover -s tests -v
 ```
 
-**44 tests, no network, no key.** They cover the canonical scores,
+**Full test suite, no network, no key.** They cover the canonical scores,
 fingerprint recall, suspected/confirmed/disputed trail lifecycle, hash
 dedup, contradiction detection, token measurement, the HTTP API
 (including the one-verdict lock, HTTP 409 on a second verdict), and the
 Meko client payloads via mock transport, plus server hardening
 (health endpoint, input validation, security headers).
-
-### Judge verification in 60 seconds
-
-1. `python3 -m unittest discover -s tests` → **44 tests OK**.
-2. `python3 app.py` → open http://127.0.0.1:8765 — five agents, hacker
-   and shared memory visible in the first two seconds; story auto-plays.
-3. `curl http://127.0.0.1:8765/api/health` → `{"ok": true, ...}`.
-4. In "Try a single case": run Day 23 **without** memory (45.1, missed),
-   reset, run Day 0 then Day 23 **with** memory (81.4, 6/6, blocked).
 
 ### Troubleshooting
 
@@ -142,7 +158,7 @@ that is the learning loop.
 
 ## How Meko is used (part by part)
 
-AttackerTrail is designed for one governed **Meko datapack** as the
+AttackerTrail is designed for one shared **Meko datapack** as the
 shared context layer for all five agents plus the human:
 
 - **Memory** — agent findings start private; suspected attacker trails
@@ -151,20 +167,46 @@ shared context layer for all five agents plus the human:
   uses unified `context_search` with `memory_search` fallback.
 - **Knowledge** — fraud playbook docs (SIM-swap takeover, mule drain,
   benign lookalikes, fingerprinting) are retrieved and cited with
-  relevance (`knowledgebase_search`). A knowledge-search failure degrades
-  to a trace note, never a failed run.
+  relevance (`knowledgebase_search`). Honest status: docs stored as
+  datapack artifacts are not by themselves searchable in Meko, and the
+  knowledge-upload path is live-verified on local Meko (playbook
+  search returned the SIM-swap playbook, 21 Dec 2026); Cloud pending. A knowledge-search failure
+  degrades to a trace note, never a failed run.
 - **Conversations** — each investigation and analyst verdict is saved as
   a conversation turn with reasoning (`conversation_create`,
   `conversation_add_message`).
 - **Artifacts** — the exported case file (.md/.json, SHA-256) is stored
-  as a datapack artifact (`artifact_put`).
+  as a datapack artifact (`artifact_put`). The hash detects corruption
+  or mismatch against the recorded hash; it is not forgery-proof (no
+  signature/trusted anchor).
 - **Decision tracing** — an ordered, replayable trace of every read,
   write, promotion, contradiction and verdict: who knew what, and when.
 - **Learning** — analyst verdicts reweight signals for future cases.
 - **Sharing / collaboration** — five agents + human on one datapack;
-  private → shared promotion is the governed sharing step, with a memory
+  private → shared promotion is the sharing step, with a memory
   provenance graph showing exactly which memory was recalled and who
-  wrote it.
+  wrote it. Honest limit: all agents run under a single owner API key
+  (`agent_id` attribution only), so "private" is an app-level
+  convention, not enforced access control between agents.
+- **Postgres mapping** — a Meko Cloud datapack's context (memory,
+  knowledge, conversations, artifacts) sits on YugabyteDB, a
+  distributed PostgreSQL-compatible database; AttackerTrail uses that
+  Postgres-backed context through the datapack and does not operate
+  Postgres itself. The local open-source Meko path is different: it
+  runs on **SQLite, not Postgres**, so the Postgres mapping applies to
+  the cloud datapack, not a local install.
+- **Live-verified on real Meko (21 Dec 2026)** — the full Day 0 →
+  Day 23 flow ran against a real local open-source Meko datapack
+  (SQLite-backed, not YugabyteDB): Case A in a separate process,
+  Case B recalled the trail **6/6 from case-a and blocked (78.2 in
+  Meko mode; demo mode is 81.4)**, baseline missed it (45.1), benign
+  Case C allowed (13.8), playbook knowledge search and artifact
+  round-trip passed. Evidence: `docs/meko-live-evidence.json`,
+  reproduce with `python3 meko_live_check.py`. Meko Cloud
+  (YugabyteDB-backed, multi-member sharing) verification is still
+  pending the owner's free cloud key — not claimed yet.
+- **Datapack detail** — see [docs/MEKO-DATAPACK.md](docs/MEKO-DATAPACK.md)
+  for the datapack layout (what is stored where, and how to inspect it).
 
 ### Run against a real Meko datapack (optional)
 
@@ -189,11 +231,12 @@ In Meko mode the client speaks MCP JSON-RPC (streamable HTTP) to
 `Mcp-Session-Id` header. REST (`https://api.mekodata.ai/api/v1`) is used
 only to ensure a datapack on startup when no ID is configured.
 
-> **Honesty note:** the Meko client is implemented to the documented API
-> and verified by mock-transport tests (exact payloads/headers, SSE
-> parsing), but it has **not yet been live-tested against a real
-> datapack** — that needs the project owner's free key. Demo mode never
-> touches the network and cannot crash from a missing key.
+> **Honesty note:** the Meko client was live-tested 21 Dec 2026
+> against a real local open-source Meko datapack (PASS, evidence in
+> `docs/meko-live-evidence.json`). That proves the MCP client, recall,
+> promotion, knowledge upload/search and artifacts — not Meko Cloud's
+> YugabyteDB substrate or multi-member sharing, which still need the
+> owner's free cloud key. Demo mode never touches the network.
 
 **One-command live verification** (once a key exists — this is the exact
 evidence to paste into the submission docs):
@@ -247,19 +290,34 @@ Full line-by-line table: [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
 
 - **Use of Meko (30%)** — memory, knowledge, conversations, artifacts,
   decision tracing, learning and sharing all used, as above. Live
-  datapack test pending owner's key (stated honestly, never faked).
-- **Impact (25%)** — account takeover is a costly, real fraud pattern;
-  the cross-case memory gap is exactly what siloed scoring misses,
-  demonstrated by the baseline run on identical data.
+  Live-verified on local Meko; Cloud test pending owner's key.
+- **Impact (25%)** — the beneficiary is the *second* victim: when a
+  known attacker returns against a new account, shared memory can stop
+  the takeover before payout, at the moment the session alone looks
+  only moderately risky. The baseline run on identical data (45.1,
+  missed) vs shared memory (81.4, 6/6, blocked) demonstrates the gap
+  siloed scoring leaves. Burden and harm are real too — governing the
+  memory, step-up checks for partial matches, false-match delays, and
+  privacy for stored behavioural fingerprints (see Limitations).
+  Synthetic cases prove the mechanism, not a real repeat rate or
+  false-positive rate; no external statistics are claimed. A synthetic
+  stress test is in [docs/EVALUATION.md](docs/EVALUATION.md).
+  Headline (seeded, 2,700 trials): returning-attacker block recall
+  **95.0% with shared memory vs 0.0% baseline** (paired delta +95pp,
+  95% CI 92.3–97.3); pooled genuine hard-block 0/600 (upper bound
+  0.64%, not zero risk); drift cliff at 3/6 fields changed (Block
+  80% → 6%) and slow-down evasion (Block 38%) published as failures.
+  Synthetic mechanism test, not field accuracy.
 - **Technical execution (20%)** — zero-dependency working app, layered
-  architecture, 44 tests including mock-transport Meko payload
-  verification and metadata-stripped recall.
+  architecture, full test suite
+  (`python3 -m unittest discover -s tests -v`) including mock-transport
+  Meko payload verification and metadata-stripped recall.
 - **Innovation (15%)** — cross-case attacker fingerprint recall
   (remember the trail, not the IP), memory provenance graph,
   contradiction detection, measured token counterfactual,
   suspected → confirmed/disputed lifecycle, benign-clearance memory.
 - **Presentation (10%)** — animated detective-story movie website
-  (genre-4 paper poster, five agents visible from the first second),
+  (genre-4 paper poster, five agents around the shared-memory orb),
   detective narration with captions, animated submission video, this
   README, demo script and compliance table.
 
@@ -315,9 +373,9 @@ attackertrail/context_store.py
   and a modest explained adjustment when cited memory matches the case
   fingerprint/clearance), not an LLM. Deliberate: auditable,
   reproducible, zero-key.
-- **Live Meko test pending** the owner's free key. The client is
-  mock-tested to the documented API; demo mode mirrors the datapack
-  model locally. No live Meko result is claimed anywhere.
+- **Meko Cloud test pending** the owner's free key. Local open-source
+  Meko is live-verified (21 Dec 2026); demo mode mirrors the datapack
+  model locally.
 - **Token numbers are estimates** (chars/4 of real payloads), labelled
   as such, run-order dependent. Shared memory's win is recall, not
   always fewer tokens (see measured table).
@@ -327,6 +385,26 @@ attackertrail/context_store.py
   blocked — both are tested cases, not just claims.
 - Baseline mode is a siloed counterfactual for *scoring*: no
   shared-memory reads influence its decisions.
+- **Exact-match brittleness** — fingerprint fields match exactly or not
+  at all; an attacker who changes device/typing/timing breaks fields
+  one by one. No fuzzy matching yet.
+- **Equal weighting, no decay** — the six signs count equally and a
+  trail does not fade with age. Production would weight stronger signs
+  more and expire/re-review old trails.
+- **Score is not a probability** — 81.4 is a deterministic
+  weighted-evidence score, not an 81.4% chance of fraud and not
+  calibrated on real outcomes.
+- **Single-bank datapack** — memory lives in one institution's
+  datapack; an attacker moving to another bank starts clean there.
+- **Privacy** — a behavioural fingerprint (typing, mouse, device,
+  timing) is personal data. Production needs a lawful basis, short
+  retention, deletion on dispute/expiry, access control, and a way for
+  a wrongly flagged customer to challenge what is stored. This demo
+  stores only synthetic trails.
+- **Production policy** — suspected/partial matches should trigger
+  step-up verification, not auto-block; auto-blocking should be
+  reserved for human-confirmed trails. Here the Block output is a
+  recommendation; a human makes the final call.
 
 ---
 
@@ -343,6 +421,10 @@ attackertrail/context_store.py
   `thumbnail.png` are in this repo).
 - [docs/COMPLIANCE.md](docs/COMPLIANCE.md) — line-by-line mapping to the
   official ContextCon description, with honest gaps.
+- [docs/EVALUATION.md](docs/EVALUATION.md) — synthetic stress test
+  (seeded cases only; not real-world accuracy).
+- [docs/MEKO-DATAPACK.md](docs/MEKO-DATAPACK.md) — datapack layout and
+  how to inspect what the agents stored.
 - [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md) — under-5-minute demo flow.
 - [docs/SUBMISSION.md](docs/SUBMISSION.md) — HackerEarth submission text.
 - [docs/SUBMISSION-READY.md](docs/SUBMISSION-READY.md) — submission

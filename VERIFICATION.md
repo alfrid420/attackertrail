@@ -251,3 +251,33 @@ B shared **94.4 block, 6/6 confirmed**, 3,335→1,344 (59.7%); B baseline
   17 Jan 2027, deadline 17 Jan 2027 11:59 PM PT.
 - Still pending at this note: animated detective video final verify,
   GitHub push/auth, live Meko key test, HackerEarth form fields.
+
+## Improvement round — 21 Dec 2026 (toward 100/100)
+
+Five specialist audits (Meko / innovation-impact / technical /
+presentation / compliance) re-scored honestly at ~76.1/100 before this
+round (earlier 79 was generous: Presentation 7.6 not 9, Impact 20).
+Fixes integrated and verified:
+
+- **Real Meko live run PASS** on local open-source Meko 1.20261215.0
+  (SQLite, not YugabyteDB): fresh datapack, Case A subprocess →
+  Case B recalled 6/6 from case-a across restart, blocked 78.2 in
+  Meko mode (demo 81.4), baseline 45.1, Case C 13.8 allow, playbook
+  knowledge search + artifact round-trip pass. Evidence:
+  `docs/meko-live-evidence.json`. Live debugging fixed real contract
+  issues: conversation_id required on tools, structuredContent
+  `{"result": "<json>"}` unwrap, context_search `results` buckets +
+  chunk_text, multipart knowledge upload, datapack_name field.
+- **Synthetic cohort evaluation**: 2,700 seeded trials, returning
+  block recall 95.0% shared vs 0.0% baseline, genuine hard-block
+  0/600, drift cliff + slow-down evasion published (`docs/EVALUATION.md`).
+- **Technical**: honest sign chips from engine fields, story numbers
+  from actual results, CSRF/Host/Content-Type guards, lock/body fix,
+  CSP, gzip/Range/ETag, a11y. **Presentation**: mobile scene-first,
+  caption/mute fix, step-gated markers, README hero/judge check.
+- Tests **104/104** (fresh-copy too), canonical demo scores exact
+  80.3 / 81.4 6/6 / 45.1 / 13.8 / 50.9, home + health 200.
+- Honest re-score **87.7/100** (Meko 24.5, Impact 22, Technical 19,
+  Innovation 13.5, Presentation 8.7). ~92 with Meko Cloud + public
+  GitHub + hosted video + video visual patch. 100 is not honestly
+  reachable by deadline (needs real data/users, multi-member proof).

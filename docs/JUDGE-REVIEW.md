@@ -65,3 +65,36 @@ Revised honest score: Technical 17 → 18, **total 78 → 79/100 today**;
 ~86 with live Meko + public GitHub + verified video link. Meko score
 unchanged until a real datapack run is evidenced — readiness is not a
 live integration and is not claimed as one.
+
+## Independent specialist audit — 21 Dec 2026 (later same day)
+
+Independent specialist audits re-scored the package honestly at
+**~76/100** before this improvement round — lower than the 79 above,
+which was our own estimate. Breakdown: Use of Meko **19/30** · Impact
+**20/25** · Technical **17.5/20** · Innovation **12/15** ·
+Presentation **7.6/10** (total 76.1). The audits also flagged stale
+doc claims (video "in repo", test counts, knowledge-search and
+governance wording, video frame collisions, mobile/caption
+overclaims), fixed in the 21 Dec docs pass. History above is kept
+date-stamped as written; this audit is the more honest baseline.
+
+## Post-improvement score — 21 Dec 2026 (same day, after fixes)
+
+Five specialist audits re-scored the project at ~76.1 before this
+round. Fixes landed and verified: real local open-source Meko live
+run PASS (evidence `docs/meko-live-evidence.json`; B recalled 6/6
+across a process restart, blocked 78.2 in Meko mode), synthetic
+cohort evaluation (2,700 trials, `docs/EVALUATION.md`), technical
+hardening (honest sign chips, CSRF/host guards, lock fix, CSP,
+gzip/Range/ETag, a11y), presentation fixes (mobile scene-first,
+caption/mute, step-gated markers, README hero + judge check), stale
+claims corrected. Tests **104/104**, canonical demo scores exact.
+
+| Criterion | Weight | Score | Why |
+|---|---:|---:|---|
+| Use of Meko | 30 | 24.5 | Live-verified on real local Meko incl. knowledge upload/search, promotion, artifact round-trip. Cloud YugabyteDB + multi-member governance still pending owner's key. |
+| Impact | 25 | 22 | Cohort ablation + burden/harm/base-rate account. Synthetic only caps it. |
+| Technical | 20 | 19 | 104 tests, hardened server, honest UI. Live Cloud + device pass remain. |
+| Innovation | 15 | 13.5 | Lifecycle/clearance/counterfactual + measured drift/evasion/poisoning. Exact-match fingerprint caps it. |
+| Presentation | 10 | 8.7 | Web/README fixed; video frame collisions not yet patched. |
+| **Total** | **100** | **87.7** | With Meko Cloud + public GitHub + hosted video + video patch: ~92. An honest 100 would need real data/users and multi-member collaboration as a headline feature — not claimable by the deadline. |
