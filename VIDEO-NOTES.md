@@ -64,7 +64,7 @@ voice changed after the opening, end card unnecessary):
   Thumbnail: `thumbnail.png` (v2 opening).
 
 ## Requirements checklist (ContextCon)
-- Recorded demo video < 5 min: **yes, 2:45.**
+- Recorded demo video < 5 min: **yes — FINAL v3 is 3:11** (checklist below written for the v2 animation inside it).
 - Shows the problem (repeat account-takeover attacker missed when cases
   are siloed): yes, scene 1.
 - Five agents + shared Meko memory: yes, scenes 2 and 6 (memory,

@@ -24,11 +24,12 @@ Full steps below.
 
 **Status 21 Dec 2026:** Meko Cloud live-verified (all checks PASS);
 GitHub repo public and pushed (https://github.com/alfrid420/attackertrail);
-video v2 rebuilt (3D, single voice, 2:45, no end card; Meko Cloud live-verified stated);
-honest rating **90.5/100** (presentation 9.0). **Remaining only:**
-video hosting/upload + verified link (MP4 is gitignored, not in the
-repo), plus any HackerEarth personal declaration only monu can make —
-the one exception to no-asking.
+FINAL v3 hybrid video 3:11 (animated story + real proof, repetition
+fixed/confirmed); enforced role governance + judge_check.py; tests
+111/111; honest rating **91.5/100 local package** (~88 as-judged until
+links/push catch up). **Remaining:** video hosting/link, GitHub push of
+latest commits, HackerEarth form/declarations, AI-disclosure approval —
+see dated checklist at the end of this file.
 
 ## Package (all in this repo)
 

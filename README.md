@@ -426,10 +426,10 @@ attackertrail/context_store.py
 - **Live demo (optional extra):**
   https://muse.ai/s/attackertrail-demo-lq6xgnxfh9pxtxz/7YMKuyrtNl8GwLBby0eqFXsDqqnD3IfUU_2AwLdW098
   — browser port for quick viewing; this Python repo is canonical.
-- **Demo video:** animated detective story + judge proof, 3:52, linked
-  in the ContextCon submission (MP4 is not committed to git due to size;
-  captions `attackertrail-demo-captions.srt`, script
-  `attackertrail-demo-script.md`, notes `VIDEO-NOTES.md`, poster
+- **Demo video:** FINAL v3 hybrid, 3:11 — animated detective story +
+  real screen-recording proof, linked in the ContextCon submission
+  (MP4 not committed to git due to size; captions
+  `attackertrail-FINAL-v3-captions.srt`, notes `VIDEO-NOTES.md`, poster
   `thumbnail.png` are in this repo).
 - [docs/COMPLIANCE.md](docs/COMPLIANCE.md) — line-by-line mapping to the
   official ContextCon description, with honest gaps.

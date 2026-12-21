@@ -57,7 +57,7 @@ collaboration to improve it"*
 | Decision tracing | Ordered trace of every event; persisted via conversation reasoning turns + trace store; replayed in UI feed | `conversation_add_message` (reasoning), local trace mirror | ✅ · 🔑 live |
 | Learning | One human verdict per case run (second → HTTP 409, no stacking). Verdicts reweight fired signals (block +0.06, escalate +0.03, allow −0.08; capped 0.70–1.30) and confirm/dispute the trail. Weights are in-process (feedback memory is written shared, but weights are not reloaded on restart — honest limitation) | feedback memory (`memory_add`, shared) + local weights | ✅ · 🔑 live |
 | Postgres inside the context | Meko datapacks run on YugabyteDB (distributed PostgreSQL). We use it through the datapack; we do not operate Postgres ourselves and don't claim otherwise. | Meko Cloud substrate | 🔑 inherent to Meko mode |
-| Sharing / collaboration | 5 agents + human analyst share one datapack; private→shared promotion is the sharing step; provenance shows every cross-agent read. **Governance, honestly:** all agents run under a **single owner API key** with `agent_id` attribution only — "private" is an **app-level convention, not enforced access control** between agents, and there is no multi-user `datapack_share` in this build. REST is used only for datapack ensure-on-startup (list/reuse/create when `MEKO_DATAPACK_ID` unset); REST promote/artifact helpers are utility-only | datapack + `agent_id` attribution; `memory_promote` (owner/maintainer) | ✅ · 🔑 live |
+| Sharing / collaboration | 5 agents + human analyst share one datapack; private→shared promotion is the sharing step; provenance shows every cross-agent read. **Governance, honestly:** roles are **enforced in code** (`attackertrail/governance.py` — contributors cannot write shared/promote, arbiter-only promotion, human-only verdict/feedback, viewer read-only), mirroring Meko datapack roles. Limit: Meko calls still run under a **single owner API key**, so this is application-level enforcement, not Meko multi-member access control; no multi-user `datapack_share` yet. REST is used only for datapack ensure-on-startup (list/reuse/create when `MEKO_DATAPACK_ID` unset); REST promote/artifact helpers are utility-only | datapack + `agent_id` attribution; `memory_promote` (owner/maintainer) | ✅ · 🔑 live |
 
 ### Impact & usefulness — 25%
 Real problem (account takeover), real users (fraud/ATO teams), and a
@@ -128,6 +128,7 @@ script, submission text, this compliance table, honest labelling
 5. Knowledge in Meko mode: playbook docs stored as datapack artifacts
    are **not searchable** via `knowledgebase_search` (audit finding,
    21 Dec) — artifacts and the knowledge base are different stores. The
-   knowledge-upload path is live-verified on local Meko (multipart
-   upload, playbook searchable); Cloud retrieval not yet claimed.
+   knowledge-upload path is live-verified on local Meko and Meko Cloud
+   (playbook search returned the SIM-swap playbook, 21 Dec 2026;
+   `docs/meko-cloud-evidence.json`).
    

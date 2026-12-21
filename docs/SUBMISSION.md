@@ -81,10 +81,13 @@ MEKO_DATAPACK_ID are set.
   contradiction/verdict, replayable in the UI and export.
 - **Learning**: analyst verdicts reweight signals for future cases.
 - **Sharing/collaboration**: 5 agents + human on one datapack, private→
-  shared promotion as the sharing step, full provenance. Honest limit:
-  all agents run under a single owner API key with `agent_id`
-  attribution, so "private" is an app-level convention, not enforced
-  access control between agents.
+  shared promotion as the sharing step, full provenance. Roles are
+  enforced in code (`attackertrail/governance.py`): contributor agents
+  cannot write shared memory or promote, only the Risk Arbiter promotes,
+  only the human analyst verdicts. Honest limit: enforcement is
+  application-level mirroring Meko roles; Meko calls still run under a
+  single owner API key, so it is not yet Meko multi-member access
+  control.
 
 ## Measured metrics (seeded synthetic story, real run 2026-12-19, fix pass)
 Canonical order: reset → A shared → B shared → B baseline → C shared →
