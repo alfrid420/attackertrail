@@ -121,7 +121,7 @@ demo-mode statement below.
   (Day 0 BLOCK 80.3, Day 23 BLOCKED 81.4 6/6, Day 24 ALLOW 13.8).
   The MP4 is **not in the GitHub repo** (gitignored for size); it must be
   hosted/uploaded and the verified working link pasted here at
-  submission time. [insert verified hosted video link at submission]
+  submission time. https://www.youtube.com/watch?v=WTw_5s3OKG8 (unlisted, verified 21 Dec 2026)
 - Live demo (optional extra, not an official deliverable): browser demo
   port shared with monu's approval —
   https://muse.ai/s/attackertrail-demo-lq6xgnxfh9pxtxz/7YMKuyrtNl8GwLBby0eqFXsDqqnD3IfUU_2AwLdW098

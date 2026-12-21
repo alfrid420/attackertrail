@@ -130,7 +130,7 @@ see dated checklist at the end of this file.
 - [x] Server hardening + `/api/health` + input validation (400s, body cap, lock, security headers).
 - [x] `meko_live_check.py` ready: `MEKO_API_KEY=... python3 meko_live_check.py` → paste PASS lines here + JUDGE-REVIEW after live run.
 - [x] Tests 44/44 at that pass, fresh-copy verified, canonical scores exact. (Suite has since grown to 111/111; see above.)
-- [x] GitHub public/pushed and Meko Cloud live-verified, both 21 Dec 2026. Remaining only: hosted video link.
+- [x] GitHub public/pushed and Meko Cloud live-verified, both 21 Dec 2026. Hosted video link done 21 Dec 2026: https://www.youtube.com/watch?v=WTw_5s3OKG8 (unlisted).
 
 ## Win-maximization round — 21 Dec 2026 (night, monu: "keep improving, I really want to win")
 
