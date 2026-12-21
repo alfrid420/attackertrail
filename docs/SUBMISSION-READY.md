@@ -27,8 +27,8 @@ GitHub repo public and pushed (https://github.com/alfrid420/attackertrail);
 FINAL v3 hybrid video 3:11 (animated story + real proof, repetition
 fixed/confirmed); enforced role governance + judge_check.py; tests
 111/111; honest rating **91.5/100 local package** (~88 as-judged until
-links/push catch up). **Remaining:** video hosting/link, GitHub push of
-latest commits, HackerEarth form/declarations, AI-disclosure approved 21 Dec 2026 —
+links/push catch up). **Remaining:** YouTube unlisted video hosting/link (approved 21 Dec 2026,
+pending browser upload), HackerEarth form/declarations —
 see dated checklist at the end of this file.
 
 ## Package (all in this repo)
@@ -156,10 +156,12 @@ Implemented (safe, no engine-score change; canonical scores re-verified
   YouTube unlisted, AI-assistance disclosure line approved in
   `docs/SUBMISSION.md`, re-sharing updated public demo link approved,
   GitHub key access for pushing latest commits approved.
-- [ ] **By 4 Jan 2027:** upload FINAL v3 to chosen host, verify link opens/
-  plays/<5:00/captions; push latest commits to GitHub and verify public/
-  current (push may need monu's authorized GitHub key path — never expose
-  secrets); mobile device screenshot pass.
+- [x] **21 Dec 2026:** latest commits pushed to GitHub and verified public/
+  current (commit 3db3beb); updated public demo link re-shared with monu
+  approval (same URL, now serving new characters/fixed voice version).
+- [ ] **By 4 Jan 2027:** upload FINAL v3 to YouTube unlisted (approved),
+  verify link opens/plays/<5:00/captions, paste link into
+  `docs/SUBMISSION.md`; mobile device screenshot pass.
 - [ ] **By 11 Jan 2027:** HackerEarth form fields/declarations verified
   (login-walled; needs monu sign-in via secure flow if required);
   improvement checkpoint: judge re-score, fix only high-value safe items,
