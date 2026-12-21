@@ -213,5 +213,5 @@ submission time.
 
 ## AI-assistance disclosure
 
-[monu to approve] Built with AI assistance; all data is synthetic and
+Built with AI assistance (approved by Monu Mishra, 21 Dec 2026); all data is synthetic and
 scoring is deterministic and reproducible.

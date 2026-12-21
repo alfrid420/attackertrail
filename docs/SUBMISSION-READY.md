@@ -28,7 +28,7 @@ FINAL v3 hybrid video 3:11 (animated story + real proof, repetition
 fixed/confirmed); enforced role governance + judge_check.py; tests
 111/111; honest rating **91.5/100 local package** (~88 as-judged until
 links/push catch up). **Remaining:** video hosting/link, GitHub push of
-latest commits, HackerEarth form/declarations, AI-disclosure approval —
+latest commits, HackerEarth form/declarations, AI-disclosure approved 21 Dec 2026 —
 see dated checklist at the end of this file.
 
 ## Package (all in this repo)
@@ -152,10 +152,10 @@ Implemented (safe, no engine-score change; canonical scores re-verified
 - Stale docs corrected (REQUIREMENTS, MEKO-DATAPACK live status, README).
 
 ### Remaining checklist with dates (nothing submit/upload/share without monu approval except pre-authorized 16 Jan submission)
-- [ ] **By 28 Dec 2026:** monu decisions — video host (YouTube unlisted
-  recommended / Drive), approve AI-assistance disclosure line in
-  `docs/SUBMISSION.md`, approve re-sharing updated public demo link
-  (current public link shows older version; do not share without approval).
+- [x] **21 Dec 2026 23:43 IST:** monu approved all four — video host
+  YouTube unlisted, AI-assistance disclosure line approved in
+  `docs/SUBMISSION.md`, re-sharing updated public demo link approved,
+  GitHub key access for pushing latest commits approved.
 - [ ] **By 4 Jan 2027:** upload FINAL v3 to chosen host, verify link opens/
   plays/<5:00/captions; push latest commits to GitHub and verify public/
   current (push may need monu's authorized GitHub key path — never expose
