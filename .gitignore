@@ -10,3 +10,5 @@ audio-samples/*.mp3
 *.mp4
 attackertrail-demo-video.mp4
 attackertrail-demo-video-old-ui.mp4
+
+.video-v2-work/

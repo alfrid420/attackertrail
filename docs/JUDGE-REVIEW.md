@@ -122,3 +122,18 @@ Meko Cloud verified and GitHub public: **90.5/100** (27.0 + 22 + 19 +
 13.5 + 9.0). Remaining: hosted video link only. Remaining presentation
 deduction: narration voice changes at ~0:38 (different synthesized voice,
 not claimed identical).
+
+## Video v2 rebuild — 21 Dec 2026 (evening, monu feedback)
+
+Monu rated v1 "decent, not too great": 2D cartoonic, voice changed
+after the opening, end card unnecessary. V2 rebuilt: single detective
+voice throughout (acoustically closest to voice A; identity not
+claimed, consistency guaranteed), 3D low-poly animation with moving
+camera/depth/shadows, simpler 358-word script, 2:45 duration, no end
+card and no Muse name, closing frame AttackerTrail + GitHub URL +
+`python3 app.py`. Requirements checklist in `VIDEO-NOTES.md` — demo
+<5 min and all story/Meko/evidence beats covered; hosting link still
+to verify at submission. Presentation 9.0 → **9.2** (voice-change and
+end-card deductions removed; low-poly style is still stylized, not
+photoreal). Combined honest total: **90.7/100** (27.0 + 22 + 19 +
+13.5 + 9.2).

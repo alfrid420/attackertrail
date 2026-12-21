@@ -1,209 +1,152 @@
 1
-00:00:00,000 --> 00:00:01,177
-On day zero...
+00:00:00,000 --> 00:00:03,174
+A thief can break into your bank account today.
 
 2
-00:00:01,177 --> 00:00:07,400
-a stranger slipped into someone else's account, and
-reached for the money.
+00:00:03,174 --> 00:00:07,235
+Then he can return weeks later, looking like a stranger.
 
 3
-00:00:07,400 --> 00:00:10,829
-He thought no one noticed. But five agents were watching.
+00:00:07,235 --> 00:00:09,998
+The bank sees two small attacks.
 
 4
-00:00:10,829 --> 00:00:15,100
-Quietly, they saved his trail, every little sign, in one
-shared memory.
+00:00:09,998 --> 00:00:13,602
+It misses the truth. It is the same man.
 
 5
-00:00:15,100 --> 00:00:19,037
-Twenty-three days later... a new victim. A new address.
+00:00:13,602 --> 00:00:18,660
+On day zero, he slipped into a customer's account, and reached for the money.
 
 6
-00:00:19,037 --> 00:00:21,400
-And yet, something felt familiar.
+00:00:18,660 --> 00:00:22,453
+He thought no one noticed. But five agents were watching.
 
 7
-00:00:21,400 --> 00:00:26,300
-One by one, the signs matched. Six of six. Same attacker.
+00:00:23,053 --> 00:00:25,171
+Each agent watches one thing. One watches the device.
 
 8
-00:00:26,300 --> 00:00:30,300
-This time, the money never moved. Blocked, before payout.
+00:00:25,171 --> 00:00:28,171
+One watches identity. One watches the money.
 
 9
-00:00:30,300 --> 00:00:32,700
-Without memory, they would have missed him.
+00:00:28,171 --> 00:00:33,823
+One searches memory. And one weighs all the clues.
 
 10
-00:00:32,700 --> 00:00:37,880
-The next day, a real customer was allowed through. He
-returned. They remembered.
+00:00:33,823 --> 00:00:40,361
+Together, they saved six signs of this attacker in one shared memory, powered by Meko.
 
 11
-00:00:38,380 --> 00:00:43,528
-But who were the five watchers? Signal Scout watched the
-device and the network.
+00:00:40,361 --> 00:00:42,969
+The risk score was eighty point three.
 
 12
-00:00:43,528 --> 00:00:48,631
-Identity Analyst watched the SIM, the password, and the
-recovery email.
+00:00:42,969 --> 00:00:45,337
+Blocked. The money never moved.
 
 13
-00:00:48,631 --> 00:00:52,380
-Transaction Analyst watched where the money was going.
+00:00:45,937 --> 00:00:50,858
+Twenty-three days later, he returned. A new victim.
 
 14
-00:00:52,380 --> 00:00:57,624
-Case Historian searched the shared memory.
+00:00:50,858 --> 00:00:54,783
+A new address. A smaller amount.
 
 15
-00:00:57,624 --> 00:01:01,800
-And Risk Arbiter weighed every clue, and proposed the
-verdict.
+00:00:54,783 --> 00:00:59,349
+Alone, it looked harmless. But the memory agent remembered.
 
 16
-00:01:01,800 --> 00:01:04,919
-Five agents. One memory. No agent working alone.
+00:00:59,349 --> 00:01:02,870
+Device. Typing. Mouse. Money route. Session time.
 
 17
-00:01:05,419 --> 00:01:10,287
-Now, the evidence. Day zero was not a guess. A SIM swap.
+00:01:02,870 --> 00:01:06,172
+Recovery path. Six of six signs matched.
 
 18
-00:01:10,287 --> 00:01:17,511
-A password reset. A recovery email change. Then, a drain
-toward a new mule payee.
+00:01:06,172 --> 00:01:09,023
+Same attacker. Blocked again, before any payout.
 
 19
-00:01:17,511 --> 00:01:22,557
-The risk score was 80.3, and the recommendation was Block.
+00:01:09,023 --> 00:01:12,686
+We tested this live on Meko Cloud.
 
 20
-00:01:22,557 --> 00:01:30,037
-Six signs of the attacker were saved as a suspected trail,
-with confidence 0.70.
+00:01:12,686 --> 00:01:13,737
+It remembered, and it blocked him.
 
 21
-00:01:30,037 --> 00:01:35,661
-Suspected, not confirmed. Only a human Block verdict can
-confirm it.
+00:01:14,337 --> 00:01:18,581
+Now take the memory away. Same attacker.
 
 22
-00:01:36,161 --> 00:01:42,485
-Day 23. A different victim. A different address. A smaller
-probe transfer.
+00:01:18,581 --> 00:01:23,159
+Same day. But each agent works alone, and nobody connects the clues.
 
 23
-00:01:42,485 --> 00:01:49,400
-Alone, it looked only moderately risky. But the Historian
-opened the memory...
+00:01:23,159 --> 00:01:28,343
+Zero of six signs matched. The score fell to forty-five point one.
 
 24
-00:01:49,400 --> 00:01:55,664
-and there he was. Device. Typing. Mouse. Mule network.
-Session time.
+00:01:28,343 --> 00:01:31,978
+Only escalate. He almost slipped through.
 
 25
-00:01:55,664 --> 00:02:02,257
-Recovery path. Six of six signs matched. Risk, 81.4.
-Block, before payout.
+00:01:31,978 --> 00:01:34,475
+That is the difference shared memory makes.
 
 26
-00:02:02,757 --> 00:02:07,705
-And here is the test that matters. Same attacker. Same Day
-23 case.
+00:01:35,075 --> 00:01:38,911
+But memory must also protect real customers.
 
 27
-00:02:07,705 --> 00:02:12,359
-But this time, take the shared memory away. The agents are
-siloed.
+00:01:38,911 --> 00:01:44,975
+On day twenty-four, a real customer travelled to a new city and moved a large amount.
 
 28
-00:02:12,359 --> 00:02:16,293
-The Historian finds nothing. Zero of six signs matched.
+00:01:44,975 --> 00:01:49,934
+It looked risky. But it was their own device, and their checks passed.
 
 29
-00:02:16,293 --> 00:02:23,544
-Risk falls to 45.1: Escalate only. That gap is what shared
-memory buys.
+00:01:49,934 --> 00:01:57,836
+Allowed, at thirteen point eight. And when only three of six signs match, the system does not punish.
 
 30
-00:02:23,544 --> 00:02:30,101
-The token figures are honest estimates, characters divided
-by four, and they depend on run order.
+00:01:57,836 --> 00:01:59,801
+It asks a human to decide.
 
 31
-00:02:30,601 --> 00:02:34,227
-But memory must also know when not to block.
+00:02:00,401 --> 00:02:09,430
+Inside Meko, the agents share memory, knowledge, conversations, case files, decision traces, learning, and context.
 
 32
-00:02:34,227 --> 00:02:39,989
-Day 24, a real customer, travelling, in a new city, moving
-a large amount.
+00:02:09,430 --> 00:02:13,801
+Every decision can be replayed. Who knew what, and when.
 
 33
-00:02:39,989 --> 00:02:41,731
-Scary, on the surface.
+00:02:13,801 --> 00:02:16,634
+A human always makes the final call.
 
 34
-00:02:41,731 --> 00:02:50,016
-Yet it was their own old device, biometrics passed, and
-the money stayed theirs.
+00:02:16,634 --> 00:02:24,717
+In our synthetic test of two thousand seven hundred trials, memory caught ninety-five percent of returning attackers.
 
 35
-00:02:50,016 --> 00:02:54,287
-Allowed, at 13.8. Then Day 31: only 3 of 6 signs matched.
+00:02:24,717 --> 00:02:30,559
+Without memory, it caught none. The data is synthetic, and we say so honestly.
 
 36
-00:02:54,287 --> 00:03:00,404
-So the system did not convict. It escalated to a human, at
-50.9.
+00:02:31,159 --> 00:02:34,981
+AttackerTrail. Five agents. One memory. He returned.
 
 37
-00:03:00,404 --> 00:03:03,863
-Partial evidence gets a human, not a punishment.
+00:02:34,981 --> 00:02:41,172
+They remembered. Run it yourself with python three app dot py.
 
 38
-00:03:04,363 --> 00:03:08,750
-Every step leaves a replayable trace: who knew what, and
-when.
+00:02:41,172 --> 00:02:43,043
+The code is public on GitHub.
 
-39
-00:03:08,750 --> 00:03:14,757
-Memory, knowledge, conversations, artifacts, tracing,
-learning, and sharing,
-
-40
-00:03:14,757 --> 00:03:19,168
-in one governed context, designed for a Meko datapack.
-
-41
-00:03:19,168 --> 00:03:24,613
-And the honest part: all data here is synthetic, scoring
-is deterministic,
-
-42
-00:03:24,613 --> 00:03:27,431
-and demo mode mirrors Meko locally.
-
-43
-00:03:27,431 --> 00:03:33,994
-Live Meko testing is still pending the owner's key, so no
-live Meko run is claimed.
-
-44
-00:03:33,994 --> 00:03:37,062
-The human analyst always makes the final call.
-
-45
-00:03:37,562 --> 00:03:45,169
-AttackerTrail. He returned. They remembered. Run it
-yourself with python3 app.py.
-
-46
-00:03:45,169 --> 00:03:51,661
-The public GitHub repo link is in the submission, and the
-live demo link is on screen.
