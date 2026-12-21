@@ -96,5 +96,23 @@ claims corrected. Tests **106/106** after Cloud contract fixes, canonical demo s
 | Impact | 25 | 22 | Cohort ablation + burden/harm/base-rate account. Synthetic only caps it. |
 | Technical | 20 | 19 | 106 tests, hardened server, honest UI, live Cloud contract fixes. Device pass remains. |
 | Innovation | 15 | 13.5 | Lifecycle/clearance/counterfactual + measured drift/evasion/poisoning. Exact-match fingerprint caps it. |
-| Presentation | 10 | 8.7 | Web/README fixed; video frame collisions not yet patched. |
+| Presentation | 10 | 9.0 | Web/README fixed; video visuals patched 21 Dec (option A, voice A kept) and frame-verified. Voice change at 0:38 remains. |
 | **Total** | **100** | **90.2** | Meko Cloud verified 21 Dec 2026. With public GitHub + hosted video + video patch: ~92-93. An honest 100 would need real data/users and multi-member collaboration as a headline feature — not claimable by the deadline. |
+
+## Video visual patch — 21 Dec 2026 (option A)
+
+Monu chose option A ("Fix it then"): keep detective voice A opening exactly,
+patch visuals only, no re-record, no shortening. Animation re-rendered in the
+same genre-4 style with safe-zone layout; original audio stream-copied
+(decoded samples identical, lag 0, mean -17.5 dB, max -1.1 dB). Fixed:
+opening label occlusion, Day 24 heading clipping, sign-chip/bank overlap,
+score-card obstruction, shared-context label collisions, end-card URL size,
+honesty line behind characters, BLOCKED label occlusion. Frames inspected at
+3/12/24/28/36/50/85/112/140/160/178/205/228 s; captions in reserved bottom
+band, SRT unchanged (46 cues). Master 232.500 s, 1920x1080, 24 fps,
+23,964,744 bytes; upload copy 14,926,910 bytes CRF 26 faststart; thumbnail
+regenerated from patched opening. On-screen Meko line updated to local
+live-verified / Cloud pending (narration predates the local live run).
+Presentation 8.7 → 9.0, total 87.7 → **88.0/100**. Remaining presentation
+deduction: narration voice changes at ~0:38 (different synthesized voice,
+not claimed identical).

@@ -1,7 +1,12 @@
 # Demo video notes — AttackerTrail
 
 **File:** `attackertrail-demo-video.mp4` — 3:52.50 (232.50 s), 1920x1080, 24 fps,
-H.264 + AAC 48 kHz, 85,555,191 bytes (~81.6 MiB). Under the 5:00 limit.
+H.264 + AAC 48 kHz, 23,964,744 bytes (~22.9 MiB). Under the 5:00 limit.
+**Visual patch (option A, 21 Dec 2026):** monu chose "keep voice A opening,
+patch visuals only". The animation was re-rendered in the same genre-4 style
+with safe-zone layout (see Verification below); the original audio track was
+stream-copied unchanged, so the voice A opening is byte-for-byte the same
+narration and timing/captions are unchanged.
 **Script:** `attackertrail-demo-script.md` · **Captions:** burned in (bottom band),
 plus `attackertrail-demo-captions.srt` (46 cues, boundaries snapped to narration pauses) alongside.
 **Thumbnail/poster:** `thumbnail.png` (1920x1080, genre-4).
@@ -41,9 +46,10 @@ successful payout is shown or narrated.
 ## Honesty points stated in the video
 
 - All data synthetic; scoring deterministic.
-- Demo mode mirrors the Meko datapack locally; **live Meko testing is still
-  pending the owner's key — no live Meko run is claimed** (said aloud and on
-  screen in the shared-context scene and end card).
+- Demo mode mirrors the Meko datapack locally. Narration (recorded earlier)
+  says live Meko testing is pending the owner's key; on-screen text in the
+  patched visuals now states the current truth: **local Meko live-verified
+  21 Dec 2026, Cloud test pending** (shared-context scene and end card).
 - Shared-memory parts named: memory, knowledge, conversations, artifacts,
   tracing, learning, sharing. Human analyst makes the final call; only a
   human Block verdict confirms a suspected trail.
@@ -71,12 +77,9 @@ used exactly as recorded. The continuation is a **different synthesized
 voice** (closest catalog match found) — it is not voice A and identity
 with voice A is not claimed. A listener may hear the change.
 
-**Decision pending — monu to choose:**
-1. **Keep as is** — voice A opening exact, different synthesized voice after.
-2. **Re-record in a single voice** — one consistent voice for the whole video
-   (loses the exact voice A opening unless voice A can be re-obtained).
-3. **Shorten** — cut the video down so most/all of it is the voice A opening
-   plus a brief proof section.
+**Decision made — monu chose option A (21 Dec 2026, "Fix it then"):**
+keep voice A opening exact, patch visuals only. Done in this version.
+The voice change at ~0:38 remains and is not claimed to be one voice.
 
 ## Old version
 
@@ -90,14 +93,21 @@ Do not submit the old one.
 - Frames extracted across all scenes (opening beats, agents, each case,
   baseline, benign/partial, memory, end card) and visually inspected:
   characters distinct and mid-motion, captions in the bottom band.
-  **Correction (frame audit, 21 Dec 2026):** the earlier "no text
-  overflow" claim was wrong. The audit found real collisions — opening
-  cast crowding with agent labels partly occluded, the Day 24 heading
-  clipped, the end-card honesty line unreadable behind characters, and
-  the end-card URL tiny. **A visual patch is recommended** before
-  submission (spread the opening cast / move labels, un-clip the Day 24
-  heading, clear characters off the end-card honesty line, enlarge the
-  URL), then re-inspect those frames.
+- **Frame audit (21 Dec 2026)** found real collisions in the previous
+  render: opening agent labels occluded by the lower cast, Day 24 heading
+  clipped by the shared-memory orb, end-card honesty line behind
+  characters, end-card URL tiny, BLOCKED label behind the attacker's head.
+- **Visual patch verification (21 Dec 2026, option A):** re-rendered with
+  reserved caption band and safe zones; frames extracted and inspected at
+  3/12/24/28/36/50/85/112/140/160/178/205/228 s — opening labels clear,
+  Day 24 heading fully visible ("NOT A THIEF"), sign chips clear of the
+  bank, score cards unobscured (80.3/81.4/45.1/13.8/50.9), shared-context
+  labels clear of characters, end-card URL large in a panel, honesty line
+  clear above the cast, BLOCKED label clear of the cage. Captions burned
+  in the bottom band, readable, same 46-cue SRT (timing unchanged).
+  Audio: stream-copied from the previous master; decoded samples identical
+  (RMS diff 0.0, lag 0), mean -17.5 dB, max -1.1 dB, no clipping.
+  Duration 232.500 s, 1920x1080, 24 fps, H.264 + AAC 48 kHz.
 - Caption sync spot-checked against scene starts and opening cue times.
 
 ## Status
@@ -106,14 +116,10 @@ Not submitted or uploaded anywhere yet. Monu pre-authorized ContextCon
 submission 2026-12-20 without asking again; scheduled submission
 **16 Jan 2027 10:00 AM IST** (fallback check **17 Jan 2027 10:00 AM
 IST**, never double-submit), deadline 17 Jan 2027 11:59 PM PT.
-MP4 is gitignored (81.6 MiB) — upload/host this file for the form;
+MP4 is gitignored (22.9 MiB) — upload/host this file for the form;
 captions, script and thumbnail are in the repo.
 
 ## Upload copy (added 20 Dec 2026, overnight verification)
-`attackertrail-demo-video-upload.mp4` — same 232.50 s, 1920x1080 H.264/AAC,
-35,791,849 bytes (~34 MiB, CRF 26, faststart). Use this for form/host upload;
-keep the 81.6 MiB master as the archival copy. Frames at 2/12/24/45/90/120/
-200/228 s re-inspected: multi-character animated story, canonical scores,
-honest Meko status. Audio mean -17.5 dB, max -1.3 dB. (The 21 Dec frame
-audit above still applies to this copy — same visuals, same collisions;
-visual patch recommended.)
+`attackertrail-demo-video-upload.mp4` — same patched 232.50 s visuals,
+1920x1080 H.264/AAC, 14,926,910 bytes (~14.2 MiB, CRF 26, faststart).
+Use this for form/host upload; keep the 22.9 MiB master as archival copy.

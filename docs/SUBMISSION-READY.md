@@ -53,8 +53,11 @@ only monu can make — the one exception to no-asking.
   verify the link) + `attackertrail-demo-captions.srt` +
   `attackertrail-demo-script.md` + `VIDEO-NOTES.md` + thumbnail.
   Verify duration/resolution/audio/captions before submitting.
-  Frame audit 21 Dec found visual collisions (see `VIDEO-NOTES.md`);
-  visual patch recommended, voice decision pending monu.
+  Frame audit 21 Dec found visual collisions; **visual patch done same day
+  (option A — voice A opening kept exactly, visuals only)**, frame-verified
+  at 13 timestamps, master 22.9 MiB / upload copy 14.2 MiB (see
+  `VIDEO-NOTES.md`). Narration voice still changes at ~0:38 (documented,
+  not claimed identical).
 - [x] Live demo (optional extra):
   https://muse.ai/s/attackertrail-demo-lq6xgnxfh9pxtxz/7YMKuyrtNl8GwLBby0eqFXsDqqnD3IfUU_2AwLdW098
   — verify it opens/runs in a live browser before citing it; the Python
