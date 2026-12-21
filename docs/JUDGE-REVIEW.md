@@ -88,13 +88,13 @@ cohort evaluation (2,700 trials, `docs/EVALUATION.md`), technical
 hardening (honest sign chips, CSRF/host guards, lock fix, CSP,
 gzip/Range/ETag, a11y), presentation fixes (mobile scene-first,
 caption/mute, step-gated markers, README hero + judge check), stale
-claims corrected. Tests **104/104**, canonical demo scores exact.
+claims corrected. Tests **106/106** after Cloud contract fixes, canonical demo scores exact. Meko Cloud all-check PASS 21 Dec 2026 (`docs/meko-cloud-evidence.json`).
 
 | Criterion | Weight | Score | Why |
 |---|---:|---:|---|
-| Use of Meko | 30 | 24.5 | Live-verified on real local Meko incl. knowledge upload/search, promotion, artifact round-trip. Cloud YugabyteDB + multi-member governance still pending owner's key. |
+| Use of Meko | 30 | 27.0 | Live-verified on Meko Cloud (YugabyteDB-backed, all checks PASS 21 Dec 2026, `docs/meko-cloud-evidence.json`) incl. Day 23 recall 6/6 block, knowledge upload/search, promotion, artifact round-trip; also local Meko. Multi-member governance not yet demonstrated. |
 | Impact | 25 | 22 | Cohort ablation + burden/harm/base-rate account. Synthetic only caps it. |
-| Technical | 20 | 19 | 104 tests, hardened server, honest UI. Live Cloud + device pass remain. |
+| Technical | 20 | 19 | 106 tests, hardened server, honest UI, live Cloud contract fixes. Device pass remains. |
 | Innovation | 15 | 13.5 | Lifecycle/clearance/counterfactual + measured drift/evasion/poisoning. Exact-match fingerprint caps it. |
 | Presentation | 10 | 8.7 | Web/README fixed; video frame collisions not yet patched. |
-| **Total** | **100** | **87.7** | With Meko Cloud + public GitHub + hosted video + video patch: ~92. An honest 100 would need real data/users and multi-member collaboration as a headline feature — not claimable by the deadline. |
+| **Total** | **100** | **90.2** | Meko Cloud verified 21 Dec 2026. With public GitHub + hosted video + video patch: ~92-93. An honest 100 would need real data/users and multi-member collaboration as a headline feature — not claimable by the deadline. |

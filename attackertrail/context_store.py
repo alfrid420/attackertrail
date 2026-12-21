@@ -611,8 +611,23 @@ class MekoContextStore(ContextStore):
         conv = getattr(self, "_conversation_id", None)
         if conv and name != "conversation_create" and "conversation_id" not in args:
             args["conversation_id"] = conv
-        result = self._rpc("tools/call", {"name": name, "arguments": args})
-        return self._tool_result(result, name)
+        attempt = 0
+        while True:
+            result = self._rpc("tools/call",
+                               {"name": name, "arguments": args})
+            try:
+                return self._tool_result(result, name)
+            except MekoError as exc:
+                # Meko Cloud transient tool errors carry retryable=true
+                # (e.g. langfuse_unavailable, verified live 2026-12-21).
+                # Bounded backoff; quota/validation errors never retry.
+                text = str(exc).lower()
+                if attempt >= self.retry_max or (
+                        "retryable" not in text
+                        and "langfuse_unavailable" not in text):
+                    raise
+                self.sleeper(self.retry_base_delay * (2 ** attempt))
+                attempt += 1
 
     @staticmethod
     def _tool_result(result, name):
@@ -645,7 +660,8 @@ class MekoContextStore(ContextStore):
             if isinstance(payload, dict) and payload.get("error"):
                 raise MekoError(
                     f"Meko tool {name} returned an error: "
-                    f"{payload.get('error')} {payload.get('detail', '')}".strip())
+                    f"{payload.get('error')} {payload.get('detail', '')} "
+                    f"retryable={payload.get('retryable')}".strip())
             return payload
         content = result.get("content") if isinstance(result, dict) else None
         if isinstance(content, list):
@@ -654,9 +670,16 @@ class MekoContextStore(ContextStore):
             joined = "\n".join(t for t in texts if t)
             if joined:
                 try:
-                    return json.loads(joined)
+                    parsed = json.loads(joined)
                 except json.JSONDecodeError:
                     return {"text": joined}
+                if isinstance(parsed, dict) and parsed.get("error"):
+                    raise MekoError(
+                        f"Meko tool {name} returned an error: "
+                        f"{parsed.get('error')} "
+                        f"{parsed.get('detail', '')} "
+                        f"retryable={parsed.get('retryable')}".strip())
+                return parsed
         return result
 
     def _rest(self, method, path, body=None):
@@ -730,8 +753,12 @@ class MekoContextStore(ContextStore):
         args = {
             "text": text,
             "agent_id": author,
-            "metadata": {**(metadata or {}), "scope": scope, "tags": tags or [],
-                         "author": author, "source": "attackertrail"},
+            # Meko Cloud (verified live 2026-12-21) requires metadata as
+            # a JSON string; local OSS also accepts the string form.
+            "metadata": json.dumps(
+                {**(metadata or {}), "scope": scope, "tags": tags or [],
+                 "author": author, "source": "attackertrail"},
+                sort_keys=True),
         }
         # Real Meko (verified local OSS 1.20261215.0) requires the stored
         # conversation_id on memory_add: conversation_id_required otherwise.
@@ -914,7 +941,23 @@ class MekoContextStore(ContextStore):
         result = self.call_tool("context_search", {
             "query": query, "limit": max(limit, WIDE_FETCH_LIMIT),
             "agent_id": agent_id or reader or "attackertrail"})
-        return _dedupe_hits(self._normalize_hits(result))[:limit]
+        hits = _dedupe_hits(self._normalize_hits(result))
+        # Meko Cloud (verified live 2026-12-21): promoted trails live in
+        # the knowledge layer with relevance 0.0, while private findings
+        # fill the memory bucket with higher scores. A plain [:limit]
+        # cut after bucket-ordered normalization discards every trail.
+        # Reserve up to half the slots for knowledge hits, fill the rest
+        # by relevance, then present the selection by relevance.
+        knowledge = [h for h in hits if h.get("kind") == "knowledge"]
+        others = [h for h in hits if h.get("kind") != "knowledge"]
+        knowledge.sort(key=lambda h: h.get("relevance") or 0, reverse=True)
+        others.sort(key=lambda h: h.get("relevance") or 0, reverse=True)
+        reserved = knowledge[:max(1, limit // 2)] if knowledge else []
+        selected = reserved + others[:limit - len(reserved)]
+        if len(selected) < limit:
+            selected += knowledge[len(reserved):limit - len(selected)]
+        selected.sort(key=lambda h: h.get("relevance") or 0, reverse=True)
+        return selected[:limit]
 
     def promote_memory(self, memory_id, actor="risk-arbiter"):
         if not memory_id:
@@ -975,7 +1018,9 @@ class MekoContextStore(ContextStore):
                 and isinstance(result.get("text"), str):
             match = re.search(r"https?://[^\s\"']+", result["text"])
             upload_url = match.group(0) if match else ""
-        if not upload_url and not document_id:
+        already_uploaded = bool(
+            isinstance(result, dict) and result.get("already_uploaded"))
+        if not upload_url and not document_id and not already_uploaded:
             raise MekoError(
                 "Meko knowledgebase_upload_document returned neither a "
                 "presigned upload URL nor a document id; the playbook was "
@@ -996,10 +1041,28 @@ class MekoContextStore(ContextStore):
                             k: v for k, v in container["headers"].items()
                             if k.lower() != "authorization"}
                         break
-            # Real Meko (verified local OSS) requires the byte upload as
-            # multipart/form-data with the document in the "file" field.
+            # Real Meko requires the byte upload as multipart/form-data
+            # with the document in the "file" field. Meko Cloud
+            # (verified live 2026-12-21) returns an S3 presigned POST:
+            # every entry in "fields" (key, policy, signature, ...) must
+            # be a form field before the file field, or S3 rejects it.
+            form_fields = {}
+            if isinstance(result, dict):
+                for container in (result, result.get("data") or {},
+                                  result.get("upload") or {}):
+                    if isinstance(container, dict) and isinstance(
+                            container.get("fields"), dict):
+                        form_fields = container["fields"]
+                        break
             boundary = "attackertrail-" + digest[:24]
-            upload_body = (
+            parts = []
+            for field_name, field_value in form_fields.items():
+                parts.append(
+                    f"--{boundary}\r\n"
+                    f'Content-Disposition: form-data; '
+                    f'name="{field_name}"\r\n\r\n'
+                    f"{field_value}\r\n")
+            upload_body = "".join(parts).encode() + (
                 f"--{boundary}\r\n"
                 f'Content-Disposition: form-data; name="file"; '
                 f'filename="{filename}"\r\n'
@@ -1015,13 +1078,27 @@ class MekoContextStore(ContextStore):
                     f"Meko knowledge upload byte {method} failed "
                     f"(HTTP {status}): "
                     f"{raw.decode('utf-8', 'replace')[:300]}")
+        # Never retain presigned upload fields/URL (they carry a
+        # signature); keep only non-secret result metadata.
+        safe_raw = {k: v for k, v in result.items()
+                    if k not in ("fields", "url", "upload_url",
+                                 "presigned_url", "presignedUrl",
+                                 "put_url", "key")} \
+            if isinstance(result, dict) else {}
         doc = {"id": document_id or digest[:16], "document_id": document_id,
                "title": title, "text": text, "tags": list(tags or []),
                "filename": filename, "content_hash": digest,
                "size_bytes": len(content), "knowledge_status": "uploaded",
-               "raw": result}
+               "raw": safe_raw}
         if document_id:
             doc["knowledge_status"] = self._poll_knowledge_status(document_id, doc)
+        elif already_uploaded:
+            # Meko Cloud: same content hash already in the datapack,
+            # returned with an empty upload URL. Not a failure.
+            doc["knowledge_status"] = "uploaded-unverified"
+            doc["status_note"] = ("Meko reported already_uploaded for "
+                                  "this content hash; indexing not "
+                                  "polled (no document_id returned)")
         else:
             doc["knowledge_status"] = "uploaded-unverified"
             doc["status_note"] = ("upload accepted but no document_id was "

@@ -176,14 +176,6 @@ class Engine:
               "All data synthetic.",
               scenario_id=scenario_id, mode=mode)
 
-        if shared:
-            try:
-                self.seed_knowledge()
-            except Exception as exc:  # knowledge seeding must not kill a run
-                self._seeded = True  # do not burn quota retrying every run
-                event("knowledge-unavailable", "engine",
-                      f"Playbook seeding failed ({exc}); investigation "
-                      "continues without seeded knowledge.")
         try:
             conversation = self.store.create_conversation(
                 f"AttackerTrail {scenario['title']} [{mode}]",
@@ -193,6 +185,17 @@ class Engine:
             event("conversation-unavailable", "engine",
                   f"Conversation could not be created ({exc}); decision "
                   "trace is still recorded locally.")
+        # Seed after the conversation exists: real Meko tools require a
+        # conversation_id (verified local OSS and Cloud), including the
+        # knowledgebase upload path.
+        if shared:
+            try:
+                self.seed_knowledge()
+            except Exception as exc:  # knowledge seeding must not kill a run
+                self._seeded = True  # do not burn quota retrying every run
+                event("knowledge-unavailable", "engine",
+                      f"Playbook seeding failed ({exc}); investigation "
+                      "continues without seeded knowledge.")
 
         agent_results = []
         prior_findings = []
@@ -820,6 +823,36 @@ class Engine:
                           "context_search found no matching trail; "
                           "memory_search fallback checked "
                           f"({len(extra)} hit(s)).")
+                # Meko Cloud (verified live 2026-12-21): context_search
+                # returns an empty knowledge_base bucket even though
+                # promoted trails are in the knowledge layer and
+                # knowledgebase_search finds them. Without this fallback
+                # Day 23 recall misses the Day 0 trail on Cloud.
+                best = _best_trail(resolve_trails(memory_hits), fp,
+                                   exclude_origin=case_id)
+                if not best or best["matched_fields"] < 2:
+                    kb_trail = safe_search(
+                        lambda: self.store.search_knowledge(
+                            f"attackertrail fingerprint {fp_hash} "
+                            f"{fingerprint_text(fp)}",
+                            limit=5, reader=historian_id),
+                        historian_id, "knowledgebase trail fallback")
+                    if kb_trail:
+                        known = {h["id"] for h in memory_hits}
+                        trail_hits = [
+                            h for h in kb_trail
+                            if h["id"] not in known
+                            and (resolve_trails([h])
+                                 or clearance_from_hit(h))]
+                        if trail_hits:
+                            memory_hits = dedupe_hits(
+                                memory_hits + trail_hits)
+                            event("knowledge-trail-fallback", historian_id,
+                                  "context_search knowledge bucket had "
+                                  "no trail; knowledgebase_search "
+                                  f"recalled {len(trail_hits)} promoted "
+                                  "trail hit(s) from the shared "
+                                  "knowledge layer.")
             if not kb_hits:
                 kb = safe_search(
                     lambda: self.store.search_knowledge(
@@ -845,14 +878,21 @@ class Engine:
             historian_id, "memory_search fallback") or []
         kb = safe_search(
             lambda: self.store.search_knowledge(
-                scenario["knowledge_query"], limit=2, reader=historian_id),
+                f"attackertrail fingerprint {fp_hash} "
+                f"{fingerprint_text(fp)} {scenario['knowledge_query']}",
+                limit=5, reader=historian_id),
             historian_id, "Knowledge (playbook) search")
         if kb is None:
             event("knowledge-unavailable", historian_id,
                   "Playbook knowledge search unavailable; investigation "
                   "continues without citations.")
             kb = []
-        return dedupe_hits(hits), kb[:2]
+        # Promoted trails live in the knowledge layer on real Meko:
+        # route trail-bearing knowledge hits to memory recall.
+        trail_hits = [h for h in kb
+                      if resolve_trails([h]) or clearance_from_hit(h)]
+        kb_hits = [h for h in kb if h not in trail_hits][:2]
+        return dedupe_hits(hits + trail_hits), kb_hits
 
     def _find_existing_trail(self, fp_hash, event):
         """Dedup check against the store (fresh process / Meko datapack)."""
@@ -866,6 +906,20 @@ class Engine:
                   "still guards against duplicates in this process.")
             return None
         trail = resolve_trails(hits).get(fp_hash)
+        if trail is None:
+            # Meko Cloud context_search knowledge bucket is empty even
+            # when promoted trails exist; check the knowledge layer
+            # directly before promoting a duplicate.
+            try:
+                kb_hits = self.store.search_knowledge(
+                    f"attackertrail fingerprint {fp_hash}", limit=5,
+                    reader="risk-arbiter")
+                trail = resolve_trails(kb_hits).get(fp_hash)
+            except Exception as exc:
+                event("search-degraded", "risk-arbiter",
+                      f"Dedup knowledge check failed ({exc}); "
+                      "in-process registry still guards against "
+                      "duplicates in this process.")
         if trail is not None:
             self._trails[fp_hash] = trail
         return trail

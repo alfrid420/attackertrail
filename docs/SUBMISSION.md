@@ -69,8 +69,8 @@ MEKO_DATAPACK_ID are set.
   benign lookalikes, fingerprinting) retrieved and cited with relevance
   (`knowledgebase_search`). Honest status: playbook docs stored as
   datapack artifacts are not by themselves searchable in Meko; the
-  knowledge-upload path is live-verified on local Meko (21 Dec 2026);
-  Cloud verification pending.
+  knowledge-upload path is live-verified on Meko Cloud and local Meko
+  (21 Dec 2026, `docs/meko-cloud-evidence.json`).
 - **Conversations**: each investigation and analyst verdict is a saved
   conversation turn with reasoning (`conversation_create`,
   `conversation_add_message`).
@@ -105,7 +105,7 @@ more than that; its win is recall quality.
 | C Day 24 benign | shared | 13.8 | Allow | cleared | 2,742 → 1,364 | 50.3% |
 | D Day 31 partial | shared | 50.9 | Escalate | 3/6 recalled (suspected) | 3,177 → 1,744 | 45.1% |
 
-Live-Meko metrics: pending owner's free key at package time — refresh
+Live-Meko metrics: Meko Cloud PASS 21 Dec 2026 (see evidence) — refresh
 this section only with a real live run; otherwise submit with the honest
 demo-mode statement below.
 
@@ -141,7 +141,7 @@ cited memory matches the case fingerprint/clearance. Demo mode mirrors the
 Meko context model locally; Meko mode uses the real MCP client (REST only
 for datapack ensure-on-startup). Baseline mode in Meko mode skips store
 searches entirely (no quota burn).
-Live Meko status: live-verified 21 Dec 2026 on local open-source Meko (SQLite; evidence `docs/meko-live-evidence.json`); Meko Cloud verification pending owner's free key. Confirm/update this line truthfully at
+Live Meko status: live-verified 21 Dec 2026 on Meko Cloud (YugabyteDB-backed, all checks PASS; evidence `docs/meko-cloud-evidence.json`) and local open-source Meko (SQLite; `docs/meko-live-evidence.json`). Confirm/update this line truthfully at
 submission time.
 
 ## Impact framing (no invented numbers)
@@ -203,7 +203,7 @@ submission time.
   lawful basis, short retention, deletion on dispute/expiry, access
   control, and a way for a wrongly flagged customer to see and
   challenge what is stored. The demo stores only synthetic trails.
-- **Live Meko verification pending** the owner's free key (see Honesty
+- **Live Meko Cloud verification PASS** 21 Dec 2026 (see Honesty
   notes); demo mode mirrors the datapack model locally.
 
 ## AI-assistance disclosure

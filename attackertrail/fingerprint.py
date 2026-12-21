@@ -184,8 +184,11 @@ def resolve_trails(hits):
     """Latest status per fingerprint hash across search hits.
 
     A trail may appear several times (suspected original + confirmed /
-    disputed status updates); the highest (updated, seq) wins. Returns
-    {hash: trail} where each trail also lists ``superseded_memory_ids``.
+    disputed status updates); a status change with the highest
+    (updated, seq) wins. Same-status duplicates keep the earliest
+    origin, so a re-promoted copy never rewrites where the trail was
+    first saved (Day 0 stays the source). Returns {hash: trail} where
+    each trail also lists ``superseded_memory_ids``.
     """
     by_hash = {}
     for hit in hits or []:
@@ -196,6 +199,15 @@ def resolve_trails(hits):
         if current is None:
             trail["superseded_memory_ids"] = []
             by_hash[trail["hash"]] = trail
+        elif trail["status"] == current["status"]:
+            if (trail["updated"], trail["seq"]) < (current["updated"],
+                                                    current["seq"]):
+                trail["superseded_memory_ids"] = (
+                    current["superseded_memory_ids"]
+                    + [current["memory_id"]])
+                by_hash[trail["hash"]] = trail
+            else:
+                current["superseded_memory_ids"].append(trail["memory_id"])
         elif (trail["updated"], trail["seq"]) > (current["updated"],
                                                   current["seq"]):
             trail["superseded_memory_ids"] = (

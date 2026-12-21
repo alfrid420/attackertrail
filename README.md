@@ -25,7 +25,7 @@ and a human who makes the final call.
 
 > All data is **synthetic**. Scoring is deterministic and reproducible.
 > Demo mode mirrors the Meko datapack locally so anyone can run it with no
-> key. The same flow is live-verified 21 Dec 2026 on local open-source Meko (SQLite; evidence `docs/meko-live-evidence.json`); Meko Cloud verification pending owner's free key.
+> key. The same flow is live-verified 21 Dec 2026 on Meko Cloud (YugabyteDB-backed; evidence `docs/meko-cloud-evidence.json`) and on local open-source Meko (SQLite; evidence `docs/meko-live-evidence.json`).
 
 ---
 
@@ -169,8 +169,8 @@ shared context layer for all five agents plus the human:
   benign lookalikes, fingerprinting) are retrieved and cited with
   relevance (`knowledgebase_search`). Honest status: docs stored as
   datapack artifacts are not by themselves searchable in Meko, and the
-  knowledge-upload path is live-verified on local Meko (playbook
-  search returned the SIM-swap playbook, 21 Dec 2026); Cloud pending. A knowledge-search failure
+  knowledge-upload path is live-verified on Meko Cloud and local Meko
+  (playbook search returned the SIM-swap playbook, 21 Dec 2026). A knowledge-search failure
   degrades to a trace note, never a failed run.
 - **Conversations** — each investigation and analyst verdict is saved as
   a conversation turn with reasoning (`conversation_create`,
@@ -195,16 +195,18 @@ shared context layer for all five agents plus the human:
   Postgres itself. The local open-source Meko path is different: it
   runs on **SQLite, not Postgres**, so the Postgres mapping applies to
   the cloud datapack, not a local install.
-- **Live-verified on real Meko (21 Dec 2026)** — the full Day 0 →
-  Day 23 flow ran against a real local open-source Meko datapack
-  (SQLite-backed, not YugabyteDB): Case A in a separate process,
-  Case B recalled the trail **6/6 from case-a and blocked (78.2 in
-  Meko mode; demo mode is 81.4)**, baseline missed it (45.1), benign
-  Case C allowed (13.8), playbook knowledge search and artifact
-  round-trip passed. Evidence: `docs/meko-live-evidence.json`,
-  reproduce with `python3 meko_live_check.py`. Meko Cloud
-  (YugabyteDB-backed, multi-member sharing) verification is still
-  pending the owner's free cloud key — not claimed yet.
+- **Live-verified on Meko Cloud (21 Dec 2026)** — the full Day 0 →
+  Day 23 flow ran against a real Meko Cloud datapack
+  (YugabyteDB-backed): Case A in a separate process (**80.3,
+  block**), Case B recalled the trail **6/6 from case-a and blocked
+  (78.2 in Meko mode; demo mode is 81.4)**, baseline missed it
+  (45.1), benign Case C allowed (13.8), playbook knowledge search
+  and artifact round-trip passed — all checks PASS. Evidence:
+  `docs/meko-cloud-evidence.json`. The same flow also passed on
+  local open-source Meko (SQLite; `docs/meko-live-evidence.json`),
+  reproduce with `python3 meko_live_check.py`. Honest limit:
+  multi-member sharing/governance is not yet demonstrated — all
+  agents run under one owner key with `agent_id` attribution.
 - **Datapack detail** — see [docs/MEKO-DATAPACK.md](docs/MEKO-DATAPACK.md)
   for the datapack layout (what is stored where, and how to inspect it).
 
@@ -232,11 +234,12 @@ In Meko mode the client speaks MCP JSON-RPC (streamable HTTP) to
 only to ensure a datapack on startup when no ID is configured.
 
 > **Honesty note:** the Meko client was live-tested 21 Dec 2026
-> against a real local open-source Meko datapack (PASS, evidence in
-> `docs/meko-live-evidence.json`). That proves the MCP client, recall,
-> promotion, knowledge upload/search and artifacts — not Meko Cloud's
-> YugabyteDB substrate or multi-member sharing, which still need the
-> owner's free cloud key. Demo mode never touches the network.
+> against Meko Cloud (all checks PASS, evidence in
+> `docs/meko-cloud-evidence.json`) and a local open-source datapack
+> (`docs/meko-live-evidence.json`). That proves the MCP client,
+> recall, promotion, knowledge upload/search and artifacts on the
+> YugabyteDB-backed Cloud datapack. Multi-member sharing is not yet
+> demonstrated. Demo mode never touches the network.
 
 **One-command live verification** (once a key exists — this is the exact
 evidence to paste into the submission docs):
@@ -290,7 +293,7 @@ Full line-by-line table: [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
 
 - **Use of Meko (30%)** — memory, knowledge, conversations, artifacts,
   decision tracing, learning and sharing all used, as above. Live
-  Live-verified on local Meko; Cloud test pending owner's key.
+  Live-verified on Meko Cloud and local Meko (21 Dec 2026).
 - **Impact (25%)** — the beneficiary is the *second* victim: when a
   known attacker returns against a new account, shared memory can stop
   the takeover before payout, at the moment the session alone looks
@@ -373,9 +376,10 @@ attackertrail/context_store.py
   and a modest explained adjustment when cited memory matches the case
   fingerprint/clearance), not an LLM. Deliberate: auditable,
   reproducible, zero-key.
-- **Meko Cloud test pending** the owner's free key. Local open-source
-  Meko is live-verified (21 Dec 2026); demo mode mirrors the datapack
-  model locally.
+- **Meko Cloud live-verified** 21 Dec 2026 (all checks PASS,
+  `docs/meko-cloud-evidence.json`); local open-source Meko also
+  verified. Multi-member sharing/governance not yet demonstrated;
+  demo mode mirrors the datapack model locally.
 - **Token numbers are estimates** (chars/4 of real payloads), labelled
   as such, run-order dependent. Shared memory's win is recall, not
   always fewer tokens (see measured table).

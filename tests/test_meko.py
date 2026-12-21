@@ -111,7 +111,8 @@ class FeedbackPromotionTests(unittest.TestCase):
         self.assertEqual(promote_args["memory_ids"], ["mem-fb-1"])
         self.assertEqual(promote_args["agent_id"], "human-analyst")
         add_args = transport.tool_calls("memory_add")[0]["arguments"]
-        self.assertEqual(add_args["metadata"]["scope"], "shared")
+        # Meko Cloud requires metadata as a JSON string (verified live).
+        self.assertEqual(json.loads(add_args["metadata"])["scope"], "shared")
         self.assertNotIn("scope", add_args)  # retired tool-level scope arg
         self.assertTrue(record["promoted"])
         self.assertEqual(record["memory_id"], "mem-fb-1")
@@ -221,6 +222,23 @@ class WideFetchTests(unittest.TestCase):
         self.assertEqual(hits[2]["kind"], "conversation")
         self.assertTrue(all(h["match_quality"] == "high" for h in hits))
         self.assertTrue(all(h["agent_hint"] == "none missing" for h in hits))
+
+    def test_context_search_knowledge_hits_survive_limit_cut(self):
+        # Meko Cloud: promoted trails are knowledge hits with relevance
+        # 0.0; private findings fill memory with higher scores. The cut
+        # must reserve slots or every trail is discarded.
+        memory = [{"id": f"m{i}", "text": f"finding {i}",
+                   "score": 0.9 - i * 0.01} for i in range(20)]
+        store, _ = make_store({"context_search": {
+            "results": {
+                "memory": memory,
+                "knowledge_base": [{"id": "trail-1",
+                                    "text": "promoted trail",
+                                    "score": 0.0}],
+                "conversation": {"hits": [], "thread": []}}}})
+        hits = store.context_search("trail", limit=8, reader="historian")
+        self.assertEqual(len(hits), 8)
+        self.assertIn("trail-1", [h["id"] for h in hits])
 
     def test_search_knowledge_wide_fetch_and_title(self):
         store, transport = make_store({"knowledgebase_search": {"results": [
@@ -467,6 +485,22 @@ class KnowledgeUploadTests(unittest.TestCase):
         self.assertEqual(again["document_id"], "doc-1")
         self.assertEqual(len(transport.tool_calls(
             "knowledgebase_upload_document")), 1)
+
+    def test_upload_s3_presigned_fields_before_file(self):
+        # Meko Cloud returns an S3 presigned POST: fields (key, policy,
+        # signature) must precede the file field or S3 rejects it.
+        store, _, posted = self._upload_store(upload_result={
+            "url": "https://storage.example/upload-1",
+            "fields": {"key": "kb/doc.md", "policy": "p",
+                       "X-Amz-Signature": "sig"},
+            "key": "kb/doc.md", "already_uploaded": False})
+        doc = store.add_knowledge("Playbook", "text")
+        body = posted["body"]
+        self.assertIn(b'name="key"', body)
+        self.assertLess(body.index(b'name="key"'),
+                        body.index(b'name="file"'))
+        # Presigned signature is never retained in the returned doc.
+        self.assertNotIn("sig", json.dumps(doc.get("raw") or {}))
 
     def test_upload_without_url_or_id_fails_closed(self):
         store, _, _ = self._upload_store(upload_result={"ok": True})

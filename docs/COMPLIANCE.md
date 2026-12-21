@@ -19,14 +19,14 @@ Status key: ✅ done & demonstrable now · 🔑 needs monu's Meko key ·
 
 | Official requirement | How AttackerTrail satisfies it | Evidence | Status |
 |---|---|---|---|
-| "Every project must use Meko as its context layer. You can pair it with any model and any MCP client." | Meko is the context layer by design: one datapack holds memory/knowledge/conversations/artifacts/traces for all 5 agents + human. `MekoContextStore` implements the real MCP + REST client; demo mode is a local mirror of the same datapack model so judges can run it key-free. | `attackertrail/context_store.py`; mock-transport tests verify exact MCP payloads/headers | ✅ live-verified local Meko 21 Dec 2026 · 🔑 Cloud run pending monu's free key |
+| "Every project must use Meko as its context layer. You can pair it with any model and any MCP client." | Meko is the context layer by design: one datapack holds memory/knowledge/conversations/artifacts/traces for all 5 agents + human. `MekoContextStore` implements the real MCP + REST client; demo mode is a local mirror of the same datapack model so judges can run it key-free. | `attackertrail/context_store.py`; mock-transport tests verify exact MCP payloads/headers | ✅ live-verified Meko Cloud + local Meko 21 Dec 2026 (`docs/meko-cloud-evidence.json`) |
 | Pick ONE of 8 themes | Theme **03 Agentic fraud detection — "Remember the Attacker"** only. Token metrics and decision tracing are supporting evidence, not a second theme. | UI header, README, submission draft | ✅ |
 | Solo OK (teams 1–4), 18+, free, virtual | Solo build; zero-cost stack (stdlib only, Meko free tier). | README quickstart | ✅ |
 | Submit by 17 Jan 2027 11:59 PM PT | Submission text ready; monu pre-authorized submission 2026-12-20 without asking again (this entry only). Scheduled submission 16 Jan 2027 10:00 AM IST (day before submission date), fallback check 17 Jan 2027 10:00 AM IST. | `docs/SUBMISSION.md`, `docs/SUBMISSION-READY.md` | ✅ scheduled |
 | Deliverable 1: recorded demo video < 5 min | Animated multi-character detective-story video (genre-4, continuous motion, detective voice A, burned captions) + judge proof; script/captions/notes in repo. | MP4 file exists locally but is **gitignored (not in repo)**; `attackertrail-demo-captions.srt`, `VIDEO-NOTES.md` in repo | ✅ file generated · 🎥 hosting/link still to verify at submission |
 | Deliverable 2: public GitHub repo + setup instructions | Push-ready tree, MIT license, detailed simple README (demo + Meko). Target https://github.com/alfrid420/attackertrail — push authorized by monu; verify public/current before submitting. | `README.md`, `LICENSE` | ⚠️ verify push/auth |
 | Deliverable 3: documentation (optional; treated as required) — architecture, how Meko is used, token/relevance metrics measured | README architecture + Meko mapping; measured token table + relevance scores in trace/UI; this compliance doc. | `README.md`, `docs/` | ✅ |
-| Optional extra (NOT an official deliverable; no live link required): browser demo port | Shared publicly with monu's approval: https://muse.ai/s/attackertrail-demo-lq6xgnxfh9pxtxz/7YMKuyrtNl8GwLBby0eqFXsDqqnD3IfUU_2AwLdW098 — a browser port for quick viewing only; the Python repo here is canonical. Text-fetch re-check 2026-12-19 evening was blocked (`control_plane_destination_blocked`), so public opening/interactivity is unverified in that pass; live-browser click check still needed before citing it. Meko Cloud live test still pending monu's key (local verified). | shared link (above) | ⚠️ unverified opening · 🔑 Meko live pending |
+| Optional extra (NOT an official deliverable; no live link required): browser demo port | Shared publicly with monu's approval: https://muse.ai/s/attackertrail-demo-lq6xgnxfh9pxtxz/7YMKuyrtNl8GwLBby0eqFXsDqqnD3IfUU_2AwLdW098 — a browser port for quick viewing only; the Python repo here is canonical. Text-fetch re-check 2026-12-19 evening was blocked (`control_plane_destination_blocked`), so public opening/interactivity is unverified in that pass; live-browser click check still needed before citing it. Meko Cloud live test PASS 21 Dec 2026. | shared link (above) | ⚠️ unverified opening · ✅ Meko Cloud live PASS |
 
 ## Theme 03 — "Remember the Attacker" bullets
 
@@ -51,7 +51,7 @@ collaboration to improve it"*
 | Context part | Where used | Meko tool / endpoint (real mode) | Status |
 |---|---|---|---|
 | Memory | Agent findings (private), suspected/confirmed/disputed attacker trails + benign clearances (promoted shared, hash-deduplicated), relevance-scored recall parsed from memory text | `memory_add`, `memory_search`, `memory_promote`, `context_search` (Historian primary path, `memory_search` fallback) | ✅ · 🔑 live |
-| Knowledge | 4 fraud-playbook docs (SIM-swap ATO, drain/mule, benign lookalikes, fingerprinting) cited by Historian with relevance; search failure degrades to a trace note, never a failed run. **Audit correction (21 Dec): docs stored as datapack artifacts are not by themselves searchable via `knowledgebase_search`** — artifact seeding alone does not make knowledge retrievable in Meko. Knowledge-upload path implemented (multipart presigned upload) and **live-verified on local open-source Meko 21 Dec 2026** — playbook search returned the SIM-swap playbook (`docs/meko-live-evidence.json`). Cloud verification pending.  | `knowledgebase_search` + `context_search` knowledge bucket | ✅ live-verified local · 🔑 Cloud pending |
+| Knowledge | 4 fraud-playbook docs (SIM-swap ATO, drain/mule, benign lookalikes, fingerprinting) cited by Historian with relevance; search failure degrades to a trace note, never a failed run. **Audit correction (21 Dec): docs stored as datapack artifacts are not by themselves searchable via `knowledgebase_search`** — artifact seeding alone does not make knowledge retrievable in Meko. Knowledge-upload path implemented (multipart presigned upload) and **live-verified on Meko Cloud and local open-source Meko 21 Dec 2026** — playbook search returned the SIM-swap playbook (`docs/meko-cloud-evidence.json`).  | `knowledgebase_search` + `context_search` knowledge bucket | ✅ live-verified Cloud + local |
 | Conversations | One conversation per investigation; investigation + analyst verdict turns saved with reasoning (async memory extraction on Meko side) | `conversation_create`, `conversation_add_message` | ✅ · 🔑 live |
 | Artifacts | Exported case file (.md/.json) with SHA-256 content hash, stored in datapack. The hash is a **corruption/mismatch check** against the recorded hash — it is **not forgery-proof**: anyone who can edit the file can recompute a matching hash (no signature or trusted anchor) | `artifact_put` (MCP, run path). REST artifact helper exists as utility/fallback only | ✅ · 🔑 live |
 | Decision tracing | Ordered trace of every event; persisted via conversation reasoning turns + trace store; replayed in UI feed | `conversation_add_message` (reasoning), local trace mirror | ✅ · 🔑 live |
@@ -112,10 +112,10 @@ script, submission text, this compliance table, honest labelling
 
 ## Honest gaps / pending monu steps
 
-1. 🔑 **Meko Cloud verification** — local open-source Meko live run
-   PASS 21 Dec 2026 (`docs/meko-live-evidence.json`). Still needs
-   monu's free Cloud key (cloud.mekodata.ai → Settings → API Keys)
-   via secure flow, then Cloud A→B run + portal screenshots.
+1. ✅ **Meko Cloud verification** — PASS 21 Dec 2026, all checks
+   (`docs/meko-cloud-evidence.json`): Day 0 80.3 block → Day 23
+   78.2 block, 6/6 from case-a, baseline 45.1, benign 13.8 allow,
+   playbook search + artifact round-trip. Local OSS also PASS.
 2. 🎥 **Demo video** (<5 min) — animated detective video file generated
    locally; the MP4 is gitignored and **not in the repo**. Host/upload
    per HackerEarth form and verify the final link opens.

@@ -1,0 +1,218 @@
+{
+  "tool": "custom.meko/bin/meko.py attackertrail-proof",
+  "started_at_utc": "2026-12-21T13:44:48.217498+00:00",
+  "synthetic_data_only": true,
+  "mode": "meko",
+  "deployment": "meko-cloud (YugabyteDB-backed)",
+  "mcp_url": "https://mcp.mekodata.ai/mcp",
+  "rest_base": "https://api.mekodata.ai/api/v1",
+  "datapack_id": "f1e5fed0-5c4e-444a-80a6-02f65e39c2b4",
+  "credential": "custom.meko surrogate (key never printed/stored)",
+  "checks": [
+    {
+      "name": "datapack exists on account",
+      "status": "pass",
+      "detail": "id=f1e5fed0-5c4e-444a-80a6-02f65e39c2b4 name=attackertrail-cloud-proof-2"
+    },
+    {
+      "name": "case A stopped",
+      "status": "pass",
+      "detail": "decision=block risk=80.3"
+    },
+    {
+      "name": "case B matched 6/6",
+      "status": "pass",
+      "detail": "matched_fields=6"
+    },
+    {
+      "name": "case B source is case-a",
+      "status": "pass",
+      "detail": "source_case=case-a"
+    },
+    {
+      "name": "case B parse_source is text",
+      "status": "pass",
+      "detail": "parse_source=text"
+    },
+    {
+      "name": "case B decision block",
+      "status": "pass",
+      "detail": "decision=block"
+    },
+    {
+      "name": "baseline matches nothing",
+      "status": "pass",
+      "detail": "matched_fields=0"
+    },
+    {
+      "name": "shared beats baseline",
+      "status": "pass",
+      "detail": "shared 78.2 > baseline 45.1"
+    },
+    {
+      "name": "negative control allowed",
+      "status": "pass",
+      "detail": "decision=allow matched_fields=0"
+    },
+    {
+      "name": "knowledge search returns playbook",
+      "status": "pass",
+      "detail": "1 hit(s), titles=['Section: ATO Playbook \u2014 SIM swap then credential reset\\n\\nAccount takeover pattern']"
+    },
+    {
+      "name": "artifact round-trip",
+      "status": "pass",
+      "detail": "artifact_get returned the exact marker content"
+    }
+  ],
+  "datapack_confirmed": true,
+  "datapack_name": "attackertrail-cloud-proof-2",
+  "case_a_subprocess": {
+    "scenario_id": "case-a",
+    "mode": "shared",
+    "risk_score": 80.3,
+    "recommendation": "block",
+    "matched_fields": 0,
+    "total_fields": 6,
+    "source_case": null,
+    "parse_source": null,
+    "trail_status": null,
+    "memory_id": null,
+    "promoted_memory_ids": [
+      "676f7776-3efe-4fe2-981d-71b96684e9b2"
+    ],
+    "conversation_id": "6c79ff96722bb5cc76d869da3906d876",
+    "knowledge_events": [
+      {
+        "kind": "knowledge-cited",
+        "summary": "Case Historian cited playbook: \"None\" (relevance 0.0)."
+      }
+    ]
+  },
+  "case_a_calls": {
+    "total": 29,
+    "by_host": {
+      "mcp.mekodata.ai": 25,
+      "meko-kb-uploads-launch-1.s3.us-east-2.amazonaws.com": 4
+    },
+    "mcp_tools": {
+      "conversation_create": 1,
+      "knowledgebase_upload_document": 4,
+      "memory_search": 4,
+      "memory_add": 6,
+      "context_search": 2,
+      "knowledgebase_search": 2,
+      "memory_promote": 1,
+      "conversation_add_message": 3
+    }
+  },
+  "case_b_shared": {
+    "scenario_id": "case-b",
+    "mode": "shared",
+    "risk_score": 78.2,
+    "recommendation": "block",
+    "matched_fields": 6,
+    "total_fields": 6,
+    "source_case": "case-a",
+    "parse_source": "text",
+    "trail_status": "suspected",
+    "memory_id": "6c79ff96-722b-b5cc-76d8-69da3906d876",
+    "promoted_memory_ids": [],
+    "conversation_id": "5aae515ace6bea84ec322a930dc32ee1",
+    "knowledge_events": [
+      {
+        "kind": "knowledge-unavailable",
+        "summary": "Playbook seeding failed (Meko knowledgebase_upload_document returned neither a presigned upload URL nor a document id; the playbook was NOT stored as searchable knowledge. Raw result: {'datapack_id': 'f1e5fed0-5c4e-444a-80a6-02f65e39c2b4', 'url': '', 'key': '076bf0cb-a6e3-4a99-a287-7fa820868731/f1e5fed0-5c4e-444a-80a6-02f65e39c2b4/c160056b3b9ef41940b7af9ec099e025098e86c2e5efdbc2c7b9d233d6f9f2b7/ato-playbook-sim-swap-then-credential-reset.md', 'already_uploaded': True, 'existing_f); investigation continues without seeded knowledge."
+      },
+      {
+        "kind": "knowledge-trail-fallback",
+        "summary": "context_search knowledge bucket had no trail; knowledgebase_search recalled 1 promoted trail hit(s) from the shared knowledge layer."
+      },
+      {
+        "kind": "knowledge-cited",
+        "summary": "Case Historian cited playbook: \"None\" (relevance 0.0)."
+      }
+    ]
+  },
+  "case_b_baseline": {
+    "scenario_id": "case-b",
+    "mode": "baseline",
+    "risk_score": 45.1,
+    "recommendation": "escalate",
+    "matched_fields": 0,
+    "total_fields": 6,
+    "source_case": null,
+    "parse_source": null,
+    "trail_status": null,
+    "memory_id": null,
+    "promoted_memory_ids": [],
+    "conversation_id": "7e81e4ce99f1d761f2aef2296f649040",
+    "knowledge_events": []
+  },
+  "case_c_negative_control": {
+    "scenario_id": "case-c",
+    "mode": "shared",
+    "risk_score": 13.8,
+    "recommendation": "allow",
+    "matched_fields": 0,
+    "total_fields": 6,
+    "source_case": null,
+    "parse_source": null,
+    "trail_status": null,
+    "memory_id": null,
+    "promoted_memory_ids": [
+      "310c35a0-ad05-452f-98f6-a40f9312d77b"
+    ],
+    "conversation_id": "a299851797cefc7e43a5c39849a49c2b",
+    "knowledge_events": [
+      {
+        "kind": "knowledge-unavailable",
+        "summary": "Playbook seeding failed (Meko knowledgebase_upload_document returned neither a presigned upload URL nor a document id; the playbook was NOT stored as searchable knowledge. Raw result: {'datapack_id': 'f1e5fed0-5c4e-444a-80a6-02f65e39c2b4', 'url': '', 'key': '076bf0cb-a6e3-4a99-a287-7fa820868731/f1e5fed0-5c4e-444a-80a6-02f65e39c2b4/c160056b3b9ef41940b7af9ec099e025098e86c2e5efdbc2c7b9d233d6f9f2b7/ato-playbook-sim-swap-then-credential-reset.md', 'already_uploaded': True, 'existing_f); investigation continues without seeded knowledge."
+      },
+      {
+        "kind": "knowledge-trail-fallback",
+        "summary": "context_search knowledge bucket had no trail; knowledgebase_search recalled 1 promoted trail hit(s) from the shared knowledge layer."
+      },
+      {
+        "kind": "knowledge-cited",
+        "summary": "Case Historian cited playbook: \"None\" (relevance 0.0)."
+      }
+    ]
+  },
+  "knowledge_search": [
+    {
+      "id": "2ce09940-23c6-45b4-874f-54bf82fa2c52",
+      "title": "Section: ATO Playbook \u2014 SIM swap then credential reset\n\nAccount takeover pattern",
+      "relevance": 0.0,
+      "text_head": "Section: ATO Playbook \u2014 SIM swap then credential reset\n\nAccount takeover pattern: attacker obtains a SIM swap, then uses the phone number to reset credentials a"
+    }
+  ],
+  "artifact": {
+    "put_id": "3980ef3e-8a22-4ad7-8ca1-d713ed0bcd90",
+    "sha256": "5e00ff2067cc9ed8746a5ac86d35080ffeb2f45f237c80c490c0dc1183c673b1",
+    "id_source": "server",
+    "supported": true,
+    "note": "artifact_get returned the exact marker content"
+  },
+  "result": "pass",
+  "finished_at_utc": "2026-12-21T13:46:01.711695+00:00",
+  "calls_this_process": {
+    "total": 49,
+    "by_host": {
+      "api.mekodata.ai": 1,
+      "mcp.mekodata.ai": 48
+    },
+    "mcp_tools": {
+      "conversation_create": 3,
+      "knowledgebase_upload_document": 2,
+      "memory_search": 8,
+      "memory_add": 16,
+      "context_search": 2,
+      "knowledgebase_search": 3,
+      "conversation_add_message": 9,
+      "memory_promote": 1,
+      "artifact_put": 1,
+      "artifact_get": 1
+    }
+  }
+}
