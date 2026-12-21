@@ -22,11 +22,13 @@ double-submit).
 (pre-authorized) → capture receipt/ID/timestamp and report to monu.
 Full steps below.
 
-**Blockers (only monu can clear these):** (1) GitHub secure sign-in to
-push the repo public; (2) free Meko API key via secure entry for the
-live datapack check; (3) video hosting/upload + verified link (MP4 is
-gitignored, not in the repo); (4) any HackerEarth personal declaration
-only monu can make — the one exception to no-asking.
+**Status 21 Dec 2026:** Meko Cloud live-verified (all checks PASS);
+GitHub repo public and pushed (https://github.com/alfrid420/attackertrail);
+video visuals patched incl. "Meko Cloud live-verified" on-screen line;
+honest rating **90.5/100** (presentation 9.0). **Remaining only:**
+video hosting/upload + verified link (MP4 is gitignored, not in the
+repo), plus any HackerEarth personal declaration only monu can make —
+the one exception to no-asking.
 
 ## Package (all in this repo)
 
@@ -55,9 +57,11 @@ only monu can make — the one exception to no-asking.
   Verify duration/resolution/audio/captions before submitting.
   Frame audit 21 Dec found visual collisions; **visual patch done same day
   (option A — voice A opening kept exactly, visuals only)**, frame-verified
-  at 13 timestamps, master 22.9 MiB / upload copy 14.2 MiB (see
-  `VIDEO-NOTES.md`). Narration voice still changes at ~0:38 (documented,
-  not claimed identical).
+  at 13 timestamps; on-screen honesty line later updated to "Meko Cloud
+  live-verified" (shared-context scene + end card, frames re-inspected),
+  master 23.8 MiB / upload copy 15.2 MiB (see `VIDEO-NOTES.md`).
+  Narration voice still changes at ~0:38 (documented, not claimed
+  identical).
 - [x] Live demo (optional extra):
   https://muse.ai/s/attackertrail-demo-lq6xgnxfh9pxtxz/7YMKuyrtNl8GwLBby0eqFXsDqqnD3IfUU_2AwLdW098
   — verify it opens/runs in a live browser before citing it; the Python
@@ -65,15 +69,11 @@ only monu can make — the one exception to no-asking.
 
 ## Blockers only monu can clear (surface early, do not fake)
 
-1. **GitHub secure access** — push to
-   https://github.com/alfrid420/attackertrail is authorized, but if
-   `gh auth` / browser GitHub sign-in is not available, monu must
-   complete that secure sign-in once. Never ask for password/token in
-   chat. Verify repo is public, README renders, no secrets committed.
-2. **Meko free API key** — via secure entry only (cloud.mekodata.ai →
-   Settings → API Keys). Then run live A→B datapack test, refresh
-   metrics/screenshots truthfully. If no key by submission, submit with
-   the honest demo-mode statement; never claim a live run.
+1. ~~GitHub secure access~~ — **done 21 Dec 2026**: repo public and
+   pushed, https://github.com/alfrid420/attackertrail. Re-verify public/
+   current/README at submission.
+2. ~~Meko free API key~~ — **done 21 Dec 2026**: key via secure entry,
+   Meko Cloud live check all PASS (`docs/meko-cloud-evidence.json`).
 3. **HackerEarth personal declarations** — if the form requires a
    declaration only monu can make, stop and surface the exact text
    immediately (this is the one exception to no-asking).
@@ -129,4 +129,4 @@ only monu can make — the one exception to no-asking.
 - [x] Server hardening + `/api/health` + input validation (400s, body cap, lock, security headers).
 - [x] `meko_live_check.py` ready: `MEKO_API_KEY=... python3 meko_live_check.py` → paste PASS lines here + JUDGE-REVIEW after live run.
 - [x] Tests 44/44 at that pass, fresh-copy verified, canonical scores exact. (Suite has since grown to 106/106; see above.)
-- [ ] Still needs monu: GitHub secure sign-in (push public), free Meko key via secure entry (live check above).
+- [x] GitHub public/pushed and Meko Cloud live-verified, both 21 Dec 2026. Remaining only: hosted video link.

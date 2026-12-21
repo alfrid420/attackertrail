@@ -1,7 +1,7 @@
 # Demo video notes — AttackerTrail
 
 **File:** `attackertrail-demo-video.mp4` — 3:52.50 (232.50 s), 1920x1080, 24 fps,
-H.264 + AAC 48 kHz, 23,964,744 bytes (~22.9 MiB). Under the 5:00 limit.
+H.264 + AAC 48 kHz, 24,962,895 bytes (~23.8 MiB). Under the 5:00 limit.
 **Visual patch (option A, 21 Dec 2026):** monu chose "keep voice A opening,
 patch visuals only". The animation was re-rendered in the same genre-4 style
 with safe-zone layout (see Verification below); the original audio track was
@@ -48,8 +48,9 @@ successful payout is shown or narrated.
 - All data synthetic; scoring deterministic.
 - Demo mode mirrors the Meko datapack locally. Narration (recorded earlier)
   says live Meko testing is pending the owner's key; on-screen text in the
-  patched visuals now states the current truth: **local Meko live-verified
-  21 Dec 2026, Cloud test pending** (shared-context scene and end card).
+  patched visuals now states the current truth: **Meko Cloud
+  live-verified** (shared-context scene and end card; Cloud all-check
+  PASS 21 Dec 2026, `docs/meko-cloud-evidence.json`).
 - Shared-memory parts named: memory, knowledge, conversations, artifacts,
   tracing, learning, sharing. Human analyst makes the final call; only a
   human Block verdict confirms a suspected trail.
@@ -108,6 +109,17 @@ Do not submit the old one.
   Audio: stream-copied from the previous master; decoded samples identical
   (RMS diff 0.0, lag 0), mean -17.5 dB, max -1.1 dB, no clipping.
   Duration 232.500 s, 1920x1080, 24 fps, H.264 + AAC 48 kHz.
+- **Meko Cloud honesty update (21 Dec 2026, later):** on-screen line in
+  the shared-context scene (201.6-217.6 s) and end card (217.6 s-end)
+  changed from "Local Meko live-verified / Cloud pending" to
+  "Meko Cloud live-verified" after the Cloud all-check PASS. Only those
+  two text lines were redrawn; audio stream-copied (stream MD5 identical
+  to previous master, voice A opening exact), duration/captions/SRT
+  timing unchanged. Frames re-inspected at 3 (opening), 160 (Day 24),
+  202/205/215 (shared context), 218/228/231 (end card): new text clean,
+  no collisions or remnants, captions readable. Thumbnail unaffected
+  (opening unchanged). Master 24,962,895 bytes; upload copy
+  15,924,691 bytes.
 - Caption sync spot-checked against scene starts and opening cue times.
 
 ## Status
@@ -116,10 +128,10 @@ Not submitted or uploaded anywhere yet. Monu pre-authorized ContextCon
 submission 2026-12-20 without asking again; scheduled submission
 **16 Jan 2027 10:00 AM IST** (fallback check **17 Jan 2027 10:00 AM
 IST**, never double-submit), deadline 17 Jan 2027 11:59 PM PT.
-MP4 is gitignored (22.9 MiB) — upload/host this file for the form;
+MP4 is gitignored (23.8 MiB) — upload/host this file for the form;
 captions, script and thumbnail are in the repo.
 
 ## Upload copy (added 20 Dec 2026, overnight verification)
 `attackertrail-demo-video-upload.mp4` — same patched 232.50 s visuals,
-1920x1080 H.264/AAC, 14,926,910 bytes (~14.2 MiB, CRF 26, faststart).
-Use this for form/host upload; keep the 22.9 MiB master as archival copy.
+1920x1080 H.264/AAC, 15,924,691 bytes (~15.2 MiB, CRF 26, faststart).
+Use this for form/host upload; keep the 23.8 MiB master as archival copy.

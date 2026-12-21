@@ -97,7 +97,7 @@ claims corrected. Tests **106/106** after Cloud contract fixes, canonical demo s
 | Technical | 20 | 19 | 106 tests, hardened server, honest UI, live Cloud contract fixes. Device pass remains. |
 | Innovation | 15 | 13.5 | Lifecycle/clearance/counterfactual + measured drift/evasion/poisoning. Exact-match fingerprint caps it. |
 | Presentation | 10 | 9.0 | Web/README fixed; video visuals patched 21 Dec (option A, voice A kept) and frame-verified. Voice change at 0:38 remains. |
-| **Total** | **100** | **90.2** | Meko Cloud verified 21 Dec 2026. With public GitHub + hosted video + video patch: ~92-93. An honest 100 would need real data/users and multi-member collaboration as a headline feature — not claimable by the deadline. |
+| **Total** | **100** | **90.5** | Meko Cloud verified 21 Dec 2026; GitHub repo public (https://github.com/alfrid420/attackertrail); video visuals patched incl. Cloud honesty line. Remaining: hosted video link only. An honest 100 would need real data/users and multi-member collaboration as a headline feature — not claimable by the deadline. |
 
 ## Video visual patch — 21 Dec 2026 (option A)
 
@@ -111,8 +111,14 @@ honesty line behind characters, BLOCKED label occlusion. Frames inspected at
 3/12/24/28/36/50/85/112/140/160/178/205/228 s; captions in reserved bottom
 band, SRT unchanged (46 cues). Master 232.500 s, 1920x1080, 24 fps,
 23,964,744 bytes; upload copy 14,926,910 bytes CRF 26 faststart; thumbnail
-regenerated from patched opening. On-screen Meko line updated to local
-live-verified / Cloud pending (narration predates the local live run).
-Presentation 8.7 → 9.0, total 87.7 → **88.0/100**. Remaining presentation
+regenerated from patched opening. On-screen Meko line first updated to
+local live-verified / Cloud pending, then later the same day (after the
+Meko Cloud all-check PASS) to "Meko Cloud live-verified" in the
+shared-context scene and end card — text lines only, audio stream-copied
+identical, duration/captions/SRT unchanged, frames re-inspected at
+3/160/202/205/215/218/228/231 s. Master 24,962,895 bytes; upload copy
+15,924,691 bytes. Presentation 8.7 → 9.0. Combined honest total with
+Meko Cloud verified and GitHub public: **90.5/100** (27.0 + 22 + 19 +
+13.5 + 9.0). Remaining: hosted video link only. Remaining presentation
 deduction: narration voice changes at ~0:38 (different synthesized voice,
 not claimed identical).
